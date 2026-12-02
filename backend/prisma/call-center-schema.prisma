@@ -1,0 +1,264 @@
+// =============================================================================
+// CALL CENTER SCHEMA
+// Welnaceuticals
+// 
+// Features:
+// - Call Logging
+// - Callback Requests
+// - Message Logging
+// - Agent Management
+// =============================================================================
+
+// Add these models to your existing schema.prisma file
+
+// =============================================================================
+// CALL LOGGING
+// =============================================================================
+
+model CallLog {
+  id              String        @id @default(cuid())
+  
+  // Call Identity
+  callId          String?       // Provider's call ID
+  provider        String        // exotel, knowlarity, ozonetel, myoperator
+  
+  // Parties
+  customerPhone   String
+  agentPhone      String
+  agentId         String?
+  agent           User?         @relation("AgentCalls", fields: [agentId], references: [id])
+  agentName       String?
+  
+  // Context
+  orderId         String?
+  order           Order?        @relation(fields: [orderId], references: [id])
+  customerId      String?
+  customer        User?         @relation("CustomerCalls", fields: [customerId], references: [id])
+  reason          String?
+  
+  // Call Details
+  direction       CallDirection
+  status          CallStatus    @default(INITIATED)
+  duration        Int?          // seconds
+  
+  // Recording
+  recordingUrl    String?
+  recordingDuration Int?
+  
+  // Notes
+  notes           String?
+  disposition     String?       // Call outcome category
+  
+  // IVR
+  ivrPath         String?       // IVR menu path taken
+  
+  // Timestamps
+  startedAt       DateTime      @default(now())
+  answeredAt      DateTime?
+  endedAt         DateTime?
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([customerPhone])
+  @@index([agentId])
+  @@index([orderId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// =============================================================================
+// CALLBACK REQUESTS
+// =============================================================================
+
+model CallbackRequest {
+  id              String          @id @default(cuid())
+  
+  // Customer Info
+  name            String
+  phone           String
+  email           String?
+  
+  // Request Details
+  orderId         String?
+  reason          String?
+  preferredTime   String?
+  
+  // Assignment
+  assignedTo      String?
+  assignedAgent   User?           @relation(fields: [assignedTo], references: [id])
+  
+  // Status
+  status          CallbackStatus  @default(PENDING)
+  priority        Int             @default(2) // 1=High, 2=Medium, 3=Low
+  
+  // Notes
+  notes           String?
+  
+  // Timestamps
+  completedAt     DateTime?
+  
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([status])
+  @@index([phone])
+  @@index([createdAt])
+}
+
+// =============================================================================
+// MESSAGE LOGGING
+// =============================================================================
+
+model MessageLog {
+  id              String          @id @default(cuid())
+  
+  // Message Identity
+  messageId       String?         // Provider's message ID
+  channel         MessageChannel
+  
+  // Parties
+  phone           String
+  userId          String?
+  
+  // Content
+  template        String?         // Template name if used
+  content         String?         // Message content
+  mediaUrl        String?
+  
+  // Direction
+  direction       MessageDirection
+  
+  // Status
+  status          MessageStatus   @default(PENDING)
+  errorMessage    String?
+  
+  // Metadata
+  sentBy          String?         // Agent who sent
+  campaignId      String?
+  
+  // Timestamps
+  deliveredAt     DateTime?
+  readAt          DateTime?
+  
+  createdAt       DateTime        @default(now())
+
+  @@index([phone])
+  @@index([channel])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// =============================================================================
+// AGENT STATUS
+// =============================================================================
+
+model AgentStatus {
+  id              String        @id @default(cuid())
+  
+  agentId         String        @unique
+  agent           User          @relation(fields: [agentId], references: [id])
+  
+  // Status
+  status          AgentAvailability @default(OFFLINE)
+  
+  // Current Call
+  currentCallId   String?
+  
+  // Stats (daily)
+  callsToday      Int           @default(0)
+  avgHandleTime   Int           @default(0) // seconds
+  
+  // Timestamps
+  lastStatusChange DateTime     @default(now())
+  lastCallAt      DateTime?
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status])
+}
+
+// =============================================================================
+// IVR CONFIGURATION
+// =============================================================================
+
+model IVRMenu {
+  id              String        @id @default(cuid())
+  
+  name            String        @unique
+  description     String?
+  
+  // Menu Structure (JSON)
+  menuStructure   Json
+  
+  // Active
+  isActive        Boolean       @default(true)
+  
+  // Language
+  language        String        @default("en")
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum CallDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum CallStatus {
+  INITIATED
+  QUEUED
+  RINGING
+  IN_PROGRESS
+  COMPLETED
+  BUSY
+  NO_ANSWER
+  FAILED
+  CANCELLED
+  VOICEMAIL
+}
+
+enum CallbackStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_ANSWER
+}
+
+enum MessageChannel {
+  WHATSAPP
+  SMS
+  EMAIL
+  PUSH
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum MessageStatus {
+  PENDING
+  SENT
+  DELIVERED
+  READ
+  FAILED
+  RECEIVED
+}
+
+enum AgentAvailability {
+  AVAILABLE
+  BUSY
+  ON_CALL
+  AFTER_CALL_WORK
+  BREAK
+  OFFLINE
+}

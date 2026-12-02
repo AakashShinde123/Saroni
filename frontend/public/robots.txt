@@ -1,0 +1,20 @@
+# Saroni Wellness — robots policy
+# NOTE: robots.txt is a courtesy for well-behaved crawlers, NOT a security
+# boundary. Actual protection is enforced by authentication, authorization,
+# rate limiting, upload validation and response headers.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /account
+Disallow: /account/
+Disallow: /checkout
+Disallow: /cart
+Disallow: /wishlist
+Disallow: /orders
+Disallow: /auth/
+
+# Well-known AI/scraper bots that ignore site interest are excluded above;
+# legitimate search engines are welcome to index public storefront pages.

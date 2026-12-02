@@ -1,0 +1,2 @@
+# COMPONENT GUIDELINES — 2026-12-02
+ONE canonical product card: `components/ProductCard.tsx` (ProductImageStage two-layer, wishlist, badge, PriceBlock, AddToBag). `components/ui/ProductCard.tsx` = prop-adapter to it (consolidated 2026-12-02). `CompactCard` is the sanctioned horizontal rail variant reusing the same primitives. Buttons: `.btn .btn-forest .btn-gold .btn-ghost`; inputs `.field`; skeletons `.skeleton`. Loading/empty/error states required on every page (products/categories/orders/shipments admin pages all implement them).

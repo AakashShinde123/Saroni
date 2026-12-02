@@ -1,0 +1,9 @@
+# Force Railway to use Node 20 LTS
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl"]
+
+[phases.install]
+cmds = ["npm install && npx prisma generate"]
+
+[start]
+cmd = "node src/server.js"

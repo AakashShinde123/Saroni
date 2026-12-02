@@ -1,0 +1,2 @@
+# PAGE ARCHITECTURE — 2026-12-02
+Page-specific rules override master rules. Each major section/page owns a replaceable graphic slot (registry: frontend/GRAPHICS-ASSET-MAP.md + GRAPHIC_PLACEMENT_MAP.md). Sections vary in composition (editorial hero, forest deep sections, pastel stages) — homepage sections are not identical clones (PART 5). All 40+ customer routes audited 2026-12-02 (INITIAL_PROJECT_AUDIT §2); missing-scope pages are not invented (PART 6 rule).

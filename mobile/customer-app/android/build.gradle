@@ -1,0 +1,69 @@
+// Top-level build file for Welnaceuticals Customer App
+
+buildscript {
+    ext {
+        buildToolsVersion = "34.0.0"
+        minSdkVersion = 23
+        compileSdkVersion = 34
+        targetSdkVersion = 34
+        ndkVersion = "25.1.8937393"
+        kotlinVersion = "1.9.22"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.1.4")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        classpath("com.google.gms:google-services:4.4.0")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://www.jitpack.io' }
+    }
+}
+
+// App Configuration
+// Package: com.welnaceuticals.customer
+// App Name: Welnaceuticals
+// Version: 1.0.0
+
+/*
+ANDROID SETUP INSTRUCTIONS:
+
+1. Initialize React Native project:
+   npx react-native init WelnaceuticalsCustomer --template react-native-template-typescript
+
+2. Copy this build.gradle to android/build.gradle
+
+3. Update android/app/build.gradle:
+   - applicationId "com.welnaceuticals.customer"
+   - versionCode 1
+   - versionName "1.0.0"
+
+4. Add google-services.json to android/app/ (from Firebase Console)
+
+5. Configure signing:
+   - Generate keystore: keytool -genkey -v -keystore welnaceuticals.keystore -alias welnaceuticals -keyalg RSA -keysize 2048 -validity 10000
+   - Add to android/app/build.gradle signingConfigs
+
+6. Add permissions to AndroidManifest.xml:
+   - INTERNET
+   - CAMERA
+   - READ_EXTERNAL_STORAGE
+   - WRITE_EXTERNAL_STORAGE
+   - ACCESS_FINE_LOCATION
+   - RECEIVE_BOOT_COMPLETED (for notifications)
+
+7. Build release:
+   cd android && ./gradlew assembleRelease
+
+8. Build AAB for Play Store:
+   cd android && ./gradlew bundleRelease
+*/

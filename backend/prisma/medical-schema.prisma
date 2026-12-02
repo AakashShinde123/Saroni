@@ -1,0 +1,289 @@
+// =============================================================================
+// MEDICAL RECORDS SCHEMA EXTENSION
+// Welnaceuticals
+// Partner: Maruti Techlabs
+// 
+// HIPAA & GDPR Compliant Medical Data Management
+// =============================================================================
+
+// Add these models to your existing schema.prisma file
+
+// =============================================================================
+// MEDICAL RECORDS & REPORTS
+// =============================================================================
+
+model MedicalReport {
+  id                String              @id @default(cuid())
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Report Metadata
+  reportType        MedicalReportType
+  title             String
+  description       String?
+  
+  // File Information (encrypted at rest)
+  originalFileName  String
+  encryptedFileName String              @unique
+  fileSize          Int
+  mimeType          String
+  checksum          String              // SHA-256 for integrity verification
+  
+  // Report Details
+  reportDate        DateTime?           // Date on the report
+  facilityName      String?             // Hospital/Lab name
+  doctorName        String?
+  
+  // AI Analysis
+  aiAnalysis        MedicalAnalysis?
+  
+  // Consent & Compliance
+  consentGiven      Boolean             @default(false)
+  consentTimestamp  DateTime?
+  consentIpAddress  String?
+  
+  // Data Retention
+  retentionPeriod   Int                 @default(2555) // Days (7 years default)
+  scheduledDeletion DateTime?
+  
+  // Audit
+  accessLogs        MedicalAccessLog[]
+  
+  // Status
+  status            MedicalReportStatus @default(PENDING)
+  isEncrypted       Boolean             @default(true)
+  
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  deletedAt         DateTime?           // Soft delete for audit trail
+
+  @@index([userId])
+  @@index([reportType])
+  @@index([status])
+}
+
+model MedicalAnalysis {
+  id                String          @id @default(cuid())
+  reportId          String          @unique
+  report            MedicalReport   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  
+  // AI Analysis Results (encrypted)
+  analysisType      AnalysisType
+  encryptedResults  String          // AES-256 encrypted JSON
+  
+  // Summary (non-PHI)
+  overallStatus     HealthStatus
+  riskLevel         RiskLevel
+  requiresAttention Boolean         @default(false)
+  
+  // Key Findings (anonymized)
+  keyFindings       String[]
+  recommendations   String[]
+  
+  // Product Recommendations
+  suggestedProducts String[]        // Product SKUs
+  
+  // Flags
+  abnormalValues    Int             @default(0)
+  criticalValues    Int             @default(0)
+  
+  // AI Metadata
+  modelVersion      String
+  confidenceScore   Float?
+  processingTime    Int?            // milliseconds
+  
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([overallStatus])
+  @@index([riskLevel])
+}
+
+model MedicalAccessLog {
+  id              String          @id @default(cuid())
+  reportId        String
+  report          MedicalReport   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  
+  // Who accessed
+  userId          String?
+  userRole        String?
+  
+  // Access details
+  action          AccessAction
+  ipAddress       String
+  userAgent       String?
+  
+  // What was accessed
+  accessedFields  String[]        // Which fields were viewed
+  
+  // Result
+  success         Boolean
+  failureReason   String?
+  
+  createdAt       DateTime        @default(now())
+
+  @@index([reportId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model DataProcessingConsent {
+  id                  String    @id @default(cuid())
+  userId              String
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Consent Details
+  consentType         ConsentType
+  consentVersion      String    @default("1.0")
+  
+  // What was consented
+  purposeOfProcessing String
+  dataCategories      String[]
+  thirdPartySharing   Boolean   @default(false)
+  
+  // Consent Record
+  given               Boolean
+  givenAt             DateTime?
+  withdrawnAt         DateTime?
+  
+  // Verification
+  ipAddress           String?
+  userAgent           String?
+  signatureHash       String?   // Digital signature if applicable
+  
+  // Expiry
+  expiresAt           DateTime?
+  
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@unique([userId, consentType])
+  @@index([userId])
+}
+
+model DataSubjectRequest {
+  id              String              @id @default(cuid())
+  userId          String
+  user            User                @relation(fields: [userId], references: [id])
+  
+  // Request Details
+  requestType     DataSubjectRequestType
+  status          RequestStatus       @default(PENDING)
+  
+  // Request Info
+  description     String?
+  requestedData   String[]            // Specific data requested
+  
+  // Processing
+  assignedTo      String?             // Admin user ID
+  processedAt     DateTime?
+  responseNotes   String?
+  
+  // Compliance Timeline
+  dueDate         DateTime            // 30 days for GDPR
+  
+  // Verification
+  verifiedIdentity Boolean            @default(false)
+  verificationMethod String?
+  
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([requestType])
+}
+
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum MedicalReportType {
+  BLOOD_TEST
+  URINE_TEST
+  IMAGING_XRAY
+  IMAGING_MRI
+  IMAGING_CT
+  IMAGING_ULTRASOUND
+  ECG
+  PATHOLOGY
+  ALLERGY_TEST
+  HORMONE_PANEL
+  LIPID_PROFILE
+  LIVER_FUNCTION
+  KIDNEY_FUNCTION
+  THYROID_PANEL
+  DIABETES_PANEL
+  VITAMIN_PANEL
+  PRESCRIPTION
+  DISCHARGE_SUMMARY
+  CONSULTATION_NOTE
+  LAB_REPORT
+  OTHER
+}
+
+enum MedicalReportStatus {
+  PENDING
+  PROCESSING
+  ANALYZED
+  FAILED
+  ARCHIVED
+  DELETED
+}
+
+enum AnalysisType {
+  BLOOD_ANALYSIS
+  IMAGING_ANALYSIS
+  PRESCRIPTION_ANALYSIS
+  GENERAL_REPORT
+  COMPREHENSIVE
+}
+
+enum HealthStatus {
+  NORMAL
+  BORDERLINE
+  ABNORMAL
+  CRITICAL
+  REQUIRES_REVIEW
+}
+
+enum RiskLevel {
+  LOW
+  MODERATE
+  HIGH
+  CRITICAL
+}
+
+enum AccessAction {
+  VIEW
+  DOWNLOAD
+  SHARE
+  ANALYZE
+  DELETE
+  EXPORT
+}
+
+enum ConsentType {
+  MEDICAL_DATA_PROCESSING
+  AI_ANALYSIS
+  DATA_SHARING
+  MARKETING
+  RESEARCH
+}
+
+enum DataSubjectRequestType {
+  ACCESS          // Right to access
+  RECTIFICATION   // Right to correction
+  ERASURE         // Right to be forgotten
+  PORTABILITY     // Right to data portability
+  RESTRICTION     // Right to restrict processing
+  OBJECTION       // Right to object
+}
+
+enum RequestStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+  EXPIRED
+}

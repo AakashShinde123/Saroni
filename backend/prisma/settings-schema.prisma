@@ -1,0 +1,59 @@
+// =============================================================================
+// SETTINGS SCHEMA
+// Welnaceuticals
+// 
+// Add these models to your main schema.prisma file
+// =============================================================================
+
+model Setting {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  value       String    @db.Text
+  description String?
+  group       String?   // payment, whatsapp, callcenter, etc.
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([group])
+}
+
+model FeatureFlag {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  enabled     Boolean   @default(false)
+  description String?
+  
+  // Rollout settings
+  rolloutPercentage Int    @default(0)  // 0-100
+  userIds           String[]            // Specific users
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  
+  // Who
+  userId      String?
+  userEmail   String?
+  ipAddress   String?
+  userAgent   String?
+  
+  // What
+  action      String    // CREATE, UPDATE, DELETE, LOGIN, etc.
+  resource    String    // User, Order, Setting, etc.
+  resourceId  String?
+  
+  // Details
+  changes     Json?     // Before/after values
+  metadata    Json?
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([userId])
+  @@index([action])
+  @@index([resource])
+  @@index([createdAt])
+}

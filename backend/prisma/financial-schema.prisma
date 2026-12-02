@@ -1,0 +1,711 @@
+// =============================================================================
+// FINANCIAL ACCOUNTING SCHEMA
+// Welnaceuticals
+// 
+// Features:
+// - GST Compliance (India)
+// - International Billing (Multi-currency)
+// - Invoice Generation
+// - Tax Management
+// - Financial Reporting
+// =============================================================================
+
+// Add these models to your existing schema.prisma file
+
+// =============================================================================
+// TAX CONFIGURATION
+// =============================================================================
+
+model TaxConfiguration {
+  id              String          @id @default(cuid())
+  
+  // Tax Identity
+  countryCode     String          // IN, US, GB, etc.
+  taxType         TaxType
+  taxName         String          // GST, VAT, Sales Tax
+  
+  // Rates
+  defaultRate     Decimal         @db.Decimal(5, 2)
+  
+  // Tax Categories (for GST: CGST, SGST, IGST)
+  components      TaxComponent[]
+  
+  // Validity
+  effectiveFrom   DateTime
+  effectiveTo     DateTime?
+  
+  isActive        Boolean         @default(true)
+  
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@unique([countryCode, taxType])
+  @@index([countryCode])
+}
+
+model TaxComponent {
+  id                String            @id @default(cuid())
+  configurationId   String
+  configuration     TaxConfiguration  @relation(fields: [configurationId], references: [id])
+  
+  // Component Details
+  code              String            // CGST, SGST, IGST, VAT
+  name              String
+  rate              Decimal           @db.Decimal(5, 2)
+  
+  // Applicability
+  applicableOn      String            // INTRA_STATE, INTER_STATE, EXPORT, etc.
+  
+  isActive          Boolean           @default(true)
+
+  @@index([configurationId])
+}
+
+model TaxSlab {
+  id              String    @id @default(cuid())
+  
+  // HSN/SAC Code
+  hsnCode         String?   // Harmonized System Nomenclature
+  sacCode         String?   // Service Accounting Code
+  
+  // Tax Rates
+  gstRate         Decimal   @db.Decimal(5, 2)  // Total GST %
+  cgstRate        Decimal   @db.Decimal(5, 2)  // Central GST
+  sgstRate        Decimal   @db.Decimal(5, 2)  // State GST
+  igstRate        Decimal   @db.Decimal(5, 2)  // Integrated GST
+  cessRate        Decimal   @db.Decimal(5, 2)  @default(0)
+  
+  // Description
+  description     String
+  
+  // Validity
+  effectiveFrom   DateTime
+  effectiveTo     DateTime?
+  
+  products        Product[]
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([hsnCode])
+  @@index([sacCode])
+}
+
+// =============================================================================
+// BUSINESS ENTITY (GST Registration)
+// =============================================================================
+
+model BusinessEntity {
+  id                  String    @id @default(cuid())
+  
+  // Legal Details
+  legalName           String    // Legal Entity
+  tradeName           String?   // Welnaceuticals
+  entityType          EntityType
+  
+  // Registration Numbers
+  gstin               String?   @unique  // 15-digit GSTIN
+  pan                 String?   // 10-char PAN
+  tan                 String?   // TAN for TDS
+  cin                 String?   // Company Identification Number
+  
+  // International Tax IDs
+  vatNumber           String?   // EU VAT
+  einNumber           String?   // US EIN
+  
+  // Address
+  addressLine1        String
+  addressLine2        String?
+  city                String
+  state               String
+  stateCode           String?   // 2-digit state code for GST
+  postalCode          String
+  countryCode         String    @default("IN")
+  
+  // Contact
+  email               String
+  phone               String
+  
+  // Bank Details
+  bankAccounts        BankAccount[]
+  
+  // Settings
+  defaultCurrency     String    @default("INR")
+  financialYearStart  Int       @default(4) // April
+  
+  isActive            Boolean   @default(true)
+  
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model BankAccount {
+  id              String          @id @default(cuid())
+  entityId        String
+  entity          BusinessEntity  @relation(fields: [entityId], references: [id])
+  
+  // Account Details
+  accountName     String
+  accountNumber   String
+  bankName        String
+  branchName      String?
+  ifscCode        String?         // India
+  swiftCode       String?         // International
+  routingNumber   String?         // US
+  iban            String?         // International
+  
+  // Type
+  accountType     BankAccountType
+  currency        String          @default("INR")
+  
+  isPrimary       Boolean         @default(false)
+  isActive        Boolean         @default(true)
+  
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([entityId])
+}
+
+// =============================================================================
+// INVOICES
+// =============================================================================
+
+model Invoice {
+  id                  String          @id @default(cuid())
+  
+  // Invoice Number (Format: WN/2024-25/00001)
+  invoiceNumber       String          @unique
+  invoiceSeries       String          // WN, EXP, etc.
+  financialYear       String          // 2024-25
+  sequenceNumber      Int
+  
+  // Type
+  invoiceType         InvoiceType
+  documentType        DocumentType    @default(TAX_INVOICE)
+  
+  // References
+  orderId             String?
+  order               Order?          @relation(fields: [orderId], references: [id])
+  
+  // Parties
+  sellerId            String
+  buyerId             String?
+  buyerGstin          String?
+  buyerName           String
+  buyerAddress        String
+  buyerState          String?
+  buyerStateCode      String?
+  buyerCountry        String          @default("IN")
+  
+  // Place of Supply (for GST)
+  placeOfSupply       String?         // State code
+  isInterState        Boolean         @default(false)
+  isExport            Boolean         @default(false)
+  isSez               Boolean         @default(false) // Special Economic Zone
+  
+  // Currency
+  currency            String          @default("INR")
+  exchangeRate        Decimal         @db.Decimal(10, 4) @default(1)
+  
+  // Amounts (in invoice currency)
+  subtotal            Decimal         @db.Decimal(12, 2)
+  discountAmount      Decimal         @db.Decimal(12, 2) @default(0)
+  taxableAmount       Decimal         @db.Decimal(12, 2)
+  
+  // Tax Breakdown
+  cgstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  sgstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  igstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  cessAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  totalTaxAmount      Decimal         @db.Decimal(12, 2)
+  
+  // International Tax
+  vatAmount           Decimal         @db.Decimal(12, 2) @default(0)
+  customsDuty         Decimal         @db.Decimal(12, 2) @default(0)
+  
+  // Totals
+  totalAmount         Decimal         @db.Decimal(12, 2)
+  totalAmountInWords  String?
+  roundOff            Decimal         @db.Decimal(8, 2) @default(0)
+  grandTotal          Decimal         @db.Decimal(12, 2)
+  
+  // In Base Currency (INR)
+  grandTotalBase      Decimal         @db.Decimal(12, 2)
+  
+  // Shipping
+  shippingCharges     Decimal         @db.Decimal(10, 2) @default(0)
+  shippingTaxRate     Decimal         @db.Decimal(5, 2) @default(0)
+  shippingTaxAmount   Decimal         @db.Decimal(10, 2) @default(0)
+  
+  // Line Items
+  items               InvoiceItem[]
+  
+  // Dates
+  invoiceDate         DateTime
+  dueDate             DateTime?
+  supplyDate          DateTime?       // Date of supply for GST
+  
+  // Payment
+  paymentStatus       PaymentStatus   @default(PENDING)
+  paymentTerms        String?         // Net 30, etc.
+  payments            Payment[]
+  amountPaid          Decimal         @db.Decimal(12, 2) @default(0)
+  amountDue           Decimal         @db.Decimal(12, 2)
+  
+  // E-Invoice (GST)
+  eInvoiceStatus      EInvoiceStatus?
+  irn                 String?         // Invoice Reference Number
+  ackNumber           String?
+  ackDate             DateTime?
+  signedInvoice       String?         // Signed QR code data
+  signedQrCode        String?
+  
+  // E-Way Bill
+  ewayBillNumber      String?
+  ewayBillDate        DateTime?
+  ewayBillValidUntil  DateTime?
+  
+  // Status
+  status              InvoiceStatus   @default(DRAFT)
+  
+  // Notes
+  notes               String?
+  termsAndConditions  String?
+  
+  // Audit
+  createdBy           String?
+  cancelledBy         String?
+  cancelledAt         DateTime?
+  cancellationReason  String?
+  
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  @@index([orderId])
+  @@index([invoiceDate])
+  @@index([status])
+  @@index([financialYear])
+}
+
+model InvoiceItem {
+  id                String    @id @default(cuid())
+  invoiceId         String
+  invoice           Invoice   @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  
+  // Product Reference
+  productId         String?
+  
+  // Item Details
+  description       String
+  hsnCode           String?
+  sacCode           String?
+  sku               String?
+  
+  // Quantity
+  quantity          Decimal   @db.Decimal(10, 3)
+  unit              String    @default("NOS")
+  
+  // Pricing
+  unitPrice         Decimal   @db.Decimal(12, 2)
+  discount          Decimal   @db.Decimal(10, 2) @default(0)
+  discountType      DiscountType @default(FIXED)
+  taxableAmount     Decimal   @db.Decimal(12, 2)
+  
+  // Tax
+  cgstRate          Decimal   @db.Decimal(5, 2) @default(0)
+  cgstAmount        Decimal   @db.Decimal(10, 2) @default(0)
+  sgstRate          Decimal   @db.Decimal(5, 2) @default(0)
+  sgstAmount        Decimal   @db.Decimal(10, 2) @default(0)
+  igstRate          Decimal   @db.Decimal(5, 2) @default(0)
+  igstAmount        Decimal   @db.Decimal(10, 2) @default(0)
+  cessRate          Decimal   @db.Decimal(5, 2) @default(0)
+  cessAmount        Decimal   @db.Decimal(10, 2) @default(0)
+  
+  totalTax          Decimal   @db.Decimal(10, 2)
+  totalAmount       Decimal   @db.Decimal(12, 2)
+  
+  // Sequence
+  lineNumber        Int
+  
+  createdAt         DateTime  @default(now())
+
+  @@index([invoiceId])
+}
+
+// =============================================================================
+// CREDIT/DEBIT NOTES
+// =============================================================================
+
+model CreditNote {
+  id                  String          @id @default(cuid())
+  
+  // Document Number
+  noteNumber          String          @unique
+  financialYear       String
+  
+  // Reference
+  originalInvoiceId   String
+  originalInvoice     Invoice         @relation(fields: [originalInvoiceId], references: [id])
+  
+  // Reason
+  reason              CreditNoteReason
+  description         String?
+  
+  // Amounts
+  subtotal            Decimal         @db.Decimal(12, 2)
+  cgstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  sgstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  igstAmount          Decimal         @db.Decimal(12, 2) @default(0)
+  totalAmount         Decimal         @db.Decimal(12, 2)
+  
+  // Currency
+  currency            String          @default("INR")
+  exchangeRate        Decimal         @db.Decimal(10, 4) @default(1)
+  
+  // Items
+  items               CreditNoteItem[]
+  
+  // Dates
+  noteDate            DateTime
+  
+  // Status
+  status              NoteStatus      @default(DRAFT)
+  
+  // E-Invoice
+  irn                 String?
+  
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  @@index([originalInvoiceId])
+}
+
+model CreditNoteItem {
+  id              String      @id @default(cuid())
+  creditNoteId    String
+  creditNote      CreditNote  @relation(fields: [creditNoteId], references: [id], onDelete: Cascade)
+  
+  description     String
+  hsnCode         String?
+  quantity        Decimal     @db.Decimal(10, 3)
+  unitPrice       Decimal     @db.Decimal(12, 2)
+  taxableAmount   Decimal     @db.Decimal(12, 2)
+  cgstAmount      Decimal     @db.Decimal(10, 2) @default(0)
+  sgstAmount      Decimal     @db.Decimal(10, 2) @default(0)
+  igstAmount      Decimal     @db.Decimal(10, 2) @default(0)
+  totalAmount     Decimal     @db.Decimal(12, 2)
+  
+  lineNumber      Int
+  
+  createdAt       DateTime    @default(now())
+
+  @@index([creditNoteId])
+}
+
+// =============================================================================
+// CURRENCY & EXCHANGE RATES
+// =============================================================================
+
+model Currency {
+  id              String    @id @default(cuid())
+  
+  code            String    @unique  // INR, USD, EUR, GBP
+  name            String             // Indian Rupee
+  symbol          String             // ₹
+  
+  // Decimal places
+  decimalPlaces   Int       @default(2)
+  
+  // Formatting
+  thousandsSeparator  String  @default(",")
+  decimalSeparator    String  @default(".")
+  symbolPosition      String  @default("BEFORE") // BEFORE or AFTER
+  
+  isActive        Boolean   @default(true)
+  isBaseCurrency  Boolean   @default(false) // INR is base
+  
+  exchangeRates   ExchangeRate[]
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model ExchangeRate {
+  id              String    @id @default(cuid())
+  
+  currencyId      String
+  currency        Currency  @relation(fields: [currencyId], references: [id])
+  
+  // Rate against base currency (INR)
+  rate            Decimal   @db.Decimal(12, 6)
+  
+  // Validity
+  effectiveDate   DateTime
+  expiryDate      DateTime?
+  
+  // Source
+  source          String?   // RBI, OANDA, manual
+  
+  createdAt       DateTime  @default(now())
+
+  @@index([currencyId])
+  @@index([effectiveDate])
+}
+
+// =============================================================================
+// PAYMENTS
+// =============================================================================
+
+model Payment {
+  id                String          @id @default(cuid())
+  
+  // Payment Reference
+  paymentNumber     String          @unique
+  
+  // Invoice Reference
+  invoiceId         String?
+  invoice           Invoice?        @relation(fields: [invoiceId], references: [id])
+  orderId           String?
+  
+  // Amount
+  amount            Decimal         @db.Decimal(12, 2)
+  currency          String          @default("INR")
+  exchangeRate      Decimal         @db.Decimal(10, 4) @default(1)
+  amountInBase      Decimal         @db.Decimal(12, 2) // In INR
+  
+  // Payment Method
+  paymentMethod     PaymentMethodType
+  paymentGateway    String?         // razorpay, eazebuzz, stripe
+  
+  // Gateway Details
+  gatewayPaymentId  String?
+  gatewayOrderId    String?
+  gatewaySignature  String?
+  
+  // Bank Details (for bank transfers)
+  bankReference     String?
+  bankName          String?
+  
+  // Status
+  status            PaymentStatus   @default(PENDING)
+  
+  // Dates
+  paymentDate       DateTime?
+  
+  // Refunds
+  refundedAmount    Decimal         @db.Decimal(12, 2) @default(0)
+  refunds           Refund[]
+  
+  // TDS (Tax Deducted at Source)
+  tdsApplicable     Boolean         @default(false)
+  tdsRate           Decimal         @db.Decimal(5, 2) @default(0)
+  tdsAmount         Decimal         @db.Decimal(10, 2) @default(0)
+  
+  // Notes
+  notes             String?
+  
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([invoiceId])
+  @@index([orderId])
+  @@index([status])
+}
+
+model Refund {
+  id              String    @id @default(cuid())
+  
+  paymentId       String
+  payment         Payment   @relation(fields: [paymentId], references: [id])
+  
+  // Refund Details
+  refundNumber    String    @unique
+  amount          Decimal   @db.Decimal(12, 2)
+  reason          String
+  
+  // Gateway
+  gatewayRefundId String?
+  
+  // Status
+  status          RefundStatus @default(PENDING)
+  
+  // Dates
+  initiatedAt     DateTime  @default(now())
+  processedAt     DateTime?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([paymentId])
+}
+
+// =============================================================================
+// GST RETURNS DATA
+// =============================================================================
+
+model GSTReturn {
+  id              String        @id @default(cuid())
+  
+  // Return Details
+  returnType      GSTReturnType // GSTR1, GSTR3B, etc.
+  financialYear   String
+  month           Int           // 1-12
+  quarter         Int?          // 1-4 for quarterly
+  
+  // GSTIN
+  gstin           String
+  
+  // Outward Supplies (GSTR-1)
+  b2bSales        Decimal       @db.Decimal(14, 2) @default(0)
+  b2cSales        Decimal       @db.Decimal(14, 2) @default(0)
+  exportSales     Decimal       @db.Decimal(14, 2) @default(0)
+  nilRatedSales   Decimal       @db.Decimal(14, 2) @default(0)
+  
+  // Tax Collected
+  cgstCollected   Decimal       @db.Decimal(12, 2) @default(0)
+  sgstCollected   Decimal       @db.Decimal(12, 2) @default(0)
+  igstCollected   Decimal       @db.Decimal(12, 2) @default(0)
+  cessCollected   Decimal       @db.Decimal(12, 2) @default(0)
+  
+  // Input Tax Credit
+  cgstCredit      Decimal       @db.Decimal(12, 2) @default(0)
+  sgstCredit      Decimal       @db.Decimal(12, 2) @default(0)
+  igstCredit      Decimal       @db.Decimal(12, 2) @default(0)
+  cessCredit      Decimal       @db.Decimal(12, 2) @default(0)
+  
+  // Net Tax Payable
+  cgstPayable     Decimal       @db.Decimal(12, 2) @default(0)
+  sgstPayable     Decimal       @db.Decimal(12, 2) @default(0)
+  igstPayable     Decimal       @db.Decimal(12, 2) @default(0)
+  cessPayable     Decimal       @db.Decimal(12, 2) @default(0)
+  
+  // Status
+  status          GSTReturnStatus @default(DRAFT)
+  filedAt         DateTime?
+  arn             String?       // Acknowledgment Reference Number
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@unique([gstin, returnType, financialYear, month])
+  @@index([gstin])
+  @@index([financialYear])
+}
+
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum TaxType {
+  GST
+  VAT
+  SALES_TAX
+  SERVICE_TAX
+  CUSTOMS
+}
+
+enum EntityType {
+  TRUST
+  COMPANY
+  LLP
+  PARTNERSHIP
+  PROPRIETORSHIP
+}
+
+enum BankAccountType {
+  CURRENT
+  SAVINGS
+  OVERDRAFT
+}
+
+enum InvoiceType {
+  SALE
+  PURCHASE
+  PROFORMA
+  QUOTATION
+}
+
+enum DocumentType {
+  TAX_INVOICE
+  BILL_OF_SUPPLY
+  EXPORT_INVOICE
+  SEZ_INVOICE
+  DEEMED_EXPORT
+}
+
+enum InvoiceStatus {
+  DRAFT
+  PENDING
+  SENT
+  PAID
+  PARTIALLY_PAID
+  OVERDUE
+  CANCELLED
+  VOID
+}
+
+enum EInvoiceStatus {
+  PENDING
+  GENERATED
+  CANCELLED
+  FAILED
+}
+
+enum NoteStatus {
+  DRAFT
+  ISSUED
+  CANCELLED
+}
+
+enum CreditNoteReason {
+  SALES_RETURN
+  POST_SALE_DISCOUNT
+  DEFICIENCY_IN_SERVICE
+  CORRECTION_IN_INVOICE
+  CHANGE_IN_POS
+  FINALIZATION_OF_PROVISIONAL
+  OTHERS
+}
+
+enum DiscountType {
+  FIXED
+  PERCENTAGE
+}
+
+enum PaymentMethodType {
+  CASH
+  BANK_TRANSFER
+  UPI
+  CREDIT_CARD
+  DEBIT_CARD
+  NETBANKING
+  WALLET
+  CHEQUE
+  DD
+  COD
+}
+
+enum RefundStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum GSTReturnType {
+  GSTR1
+  GSTR2A
+  GSTR2B
+  GSTR3B
+  GSTR4
+  GSTR9
+  GSTR9C
+}
+
+enum GSTReturnStatus {
+  DRAFT
+  READY
+  FILED
+  REVISED
+}

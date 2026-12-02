@@ -1,0 +1,189 @@
+{
+  "timestamp": "2026-12-02T12:21:05.444Z",
+  "baseUrl": "http://localhost:4000",
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "results": [
+    {
+      "name": "GET /health returns healthy",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /products paginated list",
+      "status": "PASS",
+      "detail": "status=200 count=5"
+    },
+    {
+      "name": "GET /products pagination envelope",
+      "status": "PASS",
+      "detail": "{\"page\":1,\"limit\":5,\"total\":33,\"pages\":7}"
+    },
+    {
+      "name": "GET /products/search responds",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /products/slug/:slug returns detail",
+      "status": "PASS",
+      "detail": "slug=glide-shaving-foam status=200"
+    },
+    {
+      "name": "GET /categories list",
+      "status": "PASS",
+      "detail": "count=8"
+    },
+    {
+      "name": "Admin login (valid credentials)",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "Admin login (wrong password) → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    },
+    {
+      "name": "GET /admin/auth/me verifies token",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /admin/orders without token → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    },
+    {
+      "name": "GET /admin/products with forged token → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    },
+    {
+      "name": "GET /admin/analytics/overview (new endpoint)",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /admin/orders/:id detail",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "GET /settings/credentials (admin token works)",
+      "status": "PASS",
+      "detail": "status=200 body={\"success\":true,\"credentials\":{}}"
+    },
+    {
+      "name": "Admin returns endpoint authorizes adminToken",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "Customer email login (QA integration user)",
+      "status": "PASS",
+      "detail": "status=200 msg=undefined"
+    },
+    {
+      "name": "Product stock snapshot before order",
+      "status": "PASS",
+      "detail": "stock=14"
+    },
+    {
+      "name": "POST /users/addresses",
+      "status": "PASS",
+      "detail": "status=201 body={\"success\":true,\"address\":{\"id\":\"cmx63h3hu00058gcm19eq7hq9\",\"userId\":\"cmx5zgkto000012zzjb22vi8b\",\"type\":\"HOME\",\"isDefaul"
+    },
+    {
+      "name": "POST /orders creates COD order",
+      "status": "PASS",
+      "detail": "status=201 msg="
+    },
+    {
+      "name": "Stock decremented after order (transactional)",
+      "status": "PASS",
+      "detail": "before=14 after=13"
+    },
+    {
+      "name": "Customer sees own order",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "Admin sees the order",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "Razorpay verify rejects unbound/forged payment",
+      "status": "PASS",
+      "detail": "status=503 msg=Razorpay payment service is disabled"
+    },
+    {
+      "name": "POST /orders/:id/cancel",
+      "status": "PASS",
+      "detail": "status=200 msg="
+    },
+    {
+      "name": "Stock restored after cancellation (transactional)",
+      "status": "PASS",
+      "detail": "before=14 after=14"
+    },
+    {
+      "name": "Order with invalid address → 400",
+      "status": "PASS",
+      "detail": "status=400"
+    },
+    {
+      "name": "Oversell guard rejects quantity > stock",
+      "status": "PASS",
+      "detail": "status=400 msg=Glide Shaving Foam unavailable"
+    },
+    {
+      "name": "POST /coupons/validate rejects unknown code",
+      "status": "PASS",
+      "detail": "status=404"
+    },
+    {
+      "name": "Razorpay returns 503 when unconfigured (honest degradation)",
+      "status": "PASS",
+      "detail": "status=503"
+    },
+    {
+      "name": "Admin forgot-password no longer 500s (schema fix)",
+      "status": "PASS",
+      "detail": "status=200 msg=If your email exists in our system, you will receive a password reset link."
+    },
+    {
+      "name": "Customer auth rate limiting engages under burst",
+      "status": "PASS",
+      "detail": "codes=401,401,401,401,401,401,401,401,429,429,429,429,429,429"
+    },
+    {
+      "name": "Shipping eligible-orders without token → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    },
+    {
+      "name": "Shipping eligible-orders honest when unconfigured (403/503/200)",
+      "status": "PASS",
+      "detail": "status=200"
+    },
+    {
+      "name": "Shiprocket webhook rejects invalid token → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    },
+    {
+      "name": "GoKwik session honest when unconfigured (403/404/503)",
+      "status": "PASS",
+      "detail": "status=503"
+    },
+    {
+      "name": "GoKwik webhook rejects missing signature → 401",
+      "status": "PASS",
+      "detail": "status=401"
+    }
+  ]
+}

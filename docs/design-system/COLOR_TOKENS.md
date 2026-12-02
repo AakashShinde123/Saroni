@@ -1,0 +1,2 @@
+# COLOR TOKENS — 2026-12-02
+All colors are runtime-rethemable CSS variables (`--saroni-*` RGB channels in globals.css) consumed by Tailwind (forest, botanical, sage, ivory, champagne, rose/blush, lavender, mint, turmeric, terracotta, teal, moss, bark, fern, dew, leaf, gold, charcoal, stone, muted, border, destructive, success). Product stage palette (category-driven): Skin Care→blush/rose · Hair→sage · General→mint · Pain Relief→turmeric/champagne · Sexual Health→lavender · Premium→ivory+forest. Do not introduce arbitrary colors (PART 2/5 rule).

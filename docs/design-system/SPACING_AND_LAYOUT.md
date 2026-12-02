@@ -1,0 +1,2 @@
+# SPACING & LAYOUT — 2026-12-02
+`--container-page: 1320px` (`.container-page`); section rhythm generous editorial whitespace; grids: mobile 2-col equal, tablet 2-3, desktop 3-4 with controlled alternating stagger (odd columns +24px lg / +32px xl — implemented in /products and /categories); no horizontal overflow at 390px (verified screenshot); organic clip-path masks + rounded-card radii per globals.css.

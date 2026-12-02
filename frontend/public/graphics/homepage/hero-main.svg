@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1500" fill="none">
+<defs>
+ <linearGradient id="bg" x1="120" y1="100" x2="980" y2="1450" gradientUnits="userSpaceOnUse"><stop stop-color="#E7E6C9"/><stop offset=".48" stop-color="#C7D5B3"/><stop offset="1" stop-color="#8DA98A"/></linearGradient>
+ <linearGradient id="bowl" x1="250" y1="820" x2="900" y2="1320" gradientUnits="userSpaceOnUse"><stop stop-color="#F8E9C9"/><stop offset="1" stop-color="#B99A67"/></linearGradient>
+ <linearGradient id="glass" x1="610" y1="620" x2="840" y2="1250" gradientUnits="userSpaceOnUse"><stop stop-color="#A66B35" stop-opacity=".82"/><stop offset=".55" stop-color="#603A20" stop-opacity=".94"/><stop offset="1" stop-color="#2C2118"/></linearGradient>
+ <filter id="shadow" x="80" y="400" width="980" height="1050" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="34"/></filter>
+ <radialGradient id="glow"><stop stop-color="#FFF7D8" stop-opacity=".78"/><stop offset="1" stop-color="#FFF7D8" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#bg)" d="M0 0h1100v1500H0z"/><ellipse cx="410" cy="480" rx="530" ry="560" fill="url(#glow)"/>
+<path d="M0 1100C180 980 270 1040 410 1120c160 92 270 70 410-5 130-70 190-65 280-15v400H0z" fill="#496B4C" opacity=".22"/>
+<g opacity=".7" stroke="#34583D" stroke-width="8" stroke-linecap="round"><path d="M1030 0C900 190 920 370 1040 520M970 150c-120-10-190-90-210-180M970 270c-140 10-220-40-280-150M1000 390c-110 65-150 150-160 240"/><path d="M770 90c-110-95-190-80-220-10 65 80 140 85 220 10ZM720 190c-120-50-190-10-190 65 90 45 150 20 190-65ZM860 330c-100-85-180-60-200 20 65 65 140 60 200-20Z" fill="#6F8C63" stroke="#47694B"/></g>
+<ellipse cx="570" cy="1300" rx="390" ry="70" fill="#1E3A2B" opacity=".22" filter="url(#shadow)"/>
+<path d="M180 1030c40-170 190-270 390-270s350 100 390 270c-30 190-170 300-390 300s-360-110-390-300Z" fill="url(#bowl)" stroke="#F6E8C9" stroke-width="16"/>
+<ellipse cx="570" cy="1020" rx="390" ry="145" fill="#EAD7AF" stroke="#A98B5D" stroke-width="13"/>
+<g fill="#A58A50" opacity=".95"><ellipse cx="340" cy="980" rx="45" ry="20" transform="rotate(-24 340 980)"/><ellipse cx="440" cy="930" rx="38" ry="18" transform="rotate(20 440 930)"/><ellipse cx="570" cy="990" rx="50" ry="21" transform="rotate(-8 570 990)"/><ellipse cx="690" cy="940" rx="42" ry="19" transform="rotate(27 690 940)"/><ellipse cx="790" cy="1000" rx="48" ry="20" transform="rotate(-20 790 1000)"/></g>
+<g stroke="#5D754A" stroke-width="9" stroke-linecap="round" fill="#9BAE77"><path d="M260 900c-20-130 35-220 130-300M350 780c-100-25-130-95-100-150 85 15 120 70 100 150ZM390 690c-15-105 40-165 105-180 35 80-10 145-105 180ZM840 900c-5-160-80-255-180-330M760 770c95-45 115-120 75-170-80 35-105 95-75 170ZM700 680c0-100-60-155-130-155-20 85 35 145 130 155Z"/></g>
+<g transform="translate(690 520)"><ellipse cx="120" cy="710" rx="130" ry="30" fill="#1D3326" opacity=".22"/><rect x="18" y="95" width="205" height="600" rx="62" fill="url(#glass)" stroke="#D2AE73" stroke-width="12"/><rect x="34" y="0" width="173" height="145" rx="28" fill="#1D211B"/><path d="M65 28v90M91 28v90M117 28v90M143 28v90M169 28v90" stroke="#5B5A4B" stroke-width="7"/><rect x="48" y="300" width="145" height="210" rx="12" fill="#F4E9D1"/><path d="M70 345h100M80 380h80M85 415h70" stroke="#34583D" stroke-width="5" opacity=".55"/><path d="M65 175c-15 190-12 310 0 420" stroke="#EBCB91" stroke-width="13" opacity=".35"/></g>
+<g fill="#F3E3B9" opacity=".75"><circle cx="180" cy="400" r="8"/><circle cx="240" cy="350" r="5"/><circle cx="310" cy="470" r="7"/><circle cx="900" cy="560" r="6"/><circle cx="940" cy="650" r="4"/></g>
+</svg>

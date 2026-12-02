@@ -1,0 +1,139 @@
+// =============================================================================
+// WHATSAPP CHATBOT SCHEMA
+// Welnaceuticals
+// 
+// Add these models to your main schema.prisma file
+// =============================================================================
+
+model WhatsAppConversation {
+  id              String                @id @default(cuid())
+  
+  // Contact Info
+  phone           String                @unique
+  name            String?
+  userId          String?               // Link to registered user if available
+  
+  // Conversation State
+  status          ConversationStatus    @default(ACTIVE)
+  context         Json                  @default("{}")  // Stores conversation context
+  
+  // Assigned Agent (for human handoff)
+  assignedTo      String?
+  
+  // Messages
+  messages        WhatsAppMessage[]
+  
+  // Metadata
+  source          String?               // web_widget, direct, campaign
+  tags            String[]
+  
+  // Timestamps
+  lastMessageAt   DateTime?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  @@index([status])
+  @@index([phone])
+  @@index([assignedTo])
+}
+
+model WhatsAppMessage {
+  id              String            @id @default(cuid())
+  
+  // Conversation
+  conversationId  String
+  conversation    WhatsAppConversation @relation(fields: [conversationId], references: [id])
+  
+  // Message Content
+  role            MessageRole       // user, assistant, agent, system
+  content         String            @db.Text
+  
+  // Media
+  mediaType       String?           // image, video, audio, document
+  mediaUrl        String?
+  
+  // Metadata
+  metadata        Json              @default("{}")
+  
+  // Status
+  status          WhatsAppMsgStatus @default(SENT)
+  
+  // External IDs
+  waMessageId     String?           // WhatsApp message ID
+  
+  createdAt       DateTime          @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model ChatbotTemplate {
+  id              String    @id @default(cuid())
+  
+  // Template Info
+  name            String    @unique
+  category        String    // greeting, faq, product, support
+  
+  // Content
+  content         String    @db.Text
+  buttons         Json?     // For interactive messages
+  
+  // Triggers
+  triggers        String[]  // Keywords that trigger this template
+  
+  // Status
+  isActive        Boolean   @default(true)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model ChatbotFAQ {
+  id              String    @id @default(cuid())
+  
+  // Question/Answer
+  question        String
+  answer          String    @db.Text
+  
+  // Categorization
+  category        String
+  keywords        String[]
+  
+  // Ranking
+  priority        Int       @default(0)
+  usageCount      Int       @default(0)
+  
+  // Status
+  isActive        Boolean   @default(true)
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([category])
+}
+
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum ConversationStatus {
+  ACTIVE
+  HUMAN_HANDOFF
+  RESOLVED
+  CLOSED
+}
+
+enum MessageRole {
+  user
+  assistant
+  agent
+  system
+}
+
+enum WhatsAppMsgStatus {
+  PENDING
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}

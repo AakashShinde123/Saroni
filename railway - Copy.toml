@@ -1,0 +1,13 @@
+# Root railway.toml - Monorepo configuration
+# Railway will use service-specific railway.toml files in each subdirectory
+# Deploy each service separately with the root directory set to backend/ or frontend/
+
+[build]
+builder = "nixpacks"
+buildCommand = "cd backend && npm install && npx prisma generate"
+
+[deploy]
+startCommand = "bash start.sh"
+healthcheckPath = "/health"
+healthcheckTimeout = 180
+restartPolicyType = "on_failure"

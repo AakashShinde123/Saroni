@@ -1,0 +1,2 @@
+# RESPONSIVE RULES — 2026-12-02
+Breakpoints: mobile 390 (2-col product grid, equal cards, no stagger, hamburger nav, 44px touch targets), tablet 768 (2-3 cols, reduced stagger), desktop 1440 (3-4 cols, alternating stagger 24-32px). Verified via captured screenshots at 1440/768/390 (docs/testing/qa-screenshots/2026-12-02/). No fixed page widths; clamp()-based display type; tables scroll inside containers.
