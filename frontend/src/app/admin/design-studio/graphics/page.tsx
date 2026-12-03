@@ -161,7 +161,16 @@ export default function AssetLibraryPage() {
     setSyncing(true);
     try {
       const r = await assetApi.syncGraphics();
-      setToast({ kind: 'ok', text: `Synced: ${r.uploaded} uploaded, ${r.skipped} skipped, ${r.failed} failed.` });
+      // Show WHY assets were skipped so "0 uploaded, 52 skipped" is never a mystery
+      const reasons: Record<string, number> = {};
+      for (const s of r.details?.skipped || []) {
+        const key = String(s.reason || '').startsWith('already') ? 'already on Cloudinary'
+          : String(s.reason || '').startsWith('default file missing') ? 'default file missing'
+          : 'other';
+        reasons[key] = (reasons[key] || 0) + 1;
+      }
+      const reasonText = Object.entries(reasons).map(([k, v]) => `${v} ${k}`).join(', ');
+      setToast({ kind: 'ok', text: `Synced: ${r.uploaded} uploaded, ${r.skipped} skipped${reasonText ? ` (${reasonText})` : ''}, ${r.failed} failed.` });
       load();
     } catch (e: any) {
       setToast({ kind: 'err', text: e?.message || 'Bulk sync failed.' });

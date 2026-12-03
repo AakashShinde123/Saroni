@@ -6,6 +6,7 @@ import { Footer } from './Footer';
 import CookieConsent from '@/components/CookieConsent';
 import ZenAiAssistant from '@/components/ai/ZenAiAssistant';
 import FloatingPromoVideo from '@/components/promo/FloatingPromoVideo';
+import MaintenanceGate from '@/components/MaintenanceGate';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,7 +24,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     <>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1"><MaintenanceGate>{children}</MaintenanceGate></main>
         <Footer />
       </div>
       <CookieConsent />

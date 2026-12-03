@@ -76,6 +76,65 @@ node scripts/install-product-images.mjs
 (The script maps Drive files → DB slugs; ambiguous ones are parked in `frontend/public/products/unmatched/`.)
 Until the files exist the site shows a branded SVG placeholder pack — never a broken image. You can also upload photos per product in **Admin → Products**. Full guide: `docs/assets/GRAPHIC_REPLACEMENT_GUIDE.md`.
 
+## ☁️ Cloudinary — how graphics & images flow
+
+Cloudinary is the **storage layer**; the **database (Postgres/Neon) stays the source of truth**.
+Uploads write the file to Cloudinary and save the returned URL into the DB — the storefront always
+renders what the DB says. When Cloudinary is not configured the site still works: per-product
+uploads fall back to local `backend/uploads/` in development and graphics use the shipped assets.
+
+**One-time setup** (get the three values from cloudinary.com → Dashboard → API keys):
+
+```
+# backend/.env
+CLOUDINARY_CLOUD_NAME=your-cloud-name
+CLOUDINARY_API_KEY=your-api-key
+CLOUDINARY_API_SECRET=your-api-secret     # never exposed to the browser — uploads are signed server-side
+```
+
+Then restart the backend. Verify with `GET http://localhost:4000/api/v1/media/status` →
+`"cloudinary": true, "storage": "cloudinary"`.
+
+**Everyday flow:**
+
+| What | Where | What happens |
+|---|---|---|
+| Section graphics (hero, brand story, campaigns…) | **Admin → Graphics** — pick the slot (each shows its aspect-ratio badge), drag & drop the file | Uploads to `welnaceuticals/graphics/…` on Cloudinary, updates the `MediaAsset` row for that slot's asset id, old image is deleted, storefront swaps instantly (registry-driven, no deploy) |
+| One-click migration of all shipped artwork | **Admin → Graphics → "Sync all graphics → Cloudinary"** (`POST /api/v1/media/admin/sync-graphics`) | Pushes every local graphic to Cloudinary and rewrites the DB URLs; idempotent |
+| Product photos | **Admin → Products → edit → upload image** (`PUT /api/v1/media/admin/products/:id/image`) | Uploads to `welnaceuticals/products/`, stores URL on the product, deletes the replaced file |
+| Campaigns & floating video ads | **Admin → Marketing & Promotions / Promo Video** | Same signed-upload path, targeted folders |
+
+Transformations are automatic (`quality: auto`, `fetch_format: auto` → WebP/AVIF for modern browsers).
+Deleting or replacing through the admin UI also deletes the Cloudinary object — no orphaned files.
+Full pipeline reference (slot registry, aspect-ratio guard, seeded mapping): `docs/GRAPHICS-CLOUDINARY-PROCESS.md`.
+
+## 🔧 Maintenance mode
+
+**Admin → Settings → Maintenance → "Enable Maintenance Mode"** now actually works: the storefront
+shows a branded "tending the garden" screen with your custom message within ~45 s, and
+`/admin/*` is never gated, so you can always reach the toggle to switch it off. Backed by the
+public `GET /api/v1/design/config/maintenance` endpoint (fails open for the store if the API is
+unreachable). The Settings page also correctly reloads saved values now (it previously always
+showed defaults).
+
+## 💳 GoKwik checkout activation
+
+Checkout requires login by design (`/auth/login?redirect=/checkout`). With no GoKwik keys, the
+"Continue to GoKwik Checkout" button still creates your order — saved as **unpaid**, with an
+honest notice — and COD works fully. To switch on online payments, fill the values from your
+GoKwik merchant contract into `backend/.env`:
+
+```
+GOKWIK_APP_ID=…            # from GoKwik onboarding
+GOKWIK_APP_SECRET=…
+GOKWIK_ENV=production      # or sandbox first
+GOKWIK_SESSION_URL=…       # the exact session endpoint from the contract
+GOKWIK_WEBHOOK_SECRET=…    # webhook verification material
+```
+
+Restart the backend — the same button then hands over to GoKwik's hosted checkout, and the
+verified webhook (`POST /api/v1/payments/gokwik/webhook`) is the sole payment authority.
+
 ## 📚 Documentation index
 
 | Doc | What it covers |
@@ -99,7 +158,7 @@ Until the files exist the site shows a branded SVG placeholder pack — never a 
 | Backend | Node.js 20 + Express.js 4 + Prisma 5 |
 | Frontend | Next.js 14 (App Router) + Tailwind 3 + Fraunces/Inter variable fonts |
 | Mobile | React Native CLI 0.73 (customer + ERP apps) |
-| Payments | Razorpay + Eazebuzz |
+| Payments | GoKwik (primary online checkout) + COD — Razorpay retired from the active flow |
 | Communications | MSG91 + WATI |
 | AI | Anthropic the assistant toolchain (Healthzen AI tools) |
 
@@ -127,6 +186,22 @@ Copy `backend/.env.example` → `backend/.env`; required: `DATABASE_URL`, `JWT_A
 ## Database
 `npx prisma db push && npx prisma generate` (additive changes only in this pass: Shipment, Campaign, FloatingVideoAd). `postinstall` regenerates the client.
 
+**After every project upgrade** run inside `backend/`:
+
+```bash
+npm run db:sync     # prisma db push (additive, data-safe) + seed + admin resync
+```
+
+Upgrading the code against an old database (e.g. a Neon DB from a previous version) otherwise
+produces `P2021 table does not exist` / `P2022 column does not exist` errors — admin login 500,
+`/products` 500, "FloatingVideoAd does not exist". `npm run db:doctor` diagnoses; see
+`docs/DATABASE-TROUBLESHOOTING.md §1`.
+
+## Maintenance mode
+Admin → Settings → Maintenance toggles a storefront-wide maintenance screen (message editable,
+`/admin` always reachable). Enforcement: `GET /api/v1/design/config/maintenance` + the
+`MaintenanceGate` client component.
+
 ## Run
 Backend: `npm run dev` (stable nodemon config — ignores uploads/logs/generated) · Frontend+Admin: `npm run dev` (admin at `/admin`).
 
@@ -141,4 +216,4 @@ Backend: `npm run dev` (stable nodemon config — ignores uploads/logs/generated
 
 ## Security notes
 Rotate any credential that ever appeared in logs or shared archives (previous session reports exposed admin + QA passwords). Webhook secrets use timing-safe comparison. See `docs/audit/SECURITY_AUDIT.md`.
-# Saroni
+

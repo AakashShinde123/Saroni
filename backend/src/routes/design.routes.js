@@ -78,6 +78,34 @@ router.get('/config/section', async (req, res) => {
   }
 });
 
+/**
+ * GET /api/v1/design/config/maintenance → public storefront flag.
+ * Written by Admin → Settings → Maintenance (stored in Setting as strings by
+ * PUT /admin/settings). Only the exact string 'true' enables — a truthy-but-wrong
+ * stored value must never take the store down. Fails CLOSED: an API hiccup
+ * keeps the storefront open.
+ */
+router.get('/config/maintenance', async (req, res) => {
+  try {
+    const rows = await req.prisma.setting.findMany({
+      where: { key: { in: ['maintenanceMode', 'maintenanceMessage'] } },
+    });
+    const map = Object.fromEntries(rows.map((r) => [r.key, r.value]));
+    const enabled = String(map.maintenanceMode ?? '').trim().toLowerCase() === 'true';
+    res.json({
+      success: true,
+      maintenance: {
+        enabled,
+        message: enabled
+          ? (map.maintenanceMessage || 'We are currently undergoing scheduled maintenance. Please check back soon.')
+          : '',
+      },
+    });
+  } catch (error) {
+    res.json({ success: true, maintenance: { enabled: false, message: '' } });
+  }
+});
+
 /* ============================== ADMIN ============================== */
 router.use('/admin', verifyAdminToken);
 

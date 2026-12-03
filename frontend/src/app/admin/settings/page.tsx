@@ -79,7 +79,24 @@ export default function SettingsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        setSettings({ ...defaultSettings, ...data.data });
+        // GET /admin/settings returns { settings: { key: stringValue } } — the
+        // settings API stores every value as a string, so coerce back to the
+        // UI types using the shape of the defaults.
+        const saved: Record<string, unknown> = data?.settings ?? data?.data ?? {};
+        const merged: Settings = { ...defaultSettings };
+        for (const [key, value] of Object.entries(saved)) {
+          if (!(key in defaultSettings) || value === null || value === undefined) continue;
+          const def = (defaultSettings as unknown as Record<string, unknown>)[key];
+          if (typeof def === 'boolean') {
+            (merged as unknown as Record<string, unknown>)[key] = String(value).trim().toLowerCase() === 'true';
+          } else if (typeof def === 'number') {
+            const n = Number(value);
+            (merged as unknown as Record<string, unknown>)[key] = Number.isFinite(n) ? n : def;
+          } else {
+            (merged as unknown as Record<string, unknown>)[key] = String(value);
+          }
+        }
+        setSettings(merged);
       }
     } catch (error) {
       console.error('Error fetching settings:', error);
