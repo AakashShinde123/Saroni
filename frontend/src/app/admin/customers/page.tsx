@@ -194,14 +194,14 @@ export default function CustomersPage() {
           <div key={label} className="bg-white border border-border rounded-card p-4">
             <div className="flex items-center gap-3">
               <div className={`p-2 rounded-lg ${
-                variant === 'forest' ? 'bg-forest/10' :
+                variant === 'forest' ? 'bg-zinc-900/10' :
                 variant === 'destructive' ? 'bg-destructive/10' :
-                variant === 'muted' ? 'bg-muted/10' : 'bg-gold/10'
+                variant === 'muted' ? 'bg-muted/10' : 'bg-indigo-500/10'
               }`}>
                 <Icon className={`w-5 h-5 ${
-                  variant === 'forest' ? 'text-forest' :
+                  variant === 'forest' ? 'text-zinc-800' :
                   variant === 'destructive' ? 'text-destructive' :
-                  variant === 'muted' ? 'text-stone' : 'text-gold-dark'
+                  variant === 'muted' ? 'text-stone' : 'text-indigo-700'
                 }`} />
               </div>
               <div>
@@ -223,13 +223,13 @@ export default function CustomersPage() {
               placeholder="Search by name, email, or phone..."
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-              className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted"
+              className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest font-sans text-charcoal bg-white"
+            className="px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal bg-white"
           >
             <option value="">All Statuses</option>
             <option value="ACTIVE">Active</option>
@@ -243,7 +243,7 @@ export default function CustomersPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-forest mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-300 mx-auto"></div>
             <p className="font-sans text-stone mt-2">Loading customers...</p>
           </div>
         ) : customers.length === 0 ? (
@@ -254,7 +254,7 @@ export default function CustomersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-ivory border-b border-border">
+              <thead className="bg-zinc-50 border-b border-border">
                 <tr>
                   <th className="px-6 py-4 text-left text-xs font-sans font-semibold text-stone uppercase tracking-wider">Customer</th>
                   <th className="px-6 py-4 text-left text-xs font-sans font-semibold text-stone uppercase tracking-wider">Contact</th>
@@ -267,10 +267,10 @@ export default function CustomersPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {customers.map((customer) => (
-                  <tr key={customer.id} className="hover:bg-ivory/50 transition-colors">
+                  <tr key={customer.id} className="hover:bg-zinc-50/50 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-forest/10 rounded-full flex items-center justify-center text-forest font-sans font-semibold">
+                        <div className="w-10 h-10 bg-zinc-900/10 rounded-full flex items-center justify-center text-zinc-800 font-sans font-semibold">
                           {customer.name.charAt(0).toUpperCase()}
                         </div>
                         <span className="font-sans font-medium text-charcoal">{customer.name}</span>
@@ -309,15 +309,15 @@ export default function CustomersPage() {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => fetchCustomerDetails(customer.id)}
-                          className="p-2 hover:bg-ivory rounded-lg transition-colors"
+                          className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
                           title="View Details"
                         >
-                          <Eye className="w-5 h-5 text-stone hover:text-forest" />
+                          <Eye className="w-5 h-5 text-stone hover:text-zinc-800" />
                         </button>
                         <select
                           value={customer.status}
                           onChange={(e) => updateCustomerStatus(customer.id, e.target.value)}
-                          className="font-sans text-sm border border-border rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-forest text-charcoal bg-white"
+                          className="font-sans text-sm border border-border rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-charcoal bg-white"
                         >
                           <option value="ACTIVE">Active</option>
                           <option value="INACTIVE">Inactive</option>
@@ -339,14 +339,14 @@ export default function CustomersPage() {
               <button
                 onClick={() => setPage(p => Math.max(1, p - 1))}
                 disabled={page === 1}
-                className="px-4 py-2 border border-border rounded-lg font-sans text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ivory transition-colors text-charcoal"
+                className="px-4 py-2 border border-border rounded-lg font-sans text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-50 transition-colors text-charcoal"
               >
                 Previous
               </button>
               <button
                 onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                 disabled={page === totalPages}
-                className="px-4 py-2 border border-border rounded-lg font-sans text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ivory transition-colors text-charcoal"
+                className="px-4 py-2 border border-border rounded-lg font-sans text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-50 transition-colors text-charcoal"
               >
                 Next
               </button>
@@ -363,7 +363,7 @@ export default function CustomersPage() {
               <h2 className="font-serif text-xl font-bold text-charcoal">Customer Details</h2>
               <button
                 onClick={() => setShowModal(false)}
-                className="p-2 hover:bg-ivory rounded-lg transition-colors"
+                className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-stone" />
               </button>
@@ -371,7 +371,7 @@ export default function CustomersPage() {
 
             <div className="p-6 overflow-y-auto max-h-[calc(90vh-80px)]">
               <div className="flex items-start gap-4 mb-6">
-                <div className="w-16 h-16 bg-forest/10 rounded-card flex items-center justify-center text-forest text-2xl font-serif font-bold">
+                <div className="w-16 h-16 bg-zinc-900/10 rounded-card flex items-center justify-center text-zinc-800 text-2xl font-serif font-bold">
                   {selectedCustomer.name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1">
@@ -403,7 +403,7 @@ export default function CustomersPage() {
                   { label: 'Total Spent', value: formatCurrency(selectedCustomer.totalSpent) },
                   { label: 'Avg. Order Value', value: selectedCustomer.totalOrders > 0 ? formatCurrency(selectedCustomer.totalSpent / selectedCustomer.totalOrders) : '₹0' },
                 ].map(({ label, value }) => (
-                  <div key={label} className="bg-ivory rounded-lg p-4 text-center">
+                  <div key={label} className="bg-zinc-50 rounded-lg p-4 text-center">
                     <p className="font-serif text-2xl font-bold text-charcoal">{value}</p>
                     <p className="font-sans text-sm text-stone">{label}</p>
                   </div>
@@ -415,7 +415,7 @@ export default function CustomersPage() {
                   <h4 className="font-sans font-semibold text-charcoal mb-3">Saved Addresses</h4>
                   <div className="space-y-3">
                     {selectedCustomer.addresses.map((address) => (
-                      <div key={address.id} className="bg-ivory rounded-lg p-4">
+                      <div key={address.id} className="bg-zinc-50 rounded-lg p-4">
                         <div className="flex items-start justify-between">
                           <div className="flex items-start gap-3">
                             <MapPin className="w-5 h-5 text-stone mt-0.5" />
@@ -443,14 +443,14 @@ export default function CustomersPage() {
               <div>
                 <h4 className="font-sans font-semibold text-charcoal mb-3">Recent Orders</h4>
                 {customerOrders.length === 0 ? (
-                  <div className="bg-ivory rounded-lg p-6 text-center">
+                  <div className="bg-zinc-50 rounded-lg p-6 text-center">
                     <ShoppingBag className="w-10 h-10 text-muted mx-auto" />
                     <p className="font-sans text-stone mt-2">No orders yet</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {customerOrders.map((order) => (
-                      <div key={order.id} className="bg-ivory rounded-lg p-4 flex items-center justify-between">
+                      <div key={order.id} className="bg-zinc-50 rounded-lg p-4 flex items-center justify-between">
                         <div>
                           <p className="font-sans font-medium text-charcoal">#{order.orderNumber}</p>
                           <p className="font-sans text-sm text-stone">

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import {
   Settings, Store, Truck, Bell, Globe, CheckCircle, AlertCircle, RefreshCw
 } from 'lucide-react';
+import GraphicUrlField, { SLOTS } from '@/components/admin/GraphicUrlField';
 import { Button } from '@/components/ui';
 
 interface Settings {
@@ -53,7 +54,7 @@ const defaultSettings: Settings = {
 
 type TabKey = 'store' | 'shipping' | 'notifications' | 'seo' | 'maintenance';
 
-const inputClass = "w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted";
+const inputClass = "w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted";
 const labelClass = "block font-sans text-sm font-medium text-charcoal mb-1";
 
 export default function SettingsPage() {
@@ -130,7 +131,7 @@ export default function SettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-forest"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-300"></div>
       </div>
     );
   }
@@ -145,7 +146,7 @@ export default function SettingsPage() {
         </div>
         <div className="flex items-center gap-3">
           {saved && (
-            <span className="flex items-center gap-2 font-sans text-forest text-sm">
+            <span className="flex items-center gap-2 font-sans text-zinc-800 text-sm">
               <CheckCircle className="w-5 h-5" />
               Saved successfully
             </span>
@@ -179,7 +180,7 @@ export default function SettingsPage() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`flex items-center gap-2 px-6 py-4 font-sans text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
                   activeTab === tab.key
-                    ? 'border-forest text-forest'
+                    ? 'border-zinc-300 text-zinc-800'
                     : 'border-transparent text-stone hover:text-charcoal'
                 }`}
               >
@@ -222,26 +223,14 @@ export default function SettingsPage() {
                 <h3 className="font-serif text-lg font-semibold text-charcoal mb-4">Branding</h3>
                 <div className="grid gap-4">
                   <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className={labelClass}>Logo URL</label>
-                      <div className="flex gap-2">
-                        <input type="url" value={settings.logoUrl} onChange={(e) => updateSetting('logoUrl', e.target.value)} className={inputClass} placeholder="https://..." />
-                        {settings.logoUrl && <img src={settings.logoUrl} alt="Logo" className="w-10 h-10 rounded-lg object-contain bg-ivory border border-border" />}
-                      </div>
-                    </div>
-                    <div>
-                      <label className={labelClass}>Favicon URL</label>
-                      <div className="flex gap-2">
-                        <input type="url" value={settings.faviconUrl} onChange={(e) => updateSetting('faviconUrl', e.target.value)} className={inputClass} placeholder="https://..." />
-                        {settings.faviconUrl && <img src={settings.faviconUrl} alt="Favicon" className="w-10 h-10 rounded-lg object-contain bg-ivory border border-border" />}
-                      </div>
-                    </div>
+                    <GraphicUrlField label="Logo (Cloudinary)" value={settings.logoUrl} onChange={(v) => updateSetting('logoUrl', v)} slot={SLOTS.siteLogo} placeholder="Wordmark fallback" />
+                    <GraphicUrlField label="Favicon (Cloudinary)" value={settings.faviconUrl} onChange={(v) => updateSetting('faviconUrl', v)} slot={SLOTS.siteFavicon} placeholder="Default favicon" />
                   </div>
                   <div>
                     <label className={labelClass}>Primary Color</label>
                     <div className="flex gap-3 items-center">
                       <input type="color" value={settings.primaryColor} onChange={(e) => updateSetting('primaryColor', e.target.value)} className="w-12 h-10 rounded-lg cursor-pointer border border-border" />
-                      <input type="text" value={settings.primaryColor} onChange={(e) => updateSetting('primaryColor', e.target.value)} className="w-32 px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest font-sans text-charcoal" />
+                      <input type="text" value={settings.primaryColor} onChange={(e) => updateSetting('primaryColor', e.target.value)} className="w-32 px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal" />
                     </div>
                   </div>
                 </div>
@@ -279,7 +268,7 @@ export default function SettingsPage() {
                   </div>
                   <div className="flex items-end">
                     <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" checked={settings.taxIncluded} onChange={(e) => updateSetting('taxIncluded', e.target.checked)} className="w-5 h-5 rounded border-border text-forest focus:ring-forest" />
+                      <input type="checkbox" checked={settings.taxIncluded} onChange={(e) => updateSetting('taxIncluded', e.target.checked)} className="w-5 h-5 rounded border-border text-zinc-800 focus:ring-indigo-500" />
                       <span className="font-sans text-sm text-charcoal">Prices include tax</span>
                     </label>
                   </div>
@@ -340,7 +329,7 @@ export default function SettingsPage() {
                     <p className="font-sans text-xs text-stone mt-1">Email address to receive new order notifications</p>
                   </div>
                   <label className="flex items-center gap-3 cursor-pointer">
-                    <input type="checkbox" checked={settings.enableEmailNotifications} onChange={(e) => updateSetting('enableEmailNotifications', e.target.checked)} className="w-5 h-5 rounded border-border text-forest focus:ring-forest" />
+                    <input type="checkbox" checked={settings.enableEmailNotifications} onChange={(e) => updateSetting('enableEmailNotifications', e.target.checked)} className="w-5 h-5 rounded border-border text-zinc-800 focus:ring-indigo-500" />
                     <span className="font-sans text-sm text-charcoal">Enable email notifications</span>
                   </label>
                 </div>
@@ -349,7 +338,7 @@ export default function SettingsPage() {
               <div>
                 <h3 className="font-serif text-lg font-semibold text-charcoal mb-4">SMS Notifications</h3>
                 <label className="flex items-center gap-3 cursor-pointer">
-                  <input type="checkbox" checked={settings.enableSmsNotifications} onChange={(e) => updateSetting('enableSmsNotifications', e.target.checked)} className="w-5 h-5 rounded border-border text-forest focus:ring-forest" />
+                  <input type="checkbox" checked={settings.enableSmsNotifications} onChange={(e) => updateSetting('enableSmsNotifications', e.target.checked)} className="w-5 h-5 rounded border-border text-zinc-800 focus:ring-indigo-500" />
                   <span className="font-sans text-sm text-charcoal">Enable SMS notifications (requires SMS gateway)</span>
                 </label>
               </div>
@@ -410,9 +399,9 @@ export default function SettingsPage() {
           {/* Maintenance Tab */}
           {activeTab === 'maintenance' && (
             <div className="space-y-6 max-w-2xl">
-              <div className="bg-gold/10 border border-gold/20 rounded-lg p-4">
+              <div className="bg-indigo-500/10 border border-indigo-300/20 rounded-lg p-4">
                 <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-gold-dark mt-0.5 flex-shrink-0" />
+                  <AlertCircle className="w-5 h-5 text-indigo-700 mt-0.5 flex-shrink-0" />
                   <div>
                     <h4 className="font-sans font-medium text-charcoal">Warning</h4>
                     <p className="font-sans text-sm text-stone mt-1">
@@ -423,7 +412,7 @@ export default function SettingsPage() {
               </div>
 
               <label className="flex items-center gap-3 cursor-pointer">
-                <input type="checkbox" checked={settings.maintenanceMode} onChange={(e) => updateSetting('maintenanceMode', e.target.checked)} className="w-5 h-5 rounded border-border text-forest focus:ring-forest" />
+                <input type="checkbox" checked={settings.maintenanceMode} onChange={(e) => updateSetting('maintenanceMode', e.target.checked)} className="w-5 h-5 rounded border-border text-zinc-800 focus:ring-indigo-500" />
                 <span className="font-sans text-sm font-medium text-charcoal">Enable Maintenance Mode</span>
               </label>
 

@@ -177,11 +177,11 @@ export default function AdminOrdersPage() {
               onClick={() => setStatusFilter(statusFilter === status ? '' : status)}
               className={`p-4 rounded-card border transition-all text-left ${
                 statusFilter === status
-                  ? 'border-forest bg-forest/5'
-                  : 'border-border bg-white hover:border-forest/30'
+                  ? 'border-zinc-300 bg-zinc-900/5'
+                  : 'border-border bg-white hover:border-zinc-300/30'
               }`}
             >
-              <statusInfo.icon className={`w-6 h-6 mb-2 ${statusFilter === status ? 'text-forest' : 'text-stone'}`} />
+              <statusInfo.icon className={`w-6 h-6 mb-2 ${statusFilter === status ? 'text-zinc-800' : 'text-stone'}`} />
               <p className="font-serif text-2xl font-bold text-charcoal">{count}</p>
               <p className="font-sans text-sm text-stone">{statusInfo.label}</p>
             </button>
@@ -199,7 +199,7 @@ export default function AdminOrdersPage() {
               placeholder="Search by order number, customer name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted"
+              className="w-full pl-12 pr-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted"
             />
           </div>
 
@@ -207,7 +207,7 @@ export default function AdminOrdersPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest font-sans text-charcoal bg-white"
+              className="px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal bg-white"
             >
               <option value="">All Status</option>
               {statusOptions.map(status => (
@@ -218,7 +218,7 @@ export default function AdminOrdersPage() {
             <button
               onClick={() => setShowFilters(!showFilters)}
               className={`flex items-center gap-2 px-4 py-2.5 border rounded-lg font-sans text-sm transition-colors ${
-                showFilters ? 'border-forest bg-forest/5 text-forest' : 'border-border text-stone hover:bg-ivory'
+                showFilters ? 'border-zinc-300 bg-zinc-900/5 text-zinc-800' : 'border-border text-stone hover:bg-zinc-50'
               }`}
             >
               <Calendar className="w-5 h-5" />
@@ -255,7 +255,7 @@ export default function AdminOrdersPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-ivory border-b border-border">
+            <thead className="bg-zinc-50 border-b border-border">
               <tr>
                 <th className="px-4 py-3 text-left text-sm font-sans font-semibold text-stone">Order</th>
                 <th className="px-4 py-3 text-left text-sm font-sans font-semibold text-stone">Customer</th>
@@ -271,7 +271,7 @@ export default function AdminOrdersPage() {
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i}>
                     <td colSpan={7} className="px-4 py-4">
-                      <div className="h-12 bg-ivory rounded animate-pulse" />
+                      <div className="h-12 bg-zinc-50 rounded animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -284,7 +284,7 @@ export default function AdminOrdersPage() {
                 </tr>
               ) : (
                 orders.map((order) => (
-                  <tr key={order.id} className="hover:bg-ivory/50 transition-colors">
+                  <tr key={order.id} className="hover:bg-zinc-50/50 transition-colors">
                     <td className="px-4 py-3">
                       <p className="font-sans font-medium text-charcoal">#{order.orderNumber}</p>
                     </td>
@@ -302,7 +302,7 @@ export default function AdminOrdersPage() {
                       <select
                         value={order.status}
                         onChange={(e) => handleStatusUpdate(order.id, e.target.value)}
-                        className="px-3 py-1 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-forest"
+                        className="px-3 py-1 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-indigo-500"
                       >
                         {statusOptions.map(status => (
                           <option key={status.value} value={status.value}>{status.label}</option>
@@ -315,7 +315,7 @@ export default function AdminOrdersPage() {
                     <td className="px-4 py-3">
                       <button
                         onClick={() => fetchOrderDetails(order.id)}
-                        className="p-2 text-stone hover:text-forest hover:bg-forest/5 rounded-lg transition-colors"
+                        className="p-2 text-stone hover:text-zinc-800 hover:bg-zinc-900/5 rounded-lg transition-colors"
                         title="View Details"
                       >
                         <Eye className="w-4 h-4" />
@@ -335,14 +335,14 @@ export default function AdminOrdersPage() {
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-zinc-50 transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-zinc-50 transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -360,7 +360,7 @@ export default function AdminOrdersPage() {
                 <h2 className="font-serif font-semibold text-charcoal">Order #{selectedOrder.orderNumber}</h2>
                 <p className="font-sans text-sm text-stone">{formatDate(selectedOrder.createdAt)}</p>
               </div>
-              <button onClick={() => setSelectedOrder(null)} className="p-2 hover:bg-ivory rounded-lg transition-colors">
+              <button onClick={() => setSelectedOrder(null)} className="p-2 hover:bg-zinc-50 rounded-lg transition-colors">
                 <X className="w-5 h-5 text-stone" />
               </button>
             </div>
@@ -371,7 +371,7 @@ export default function AdminOrdersPage() {
                 <select
                   value={selectedOrder.status}
                   onChange={(e) => handleStatusUpdate(selectedOrder.id, e.target.value)}
-                  className="px-3 py-1.5 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-forest"
+                  className="px-3 py-1.5 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-indigo-500"
                 >
                   {statusOptions.map(status => (
                     <option key={status.value} value={status.value}>{status.label}</option>
@@ -379,7 +379,7 @@ export default function AdminOrdersPage() {
                 </select>
               </div>
 
-              <div className="bg-ivory rounded-lg p-4">
+              <div className="bg-zinc-50 rounded-lg p-4">
                 <h3 className="font-sans font-medium text-charcoal mb-2">Customer</h3>
                 <p className="font-sans text-stone">{selectedOrder.user?.name}</p>
                 <p className="font-sans text-sm text-stone">{selectedOrder.user?.email}</p>
@@ -389,7 +389,7 @@ export default function AdminOrdersPage() {
               </div>
 
               {selectedOrder.shippingAddress && (
-                <div className="bg-ivory rounded-lg p-4">
+                <div className="bg-zinc-50 rounded-lg p-4">
                   <h3 className="font-sans font-medium text-charcoal mb-2">Shipping Address</h3>
                   <p className="font-sans text-stone">
                     {selectedOrder.shippingAddress.street}<br />
@@ -403,7 +403,7 @@ export default function AdminOrdersPage() {
                 <h3 className="font-sans font-medium text-charcoal mb-3">Items</h3>
                 <div className="space-y-3">
                   {selectedOrder.items?.map((item) => (
-                    <div key={item.id} className="flex items-center gap-4 p-3 bg-ivory rounded-lg">
+                    <div key={item.id} className="flex items-center gap-4 p-3 bg-zinc-50 rounded-lg">
                       <div className="w-12 h-12 bg-white border border-border rounded-lg overflow-hidden">
                         {item.product?.images?.[0]?.url ? (
                           <img src={item.product.images[0].url} alt="" className="w-full h-full object-cover" />
@@ -452,7 +452,7 @@ export default function AdminOrdersPage() {
                   <div className="space-y-3">
                     {selectedOrder.statusHistory.map((history, index) => (
                       <div key={index} className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-full bg-ivory border border-border flex items-center justify-center flex-shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-zinc-50 border border-border flex items-center justify-center flex-shrink-0">
                           <span className="font-sans text-xs font-medium text-stone">{index + 1}</span>
                         </div>
                         <div>

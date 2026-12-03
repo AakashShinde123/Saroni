@@ -7,6 +7,7 @@ import { categoriesApi } from '@/lib/api';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Graphic } from '@/components/Graphic';
 import { OrganicBlob, OrganicWave } from '@/components/organic';
+import { ENVIRONMENTS } from '@/lib/nature';
 import { goalForSlug } from '@/lib/catalog';
 
 // Map category slugs to Lucide botanical icons
@@ -62,8 +63,8 @@ export default function CategoriesPage() {
         <div className="container-page relative pb-16 pt-12 text-center md:pb-20 md:pt-14">
           <p className="eyebrow hero-rise text-champagne">Explore</p>
           <h1 className="display h-section hero-rise mt-4 text-ivory" style={{ ["--d" as string]: "120ms" }}>Healing <em className="text-champagne">categories</em></h1>
-          <p className="hero-rise mx-auto mt-4 max-w-md text-sm text-ivory/65" style={{ ["--d" as string]: "240ms" }}>
-            Browse our complete range of authentic Ayurvedic formulations, organised by concern.
+          <p className="hero-rise mx-auto mt-4 max-w-lg text-sm text-ivory/65" style={{ ["--d" as string]: "240ms" }}>
+            Browse our complete range of authentic Ayurvedic formulations — drawn from forest botanicals, earth minerals and modern formulation science, organised by concern.
           </p>
         </div>
         <div className="absolute inset-x-0 bottom-[-1px]"><OrganicWave variant={3} fill="#FAF6EB" height={64} flip /></div>
@@ -93,7 +94,7 @@ export default function CategoriesPage() {
                   >
                     <OrganicBlob shape={(i % 6) + 1} color="#fff" opacity={0.28} className="-bottom-[25%] -right-[10%] h-[85%] w-[70%]" delay={i} />
                     <div className="relative z-10 flex h-full max-w-[62%] flex-col">
-                      <p className="eyebrow text-[0.66rem] opacity-75">{g.short}</p>
+                      <p className="eyebrow text-[0.66rem] opacity-75">{g.short} · {ENVIRONMENTS[g.environment].label}</p>
                       <h2 className="display mt-3 text-3xl lg:text-4xl">{category.name}</h2>
                       <p className="mt-2 hidden text-sm leading-snug opacity-80 sm:block">{g.blurb}</p>
                       <span className="mt-auto inline-flex items-center gap-3 text-sm font-semibold">

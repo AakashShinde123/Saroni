@@ -123,20 +123,20 @@ export default function AdminInventoryPage() {
         <button
           onClick={() => setFilter('')}
           className={`p-4 rounded-card border text-left transition-all ${
-            filter === '' ? 'border-forest bg-forest/5' : 'border-border bg-white hover:border-forest/30'
+            filter === '' ? 'border-zinc-300 bg-zinc-900/5' : 'border-border bg-white hover:border-zinc-300/30'
           }`}
         >
-          <Package className={`w-6 h-6 mb-2 ${filter === '' ? 'text-forest' : 'text-stone'}`} />
+          <Package className={`w-6 h-6 mb-2 ${filter === '' ? 'text-zinc-800' : 'text-stone'}`} />
           <p className="font-serif text-2xl font-bold text-charcoal">{products.length}</p>
           <p className="font-sans text-sm text-stone">All Products</p>
         </button>
         <button
           onClick={() => setFilter(filter === 'low' ? '' : 'low')}
           className={`p-4 rounded-card border text-left transition-all ${
-            filter === 'low' ? 'border-gold bg-gold/5' : 'border-border bg-white hover:border-gold/30'
+            filter === 'low' ? 'border-indigo-300 bg-indigo-500/5' : 'border-border bg-white hover:border-indigo-300/30'
           }`}
         >
-          <AlertTriangle className={`w-6 h-6 mb-2 ${filter === 'low' ? 'text-gold-dark' : 'text-stone'}`} />
+          <AlertTriangle className={`w-6 h-6 mb-2 ${filter === 'low' ? 'text-indigo-700' : 'text-stone'}`} />
           <p className="font-serif text-2xl font-bold text-charcoal">
             {products.filter(p => p.stockQuantity <= p.lowStockThreshold && p.stockQuantity > 0).length}
           </p>
@@ -160,7 +160,7 @@ export default function AdminInventoryPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-ivory border-b border-border">
+            <thead className="bg-zinc-50 border-b border-border">
               <tr>
                 <th className="px-4 py-3 text-left font-sans text-sm font-semibold text-stone">Product</th>
                 <th className="px-4 py-3 text-left font-sans text-sm font-semibold text-stone">SKU</th>
@@ -176,7 +176,7 @@ export default function AdminInventoryPage() {
                 Array.from({ length: 10 }).map((_, i) => (
                   <tr key={i}>
                     <td colSpan={7} className="px-4 py-4">
-                      <div className="h-10 bg-ivory rounded animate-pulse" />
+                      <div className="h-10 bg-zinc-50 rounded animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -194,7 +194,7 @@ export default function AdminInventoryPage() {
                   const isEdited = editedStock[product.id] !== undefined;
 
                   return (
-                    <tr key={product.id} className={`transition-colors ${isEdited ? 'bg-gold/5' : 'hover:bg-ivory/50'}`}>
+                    <tr key={product.id} className={`transition-colors ${isEdited ? 'bg-indigo-500/5' : 'hover:bg-zinc-50/50'}`}>
                       <td className="px-4 py-3">
                         <p className="font-sans font-medium text-charcoal line-clamp-1">{product.name}</p>
                       </td>
@@ -216,8 +216,8 @@ export default function AdminInventoryPage() {
                           onChange={(e) => handleStockChange(product.id, parseInt(e.target.value) || 0)}
                           className={`w-24 px-3 py-1.5 border rounded-lg font-sans text-center font-medium text-charcoal transition-colors ${
                             isEdited
-                              ? 'border-gold bg-gold/5 focus:ring-2 focus:ring-gold'
-                              : 'border-border focus:ring-2 focus:ring-forest focus:border-transparent'
+                              ? 'border-indigo-300 bg-indigo-500/5 focus:ring-2 focus:ring-indigo-500'
+                              : 'border-border focus:ring-2 focus:ring-indigo-500 focus:border-transparent'
                           }`}
                         />
                       </td>
@@ -239,14 +239,14 @@ export default function AdminInventoryPage() {
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-zinc-50 transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 hover:bg-zinc-50 transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -257,7 +257,7 @@ export default function AdminInventoryPage() {
 
       {/* Unsaved Changes Warning */}
       {hasChanges && (
-        <div className="fixed bottom-4 right-4 bg-white border border-gold/30 rounded-card p-4 shadow-card-hover">
+        <div className="fixed bottom-4 right-4 bg-white border border-indigo-300/30 rounded-card p-4 shadow-card-hover">
           <p className="font-sans font-medium text-charcoal">
             You have unsaved changes ({Object.keys(editedStock).length} products)
           </p>

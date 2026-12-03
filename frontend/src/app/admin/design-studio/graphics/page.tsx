@@ -193,16 +193,16 @@ export default function AssetLibraryPage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2.5">
-              <ImageIcon className="h-6 w-6 text-emerald-700" /> Graphics &amp; Visual Assets
+              <ImageIcon className="h-6 w-6 text-slate-700" /> Graphics &amp; Visual Assets
             </h1>
             <p className="mt-1 text-sm text-gray-500">Saroni Asset Manager — every graphic individually replaceable, on Cloudinary, tracked in the database.</p>
           </div>
           <div className="flex items-center gap-3">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${cloudinaryLive ? 'bg-emerald-50 text-emerald-700' : cloudinaryLive === false ? 'bg-amber-50 text-amber-700' : 'bg-gray-100 text-gray-500'}`}>
-              <span className={`h-2 w-2 rounded-full ${cloudinaryLive ? 'bg-emerald-500' : cloudinaryLive === false ? 'bg-amber-500' : 'bg-gray-400'}`} />
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${cloudinaryLive ? 'bg-slate-50 text-slate-700' : cloudinaryLive === false ? 'bg-amber-50 text-amber-700' : 'bg-gray-100 text-gray-500'}`}>
+              <span className={`h-2 w-2 rounded-full ${cloudinaryLive ? 'bg-slate-500' : cloudinaryLive === false ? 'bg-amber-500' : 'bg-gray-400'}`} />
               {cloudinaryLive === true ? 'Cloudinary connected' : cloudinaryLive === false ? 'Cloudinary not configured' : 'Checking…'}
             </span>
-            <button onClick={syncAll} disabled={syncing} className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60">
+            <button onClick={syncAll} disabled={syncing} className="inline-flex items-center gap-2 rounded-lg bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60">
               {syncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />} Sync all → Cloudinary
             </button>
           </div>
@@ -219,7 +219,7 @@ export default function AssetLibraryPage() {
       </div>
 
       {toast && (
-        <div className={`sticky top-3 z-50 mx-6 mt-4 flex items-start gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : toast.kind === 'warn' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
+        <div className={`sticky top-3 z-50 mx-6 mt-4 flex items-start gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-slate-200 bg-slate-50 text-slate-800' : toast.kind === 'warn' ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
           {toast.kind === 'ok' ? <Check className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />}
           <span className="whitespace-pre-wrap">{toast.text}</span>
           <button onClick={() => setToast(null)} className="ml-auto"><X className="h-4 w-4" /></button>
@@ -234,11 +234,11 @@ export default function AssetLibraryPage() {
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
                 <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search asset id or name…"
-                  className="w-64 rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-emerald-600" />
+                  className="w-64 rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-slate-600" />
               </div>
               {([['page', 'Page'], ['section', 'Section'], ['category', 'Category'], ['format', 'Format']] as const).map(([key, label]) => (
                 <select key={key} value={filters[key] || ''} onChange={(e) => setFilters((f) => ({ ...f, [key]: e.target.value }))}
-                  className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600">
+                  className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-slate-600">
                   <option value="">{label}: all</option>
                   {(facets[key === 'page' ? 'pages' : key === 'section' ? 'sections' : key === 'category' ? 'categories' : 'formats'] || []).map((v: string) => (
                     <option key={v} value={v}>{v}</option>
@@ -263,12 +263,12 @@ export default function AssetLibraryPage() {
                       <button onClick={() => openDrawer(a)} className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-gray-100 ring-1 ring-gray-200" title="Open details">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={a.url} alt={a.alt || a.assetId} className="h-full w-full object-cover" />
-                        {a.overridden && <span className="absolute right-1 top-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[0.55rem] font-bold text-white">CLOUDINARY</span>}
+                        {a.overridden && <span className="absolute right-1 top-1 rounded bg-slate-600 px-1.5 py-0.5 text-[0.55rem] font-bold text-white">CLOUDINARY</span>}
                       </button>
                       <div className="min-w-0 flex-1">
-                        <button onClick={() => openDrawer(a)} className="block truncate font-mono text-xs font-bold text-gray-900 hover:text-emerald-700">{a.assetId}</button>
+                        <button onClick={() => openDrawer(a)} className="block truncate font-mono text-xs font-bold text-gray-900 hover:text-slate-700">{a.assetId}</button>
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-semibold text-emerald-700">{a.aspectRatio} · {a.orientation}</span>
+                          <span className="rounded-full bg-slate-50 px-2 py-0.5 text-[0.65rem] font-semibold text-slate-700">{a.aspectRatio} · {a.orientation}</span>
                           <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[0.65rem] font-semibold text-gray-600">{a.format} · {a.width}×{a.height}</span>
                           {a.variant && <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[0.65rem] font-semibold text-indigo-700">{a.variant}</span>}
                         </div>
@@ -301,7 +301,7 @@ export default function AssetLibraryPage() {
           <>
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <input value={productQuery} onChange={(e) => setProductQuery(e.target.value)} placeholder="Search products…"
-                className="w-72 rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-600" />
+                className="w-72 rounded-lg border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-slate-600" />
               <p className="text-sm text-gray-500">{filteredProducts.length} products · one primary image each (cards, hero, product page)</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -322,7 +322,7 @@ export default function AssetLibraryPage() {
                         <p className="truncate text-sm font-semibold text-gray-900">{p.name}</p>
                         <p className="truncate font-mono text-[0.68rem] text-gray-400">{p.slug}</p>
                         {url ? (
-                          <span className="mt-1 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[0.65rem] font-semibold text-emerald-700">Image set</span>
+                          <span className="mt-1 inline-block rounded-full bg-slate-50 px-2 py-0.5 text-[0.65rem] font-semibold text-slate-700">Image set</span>
                         ) : (
                           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[0.65rem] font-semibold text-amber-700">
                             <AlertTriangle className="h-3 w-3" /> No image — placeholder shows
@@ -369,7 +369,7 @@ export default function AssetLibraryPage() {
                   <label key={key} className="block">
                     <span className="mb-1 block text-xs font-semibold text-gray-600">{label}</span>
                     <input value={(drawer as any)[key] ?? ''} onChange={(e) => setDrawer({ ...drawer, [key]: e.target.value })}
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-emerald-600" />
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-slate-600" />
                   </label>
                 ))}
                 <div className="rounded-lg bg-gray-50 p-3 text-xs text-gray-500">
@@ -378,7 +378,7 @@ export default function AssetLibraryPage() {
                   {drawer.createdBy && <p className="mt-1"><span className="font-semibold text-gray-700">Last upload by:</span> {drawer.createdBy}</p>}
                 </div>
                 <button onClick={saveMeta} disabled={busy === drawer.assetId}
-                  className="w-full rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">
+                  className="w-full rounded-lg bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
                   {busy === drawer.assetId ? 'Saving…' : 'Save metadata'}
                 </button>
               </div>

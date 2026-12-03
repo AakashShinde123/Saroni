@@ -186,7 +186,7 @@ export default function ChatSupportPage() {
                 placeholder="Search conversations..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-sm text-charcoal placeholder:text-muted"
+                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-sm text-charcoal placeholder:text-muted"
               />
             </div>
             <div className="flex items-center gap-1">
@@ -196,8 +196,8 @@ export default function ChatSupportPage() {
                   onClick={() => setStatusFilter(status)}
                   className={`px-3 py-1.5 rounded-lg font-sans text-xs font-medium capitalize transition-colors ${
                     statusFilter === status
-                      ? 'bg-forest text-white'
-                      : 'bg-ivory text-stone hover:bg-forest/10'
+                      ? 'bg-zinc-900 text-white'
+                      : 'bg-zinc-50 text-stone hover:bg-zinc-900/10'
                   }`}
                 >
                   {status}
@@ -218,16 +218,16 @@ export default function ChatSupportPage() {
                 <button
                   key={conversation.id}
                   onClick={() => setSelectedConversation(conversation)}
-                  className={`w-full p-4 flex items-start gap-3 border-b border-border hover:bg-ivory/50 transition-colors text-left ${
-                    selectedConversation?.id === conversation.id ? 'bg-forest/5' : ''
+                  className={`w-full p-4 flex items-start gap-3 border-b border-border hover:bg-zinc-50/50 transition-colors text-left ${
+                    selectedConversation?.id === conversation.id ? 'bg-zinc-900/5' : ''
                   }`}
                 >
                   <div className="relative flex-shrink-0">
-                    <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center text-forest font-sans font-semibold">
+                    <div className="w-12 h-12 bg-zinc-900/10 rounded-full flex items-center justify-center text-zinc-800 font-sans font-semibold">
                       {conversation.customerName.charAt(0)}
                     </div>
                     {conversation.status === 'active' && (
-                      <div className="absolute bottom-0 right-0 w-3 h-3 bg-forest border-2 border-white rounded-full" />
+                      <div className="absolute bottom-0 right-0 w-3 h-3 bg-zinc-900 border-2 border-white rounded-full" />
                     )}
                   </div>
 
@@ -249,13 +249,13 @@ export default function ChatSupportPage() {
                       </Badge>
                       <div className="flex items-center gap-2">
                         {conversation.unreadCount > 0 && (
-                          <span className="w-5 h-5 bg-forest text-white font-sans text-xs font-bold rounded-full flex items-center justify-center">
+                          <span className="w-5 h-5 bg-zinc-900 text-white font-sans text-xs font-bold rounded-full flex items-center justify-center">
                             {conversation.unreadCount}
                           </span>
                         )}
-                        <button onClick={(e) => toggleStar(conversation.id, e)} className="p-1 hover:bg-ivory rounded">
+                        <button onClick={(e) => toggleStar(conversation.id, e)} className="p-1 hover:bg-zinc-50 rounded">
                           {conversation.starred ? (
-                            <Star className="w-4 h-4 text-gold-dark fill-gold-dark" />
+                            <Star className="w-4 h-4 text-indigo-700 fill-gold-dark" />
                           ) : (
                             <StarOff className="w-4 h-4 text-stone" />
                           )}
@@ -277,11 +277,11 @@ export default function ChatSupportPage() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setSelectedConversation(null)}
-                  className="md:hidden p-2 hover:bg-ivory rounded-lg"
+                  className="md:hidden p-2 hover:bg-zinc-50 rounded-lg"
                 >
                   <ChevronDown className="w-5 h-5 rotate-90 text-stone" />
                 </button>
-                <div className="w-10 h-10 bg-forest/10 rounded-full flex items-center justify-center text-forest font-sans font-semibold">
+                <div className="w-10 h-10 bg-zinc-900/10 rounded-full flex items-center justify-center text-zinc-800 font-sans font-semibold">
                   {selectedConversation.customerName.charAt(0)}
                 </div>
                 <div>
@@ -293,7 +293,7 @@ export default function ChatSupportPage() {
                 <select
                   value={selectedConversation.status}
                   onChange={(e) => updateStatus(e.target.value as Conversation['status'])}
-                  className="px-3 py-1.5 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-forest"
+                  className="px-3 py-1.5 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="active">Active</option>
                   <option value="pending">Pending</option>
@@ -301,7 +301,7 @@ export default function ChatSupportPage() {
                 </select>
                 <button
                   onClick={() => setShowDetails(!showDetails)}
-                  className="p-2 hover:bg-ivory rounded-lg transition-colors"
+                  className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
                 >
                   <User className="w-5 h-5 text-stone" />
                 </button>
@@ -309,7 +309,7 @@ export default function ChatSupportPage() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-ivory">
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-zinc-50">
               {messages.map(message => (
                 <div
                   key={message.id}
@@ -319,7 +319,7 @@ export default function ChatSupportPage() {
                     <div
                       className={`px-4 py-3 rounded-2xl font-sans text-sm ${
                         message.sender === 'admin'
-                          ? 'bg-forest text-white rounded-br-md'
+                          ? 'bg-zinc-900 text-white rounded-br-md'
                           : 'bg-white border border-border text-charcoal rounded-bl-md shadow-sm'
                       }`}
                     >
@@ -329,7 +329,7 @@ export default function ChatSupportPage() {
                       <span className="font-sans text-xs text-stone">{formatTime(message.timestamp)}</span>
                       {message.sender === 'admin' && (
                         message.read ? (
-                          <CheckCheck className="w-3 h-3 text-forest" />
+                          <CheckCheck className="w-3 h-3 text-zinc-800" />
                         ) : (
                           <Check className="w-3 h-3 text-stone" />
                         )
@@ -344,10 +344,10 @@ export default function ChatSupportPage() {
             {/* Message Input */}
             <div className="p-4 border-t border-border bg-white">
               <div className="flex items-center gap-3">
-                <button className="p-2 text-stone hover:text-charcoal hover:bg-ivory rounded-lg transition-colors">
+                <button className="p-2 text-stone hover:text-charcoal hover:bg-zinc-50 rounded-lg transition-colors">
                   <Paperclip className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-stone hover:text-charcoal hover:bg-ivory rounded-lg transition-colors">
+                <button className="p-2 text-stone hover:text-charcoal hover:bg-zinc-50 rounded-lg transition-colors">
                   <ImageIcon className="w-5 h-5" />
                 </button>
                 <input
@@ -356,31 +356,31 @@ export default function ChatSupportPage() {
                   onChange={(e) => setNewMessage(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                   placeholder="Type your message..."
-                  className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted"
+                  className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted"
                 />
                 <button
                   onClick={handleSendMessage}
                   disabled={!newMessage.trim()}
-                  className="p-2.5 bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="p-2.5 bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   <Send className="w-5 h-5" />
                 </button>
               </div>
               <div className="flex items-center gap-4 mt-3">
-                <button className="font-sans text-xs text-stone hover:text-forest transition-colors">
+                <button className="font-sans text-xs text-stone hover:text-zinc-800 transition-colors">
                   Quick Reply: Order Status
                 </button>
-                <button className="font-sans text-xs text-stone hover:text-forest transition-colors">
+                <button className="font-sans text-xs text-stone hover:text-zinc-800 transition-colors">
                   Quick Reply: Shipping Info
                 </button>
-                <button className="font-sans text-xs text-stone hover:text-forest transition-colors">
+                <button className="font-sans text-xs text-stone hover:text-zinc-800 transition-colors">
                   Quick Reply: Return Policy
                 </button>
               </div>
             </div>
           </div>
         ) : (
-          <div className="flex-1 hidden md:flex items-center justify-center bg-ivory">
+          <div className="flex-1 hidden md:flex items-center justify-center bg-zinc-50">
             <div className="text-center">
               <div className="w-20 h-20 bg-white border border-border rounded-card flex items-center justify-center mx-auto mb-4">
                 <MessageSquare className="w-10 h-10 text-stone" />
@@ -397,13 +397,13 @@ export default function ChatSupportPage() {
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="font-sans font-semibold text-charcoal">Customer Details</h3>
-                <button onClick={() => setShowDetails(false)} className="p-1 hover:bg-ivory rounded transition-colors">
+                <button onClick={() => setShowDetails(false)} className="p-1 hover:bg-zinc-50 rounded transition-colors">
                   <X className="w-5 h-5 text-stone" />
                 </button>
               </div>
 
               <div className="text-center mb-6">
-                <div className="w-20 h-20 bg-forest/10 rounded-full flex items-center justify-center text-forest font-serif text-2xl font-bold mx-auto mb-3">
+                <div className="w-20 h-20 bg-zinc-900/10 rounded-full flex items-center justify-center text-zinc-800 font-serif text-2xl font-bold mx-auto mb-3">
                   {selectedConversation.customerName.charAt(0)}
                 </div>
                 <h4 className="font-sans font-semibold text-charcoal">{selectedConversation.customerName}</h4>
@@ -411,7 +411,7 @@ export default function ChatSupportPage() {
               </div>
 
               <div className="space-y-3 mb-6">
-                <div className="flex items-center gap-3 p-3 bg-ivory rounded-lg">
+                <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
                   <Mail className="w-5 h-5 text-stone" />
                   <div>
                     <p className="font-sans text-xs text-stone">Email</p>
@@ -419,7 +419,7 @@ export default function ChatSupportPage() {
                   </div>
                 </div>
                 {selectedConversation.customerPhone && (
-                  <div className="flex items-center gap-3 p-3 bg-ivory rounded-lg">
+                  <div className="flex items-center gap-3 p-3 bg-zinc-50 rounded-lg">
                     <Phone className="w-5 h-5 text-stone" />
                     <div>
                       <p className="font-sans text-xs text-stone">Phone</p>

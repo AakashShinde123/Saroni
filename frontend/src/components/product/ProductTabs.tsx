@@ -5,6 +5,8 @@ import type { KeyboardEvent } from 'react';
 import { Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { StarRating } from '@/components/ui/StarRating';
+import { Graphic } from '@/components/Graphic';
+import { ENVIRONMENTS, originForIngredientText } from '@/lib/nature';
 import { normalizeIngredients } from './normalizeIngredients';
 
 interface Review {
@@ -142,25 +144,64 @@ export function ProductTabs({ product, reviews = [] }: ProductTabsProps) {
           </div>
         )}
 
-        {/* Ingredients */}
+        {/* Ingredients — with nature-origin badges derived from the label text */}
         {activeTab === 'ingredients' && (
           <div>
             {normalizedIngredients.length > 0 ? (
-              <ul className="space-y-3">
-                {normalizedIngredients.map((ing, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <div className="mt-0.5 w-5 h-5 rounded-full bg-gold/10 flex items-center justify-center flex-shrink-0">
-                      <Check size={12} className="text-gold" />
-                    </div>
-                    <div>
-                      <span className="font-sans font-medium text-charcoal text-sm">{ing.name}</span>
-                      {'benefits' in ing && ing.benefits && (
-                        <p className="font-sans text-xs text-stone mt-0.5">{ing.benefits}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <>
+                <ul className="space-y-3">
+                  {normalizedIngredients.map((ing, i) => {
+                    const text = `${ing.name} ${'benefits' in ing && ing.benefits ? ing.benefits : ''}`;
+                    const { origin, label } = originForIngredientText(text);
+                    const env = ENVIRONMENTS[origin];
+                    return (
+                      <li key={i} className="flex items-start gap-3">
+                        <div className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: `${env.accent}1f` }}>
+                          <Check size={12} style={{ color: env.deep }} />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-sans font-medium text-charcoal text-sm">{ing.name}</span>
+                            <span
+                              className="rounded-full px-2 py-0.5 font-sans text-[0.62rem] font-semibold uppercase tracking-[0.12em]"
+                              style={{ background: `${env.accent}22`, color: env.deep }}
+                            >
+                              {env.label} origin
+                            </span>
+                          </div>
+                          {'benefits' in ing && ing.benefits && (
+                            <p className="font-sans text-xs text-stone mt-0.5">{ing.benefits}</p>
+                          )}
+                          <p className="font-sans text-[0.68rem] text-stone/70 mt-0.5">{label}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {/* the four natural worlds — visual footer strip */}
+                <div className="mt-7 rounded-2xl bg-ivory p-4 sm:p-5 ring-1 ring-forest/10">
+                  <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-stone">
+                    Where Saroni ingredients come from
+                  </p>
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {(Object.keys(ENVIRONMENTS) as (keyof typeof ENVIRONMENTS)[]).map((key) => {
+                      const env = ENVIRONMENTS[key];
+                      return (
+                        <div key={key} className="flex items-center gap-3">
+                          <Graphic id={env.assetId} ratio={false} className="h-12 w-12 shrink-0 overflow-hidden rounded-full ring-1 ring-forest/10" sizes="48px" imgClassName="object-cover" />
+                          <div>
+                            <p className="font-sans text-xs font-semibold text-forest">{env.label}</p>
+                            <p className="font-sans text-[0.62rem] leading-tight text-stone/75">{env.tagline}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 font-sans text-[0.66rem] leading-snug text-stone/70">
+                    Origin badges reflect the ingredient names printed on the label. Always follow the usage directions on the product pack.
+                  </p>
+                </div>
+              </>
             ) : (
               <p className="font-sans text-muted italic text-sm">
                 Ingredients information not available.

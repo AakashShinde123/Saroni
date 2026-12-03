@@ -131,7 +131,7 @@ export default function NewProductPage() {
         <div className="flex items-center gap-4">
           <Link
             href="/admin/products"
-            className="p-2 hover:bg-ivory rounded-lg transition-colors"
+            className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -144,7 +144,7 @@ export default function NewProductPage() {
           type="submit"
           form="product-form"
           disabled={isLoading}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-gold text-white font-sans font-medium rounded-lg hover:bg-gold-dark disabled:opacity-50 transition-colors">
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-500 text-white font-sans font-medium rounded-lg hover:bg-indigo-600 disabled:opacity-50 transition-colors">
           {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
           Create Product
           </button>
@@ -173,7 +173,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   required
                   placeholder="Enter product name"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
 
@@ -187,12 +187,12 @@ export default function NewProductPage() {
                       value={formData.slug}
                       onChange={handleChange}
                       placeholder="product-slug"
-                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                     />
                     <button
                       type="button"
                       onClick={generateSlug}
-                      className="px-3 py-2 bg-ivory border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
+                      className="px-3 py-2 bg-zinc-50 border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
                     >
                       Generate
                     </button>
@@ -208,12 +208,12 @@ export default function NewProductPage() {
                       onChange={handleChange}
                       required
                       placeholder="SKU-001"
-                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                     />
                     <button
                       type="button"
                       onClick={generateSKU}
-                      className="px-3 py-2 bg-ivory border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
+                      className="px-3 py-2 bg-zinc-50 border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
                     >
                       Generate
                     </button>
@@ -229,7 +229,7 @@ export default function NewProductPage() {
                   value={formData.shortDescription}
                   onChange={handleChange}
                   placeholder="Brief product description"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
 
@@ -241,7 +241,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   rows={4}
                   placeholder="Detailed product description"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -262,7 +262,7 @@ export default function NewProductPage() {
                   min="0"
                   step="0.01"
                   placeholder="0.00"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -275,7 +275,7 @@ export default function NewProductPage() {
                   min="0"
                   step="0.01"
                   placeholder="0.00"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -287,7 +287,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   min="0"
                   placeholder="0"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -299,7 +299,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   min="0"
                   placeholder="10"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -317,7 +317,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   rows={3}
                   placeholder="List of ingredients"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -328,7 +328,7 @@ export default function NewProductPage() {
                   value={formData.benefits}
                   onChange={handleChange}
                   placeholder="Benefit 1, Benefit 2, Benefit 3"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -340,7 +340,7 @@ export default function NewProductPage() {
                     value={formData.dosage}
                     onChange={handleChange}
                     placeholder="e.g., 2 capsules daily"
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   />
                 </div>
                 <div>
@@ -351,7 +351,7 @@ export default function NewProductPage() {
                     value={formData.sideEffects}
                     onChange={handleChange}
                     placeholder="Known side effects"
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   />
                 </div>
               </div>
@@ -370,7 +370,7 @@ export default function NewProductPage() {
                   value={formData.metaTitle}
                   onChange={handleChange}
                   placeholder="SEO title for search engines"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -381,7 +381,7 @@ export default function NewProductPage() {
                   onChange={handleChange}
                   rows={2}
                   placeholder="SEO description for search engines"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -392,7 +392,7 @@ export default function NewProductPage() {
                   value={formData.tags}
                   onChange={handleChange}
                   placeholder="health, wellness, ayurveda"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -411,7 +411,7 @@ export default function NewProductPage() {
                   name="isActive"
                   checked={formData.isActive}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Active (visible to customers)</span>
               </label>
@@ -421,7 +421,7 @@ export default function NewProductPage() {
                   name="isFeatured"
                   checked={formData.isFeatured}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Featured product</span>
               </label>
@@ -431,7 +431,7 @@ export default function NewProductPage() {
                   name="isPremium"
                   checked={formData.isPremium}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Premium product</span>
               </label>
@@ -441,7 +441,7 @@ export default function NewProductPage() {
                   name="hasGold"
                   checked={formData.hasGold}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Contains Gold</span>
               </label>
@@ -456,7 +456,7 @@ export default function NewProductPage() {
               value={formData.categoryId}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+              className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
             >
               <option value="">Select Category</option>
               {categories.map(cat => (

@@ -28,8 +28,8 @@ const statusConfig: Record<string, { variant: 'default' | 'gold' | 'destructive'
 
 const priorityConfig: Record<string, string> = {
   LOW: 'text-stone',
-  MEDIUM: 'text-forest',
-  HIGH: 'text-gold-dark',
+  MEDIUM: 'text-zinc-800',
+  HIGH: 'text-indigo-700',
   URGENT: 'text-destructive font-bold',
 };
 
@@ -119,14 +119,14 @@ export default function AdminSupportPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search tickets..."
-                className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-forest focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
           </form>
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-forest"
+            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Statuses</option>
             {Object.entries(statusConfig).map(([key, val]) => (
@@ -136,7 +136,7 @@ export default function AdminSupportPage() {
           <select
             value={categoryFilter}
             onChange={(e) => { setCategoryFilter(e.target.value); setPage(1); }}
-            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-forest"
+            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Categories</option>
             <option value="ORDER_ISSUE">Order Issue</option>
@@ -153,7 +153,7 @@ export default function AdminSupportPage() {
       {/* Tickets Table */}
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-forest"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-zinc-300"></div>
         </div>
       ) : tickets.length === 0 ? (
         <div className="bg-white border border-border rounded-card p-12 text-center">
@@ -164,7 +164,7 @@ export default function AdminSupportPage() {
         <div className="bg-white border border-border rounded-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-ivory border-b border-border">
+              <thead className="bg-zinc-50 border-b border-border">
                 <tr>
                   <th className="text-left px-4 py-3 font-sans text-xs font-semibold text-stone uppercase">Ticket</th>
                   <th className="text-left px-4 py-3 font-sans text-xs font-semibold text-stone uppercase">Customer</th>
@@ -179,7 +179,7 @@ export default function AdminSupportPage() {
                 {tickets.map((ticket) => {
                   const config = statusConfig[ticket.status] || statusConfig.OPEN;
                   return (
-                    <tr key={ticket.id} className="hover:bg-ivory/50 transition-colors">
+                    <tr key={ticket.id} className="hover:bg-zinc-50/50 transition-colors">
                       <td className="px-4 py-3">
                         <p className="font-sans font-medium text-charcoal text-sm">{ticket.subject}</p>
                         <p className="font-sans text-xs text-stone">#{ticket.ticketNumber}</p>
@@ -206,14 +206,14 @@ export default function AdminSupportPage() {
                         <div className="flex gap-1">
                           <button
                             onClick={() => handleAction(ticket.id, 'reply')}
-                            className="font-sans text-xs bg-forest/10 text-forest px-2 py-1 rounded-lg hover:bg-forest/20 transition-colors"
+                            className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-1 rounded-lg hover:bg-zinc-900/20 transition-colors"
                           >
                             Reply
                           </button>
                           {!['RESOLVED', 'CLOSED'].includes(ticket.status) && (
                             <button
                               onClick={() => handleAction(ticket.id, 'resolve')}
-                              className="font-sans text-xs bg-forest/10 text-forest px-2 py-1 rounded-lg hover:bg-forest/20 transition-colors"
+                              className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-1 rounded-lg hover:bg-zinc-900/20 transition-colors"
                             >
                               Resolve
                             </button>

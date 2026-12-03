@@ -26,12 +26,12 @@ const fmtDate = (d: string | Date) =>
 
 const statusTone: Record<string, string> = {
   PENDING: 'bg-champagne/20 text-bark',
-  CONFIRMED: 'bg-mint/40 text-forest',
-  PROCESSING: 'bg-mint/40 text-forest',
-  PACKED: 'bg-sage/40 text-forest',
+  CONFIRMED: 'bg-zinc-100/40 text-zinc-800',
+  PROCESSING: 'bg-zinc-100/40 text-zinc-800',
+  PACKED: 'bg-zinc-200/40 text-zinc-800',
   SHIPPED: 'bg-lavender/40 text-charcoal',
   OUT_FOR_DELIVERY: 'bg-lavender/40 text-charcoal',
-  DELIVERED: 'bg-forest/10 text-forest',
+  DELIVERED: 'bg-zinc-900/10 text-zinc-800',
   CANCELLED: 'bg-destructive/10 text-destructive',
   RETURNED: 'bg-destructive/10 text-destructive',
   REFUNDED: 'bg-destructive/10 text-destructive',
@@ -112,7 +112,7 @@ export default function AdminOrderDetailPage() {
   if (loading) {
     return (
       <div className="flex justify-center py-24">
-        <div className="w-10 h-10 rounded-full border-2 border-forest border-t-transparent animate-spin" />
+        <div className="w-10 h-10 rounded-full border-2 border-zinc-300 border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -122,7 +122,7 @@ export default function AdminOrderDetailPage() {
       <div className="p-8 text-center">
         <XCircle className="w-10 h-10 text-destructive mx-auto mb-3" />
         <p className="font-serif text-lg text-charcoal mb-4">{error || 'Order not found'}</p>
-        <Link href="/admin/orders" className="text-forest underline underline-offset-4 font-sans text-sm">← Back to Orders</Link>
+        <Link href="/admin/orders" className="text-zinc-800 underline underline-offset-4 font-sans text-sm">← Back to Orders</Link>
       </div>
     );
   }
@@ -135,21 +135,21 @@ export default function AdminOrderDetailPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <Link href="/admin/orders" className="inline-flex items-center gap-1.5 font-sans text-sm text-stone hover:text-forest mb-2">
+          <Link href="/admin/orders" className="inline-flex items-center gap-1.5 font-sans text-sm text-stone hover:text-zinc-800 mb-2">
             <ArrowLeft className="w-4 h-4" /> Back to Orders
           </Link>
           <h1 className="font-serif text-2xl font-semibold text-charcoal">Order #{order.orderNumber}</h1>
           <p className="font-sans text-sm text-stone">Placed {fmtDate(order.createdAt)}</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className={`px-3 py-1.5 rounded-full font-sans text-sm font-medium ${statusTone[order.status] || 'bg-ivory text-charcoal'}`}>
+          <span className={`px-3 py-1.5 rounded-full font-sans text-sm font-medium ${statusTone[order.status] || 'bg-zinc-50 text-charcoal'}`}>
             {order.status.replace(/_/g, ' ')}
           </span>
           <select
             value={order.status}
             disabled={savingStatus}
             onChange={(e) => handleStatusUpdate(e.target.value)}
-            className="px-3 py-2 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-forest disabled:opacity-60"
+            className="px-3 py-2 rounded-lg font-sans text-sm font-medium border border-border bg-white text-charcoal cursor-pointer focus:ring-2 focus:ring-indigo-500 disabled:opacity-60"
           >
             {statusOptions.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
           </select>
@@ -176,13 +176,13 @@ export default function AdminOrderDetailPage() {
       {/* Customer + address */}
       <div className="grid md:grid-cols-2 gap-4">
         <div className="bg-white border border-border rounded-card p-5">
-          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-3"><User className="w-4 h-4 text-forest" /> Customer</h2>
+          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-3"><User className="w-4 h-4 text-zinc-800" /> Customer</h2>
           <p className="font-sans text-charcoal">{order.user?.name || [order.user?.firstName, order.user?.lastName].filter(Boolean).join(' ') || '—'}</p>
           <p className="font-sans text-sm text-stone">{order.user?.email}</p>
           {order.user?.phone && <p className="font-sans text-sm text-stone">{order.user.phone}</p>}
         </div>
         <div className="bg-white border border-border rounded-card p-5">
-          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-3"><MapPin className="w-4 h-4 text-forest" /> Shipping Address</h2>
+          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-3"><MapPin className="w-4 h-4 text-zinc-800" /> Shipping Address</h2>
           {order.shippingAddress ? (
             <p className="font-sans text-stone">
               {order.shippingAddress.street}<br />
@@ -197,10 +197,10 @@ export default function AdminOrderDetailPage() {
 
       {/* Items */}
       <div className="bg-white border border-border rounded-card p-5">
-        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Package className="w-4 h-4 text-forest" /> Items</h2>
+        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Package className="w-4 h-4 text-zinc-800" /> Items</h2>
         <div className="space-y-3">
           {items.map((item) => (
-            <div key={item.id} className="flex items-center gap-4 p-3 bg-ivory rounded-lg">
+            <div key={item.id} className="flex items-center gap-4 p-3 bg-zinc-50 rounded-lg">
               <div className="w-12 h-12 bg-white border border-border rounded-lg overflow-hidden shrink-0">
                 {item.product?.images?.[0]?.url ? (
                   <img src={item.product.images[0].url} alt="" className="w-full h-full object-cover" />
@@ -228,14 +228,14 @@ export default function AdminOrderDetailPage() {
 
       {/* Status history */}
       <div className="bg-white border border-border rounded-card p-5">
-        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Clock className="w-4 h-4 text-forest" /> Status History</h2>
+        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Clock className="w-4 h-4 text-zinc-800" /> Status History</h2>
         {history.length === 0 ? (
           <p className="font-sans text-sm text-stone">No history recorded</p>
         ) : (
           <ol className="space-y-3">
             {history.map((h) => (
               <li key={h.id} className="flex items-start gap-3">
-                <span className="mt-1 w-2 h-2 rounded-full bg-sage shrink-0" />
+                <span className="mt-1 w-2 h-2 rounded-full bg-zinc-200 shrink-0" />
                 <div>
                   <p className="font-sans text-sm font-medium text-charcoal">{h.status.replace(/_/g, ' ')}</p>
                   <p className="font-sans text-xs text-stone">{fmtDate(h.createdAt)}{h.note ? ` · ${h.note}` : ''}</p>
@@ -247,8 +247,8 @@ export default function AdminOrderDetailPage() {
       </div>
 
       {order.customerNote && (
-        <div className="bg-ivory border border-border rounded-card p-5">
-          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-2"><Truck className="w-4 h-4 text-forest" /> Customer Note</h2>
+        <div className="bg-zinc-50 border border-border rounded-card p-5">
+          <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-2"><Truck className="w-4 h-4 text-zinc-800" /> Customer Note</h2>
           <p className="font-sans text-stone text-sm">{order.customerNote}</p>
         </div>
       )}

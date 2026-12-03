@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import {
   Plus, Pencil, Trash2, Folder, X, Check, AlertTriangle
 } from 'lucide-react';
+import GraphicUrlField, { SLOTS } from '@/components/admin/GraphicUrlField';
 import { Button, Badge } from '@/components/ui';
 
 interface Category {
@@ -196,8 +197,8 @@ export default function CategoriesPage() {
     return (
       <div key={category.id}>
         <div
-          className={`flex items-center justify-between p-4 hover:bg-ivory/50 transition-colors ${
-            level > 0 ? 'border-l-2 border-forest/20 ml-6' : ''
+          className={`flex items-center justify-between p-4 hover:bg-zinc-50/50 transition-colors ${
+            level > 0 ? 'border-l-2 border-zinc-300/20 ml-6' : ''
           }`}
           style={{ paddingLeft: level > 0 ? `${level * 24 + 16}px` : '16px' }}
         >
@@ -209,8 +210,8 @@ export default function CategoriesPage() {
                 className="w-12 h-12 rounded-lg object-cover"
               />
             ) : (
-              <div className="w-12 h-12 bg-ivory border border-border rounded-lg flex items-center justify-center">
-                <Folder className="w-6 h-6 text-forest" />
+              <div className="w-12 h-12 bg-zinc-50 border border-border rounded-lg flex items-center justify-center">
+                <Folder className="w-6 h-6 text-zinc-800" />
               </div>
             )}
 
@@ -232,8 +233,8 @@ export default function CategoriesPage() {
               onClick={() => toggleActive(category)}
               className={`p-2 rounded-lg transition-colors ${
                 category.isActive
-                  ? 'bg-forest/10 text-forest hover:bg-forest/20'
-                  : 'bg-ivory text-stone hover:bg-muted/10'
+                  ? 'bg-zinc-900/10 text-zinc-800 hover:bg-zinc-900/20'
+                  : 'bg-zinc-50 text-stone hover:bg-muted/10'
               }`}
               title={category.isActive ? 'Deactivate' : 'Activate'}
             >
@@ -241,7 +242,7 @@ export default function CategoriesPage() {
             </button>
             <button
               onClick={() => openEditModal(category)}
-              className="p-2 hover:bg-ivory rounded-lg transition-colors"
+              className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
               title="Edit"
             >
               <Pencil className="w-4 h-4 text-stone" />
@@ -289,8 +290,8 @@ export default function CategoriesPage() {
         ].map(({ label, value, icon: Icon }) => (
           <div key={label} className="bg-white border border-border rounded-card p-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-forest/10 rounded-lg">
-                <Icon className="w-5 h-5 text-forest" />
+              <div className="p-2 bg-zinc-900/10 rounded-lg">
+                <Icon className="w-5 h-5 text-zinc-800" />
               </div>
               <div>
                 <p className="font-serif text-2xl font-bold text-charcoal">{value}</p>
@@ -305,7 +306,7 @@ export default function CategoriesPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         {loading ? (
           <div className="p-8 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-forest mx-auto"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-300 mx-auto"></div>
             <p className="font-sans text-stone mt-2">Loading categories...</p>
           </div>
         ) : categories.length === 0 ? (
@@ -314,7 +315,7 @@ export default function CategoriesPage() {
             <p className="font-sans text-stone mt-2">No categories yet</p>
             <button
               onClick={openCreateModal}
-              className="mt-4 font-sans text-forest hover:text-forest-dark font-medium transition-colors"
+              className="mt-4 font-sans text-zinc-800 hover:text-zinc-900 font-medium transition-colors"
             >
               Create your first category
             </button>
@@ -336,7 +337,7 @@ export default function CategoriesPage() {
               </h2>
               <button
                 onClick={() => setShowModal(false)}
-                className="p-2 hover:bg-ivory rounded-lg transition-colors"
+                className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-stone" />
               </button>
@@ -357,7 +358,7 @@ export default function CategoriesPage() {
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   placeholder="e.g., Digestive Care"
                   required
                 />
@@ -369,7 +370,7 @@ export default function CategoriesPage() {
                   type="text"
                   value={formData.slug}
                   onChange={(e) => setFormData(prev => ({ ...prev, slug: e.target.value }))}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   placeholder="digestive-care"
                 />
                 <p className="font-sans text-xs text-stone mt-1">URL-friendly name (auto-generated)</p>
@@ -380,7 +381,7 @@ export default function CategoriesPage() {
                 <select
                   value={formData.parentId}
                   onChange={(e) => setFormData(prev => ({ ...prev, parentId: e.target.value }))}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest font-sans text-charcoal bg-white"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal bg-white"
                 >
                   <option value="">None (Top Level)</option>
                   {flatCategories
@@ -398,26 +399,18 @@ export default function CategoriesPage() {
                   value={formData.description}
                   onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
                   rows={3}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal resize-none"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal resize-none"
                   placeholder="Brief description of this category..."
                 />
               </div>
 
-              <div>
-                <label className="block font-sans text-sm font-medium text-charcoal mb-1">Image URL</label>
-                <div className="flex gap-2">
-                  <input
-                    type="url"
-                    value={formData.image}
-                    onChange={(e) => setFormData(prev => ({ ...prev, image: e.target.value }))}
-                    className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
-                    placeholder="https://..."
-                  />
-                  {formData.image && (
-                    <img src={formData.image} alt="Preview" className="w-10 h-10 rounded-lg object-cover" />
-                  )}
-                </div>
-              </div>
+              <GraphicUrlField
+                label="Category image (Cloudinary)"
+                value={formData.image}
+                onChange={(v) => setFormData(prev => ({ ...prev, image: v }))}
+                slot={SLOTS.categoryImage}
+                placeholder="Category tile placeholder"
+              />
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -426,7 +419,7 @@ export default function CategoriesPage() {
                     type="number"
                     value={formData.sortOrder}
                     onChange={(e) => setFormData(prev => ({ ...prev, sortOrder: parseInt(e.target.value) || 0 }))}
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-forest font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal"
                   />
                 </div>
                 <div className="flex items-end">
@@ -435,7 +428,7 @@ export default function CategoriesPage() {
                       type="checkbox"
                       checked={formData.isActive}
                       onChange={(e) => setFormData(prev => ({ ...prev, isActive: e.target.checked }))}
-                      className="w-5 h-5 rounded border-border text-forest focus:ring-forest"
+                      className="w-5 h-5 rounded border-border text-zinc-800 focus:ring-indigo-500"
                     />
                     <span className="font-sans text-sm text-charcoal">Active</span>
                   </label>
@@ -484,7 +477,7 @@ export default function CategoriesPage() {
             <p className="font-sans text-stone mb-6">
               Are you sure you want to delete <strong className="text-charcoal">{deletingCategory.name}</strong>?
               {deletingCategory.productCount > 0 && (
-                <span className="block mt-2 text-gold-dark font-sans text-sm">
+                <span className="block mt-2 text-indigo-700 font-sans text-sm">
                   Warning: This category has {deletingCategory.productCount} products.
                 </span>
               )}

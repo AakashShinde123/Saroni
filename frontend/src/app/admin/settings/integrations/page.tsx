@@ -173,7 +173,7 @@ export default function IntegrationSettingsPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <Loader2 className="w-8 h-8 animate-spin text-forest" />
+        <Loader2 className="w-8 h-8 animate-spin text-zinc-800" />
       </div>
     );
   }
@@ -202,7 +202,7 @@ export default function IntegrationSettingsPage() {
       {/* Message */}
       {message.text && (
         <div className={`p-4 rounded-lg flex items-center gap-2 font-sans text-sm ${
-          message.type === 'success' ? 'bg-forest/5 text-forest border border-forest/20' : 'bg-destructive/5 text-destructive border border-destructive/20'
+          message.type === 'success' ? 'bg-zinc-900/5 text-zinc-800 border border-zinc-300/20' : 'bg-destructive/5 text-destructive border border-destructive/20'
         }`}>
           {message.type === 'success' ? <Check size={18} /> : <AlertCircle size={18} />}
           <span className="flex-1">{message.text}</span>
@@ -216,8 +216,8 @@ export default function IntegrationSettingsPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-forest/10 rounded-lg flex items-center justify-center">
-              <CreditCard className="text-forest" size={20} />
+            <div className="w-10 h-10 bg-zinc-900/10 rounded-lg flex items-center justify-center">
+              <CreditCard className="text-zinc-800" size={20} />
             </div>
             <div>
               <h2 className="font-sans font-semibold text-charcoal">Payment Gateways</h2>
@@ -236,10 +236,10 @@ export default function IntegrationSettingsPage() {
                 <div className="flex items-center gap-2">
                   <h3 className="font-sans font-medium text-charcoal">Razorpay</h3>
                   {config.payment.primary === 'razorpay' && (
-                    <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                    <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                   )}
                   {config.payment.razorpay.testMode && (
-                    <span className="font-sans text-xs bg-gold/15 text-gold-dark px-2 py-0.5 rounded-full">Test Mode</span>
+                    <span className="font-sans text-xs bg-indigo-500/15 text-indigo-700 px-2 py-0.5 rounded-full">Test Mode</span>
                   )}
                 </div>
                 <p className="font-sans text-sm text-stone">
@@ -263,7 +263,7 @@ export default function IntegrationSettingsPage() {
                 {saving === 'payment-razorpay' ? (
                   <Loader2 className="w-6 h-6 animate-spin text-stone" />
                 ) : config.payment.razorpay.enabled ? (
-                  <ToggleRight className="w-8 h-8 text-forest" />
+                  <ToggleRight className="w-8 h-8 text-zinc-800" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-muted" />
                 )}
@@ -272,7 +272,7 @@ export default function IntegrationSettingsPage() {
                 <button
                   onClick={() => setPrimary('payment', 'razorpay')}
                   disabled={saving !== null}
-                  className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                 >
                   Set Primary
                 </button>
@@ -289,10 +289,10 @@ export default function IntegrationSettingsPage() {
                 <div className="flex items-center gap-2">
                   <h3 className="font-sans font-medium text-charcoal">Eazebuzz</h3>
                   {config.payment.primary === 'eazebuzz' && (
-                    <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                    <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                   )}
                   {config.payment.eazebuzz.testMode && (
-                    <span className="font-sans text-xs bg-gold/15 text-gold-dark px-2 py-0.5 rounded-full">Test Mode</span>
+                    <span className="font-sans text-xs bg-indigo-500/15 text-indigo-700 px-2 py-0.5 rounded-full">Test Mode</span>
                   )}
                 </div>
                 <p className="font-sans text-sm text-stone">
@@ -316,7 +316,7 @@ export default function IntegrationSettingsPage() {
                 {saving === 'payment-eazebuzz' ? (
                   <Loader2 className="w-6 h-6 animate-spin text-stone" />
                 ) : config.payment.eazebuzz.enabled ? (
-                  <ToggleRight className="w-8 h-8 text-forest" />
+                  <ToggleRight className="w-8 h-8 text-zinc-800" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-muted" />
                 )}
@@ -325,7 +325,7 @@ export default function IntegrationSettingsPage() {
                 <button
                   onClick={() => setPrimary('payment', 'eazebuzz')}
                   disabled={saving !== null}
-                  className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                 >
                   Set Primary
                 </button>
@@ -339,8 +339,8 @@ export default function IntegrationSettingsPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-forest/10 rounded-lg flex items-center justify-center">
-              <MessageCircle className="text-forest" size={20} />
+            <div className="w-10 h-10 bg-zinc-900/10 rounded-lg flex items-center justify-center">
+              <MessageCircle className="text-zinc-800" size={20} />
             </div>
             <div>
               <h2 className="font-sans font-semibold text-charcoal">WhatsApp Chatbot Providers</h2>
@@ -353,14 +353,14 @@ export default function IntegrationSettingsPage() {
           {/* MSG91 */}
           <div className="p-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-ivory rounded-lg flex items-center justify-center font-sans font-bold text-charcoal text-sm">
+              <div className="w-10 h-10 bg-zinc-50 rounded-lg flex items-center justify-center font-sans font-bold text-charcoal text-sm">
                 M91
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-sans font-medium text-charcoal">MSG91</h3>
                   {config.whatsapp.primary === 'msg91' && (
-                    <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                    <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                   )}
                 </div>
                 <p className="font-sans text-sm text-stone">
@@ -384,7 +384,7 @@ export default function IntegrationSettingsPage() {
                 {saving === 'whatsapp-msg91' ? (
                   <Loader2 className="w-6 h-6 animate-spin text-stone" />
                 ) : config.whatsapp.msg91.enabled ? (
-                  <ToggleRight className="w-8 h-8 text-forest" />
+                  <ToggleRight className="w-8 h-8 text-zinc-800" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-muted" />
                 )}
@@ -393,7 +393,7 @@ export default function IntegrationSettingsPage() {
                 <button
                   onClick={() => setPrimary('whatsapp', 'msg91')}
                   disabled={saving !== null}
-                  className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                 >
                   Set Primary
                 </button>
@@ -404,14 +404,14 @@ export default function IntegrationSettingsPage() {
           {/* WATI */}
           <div className="p-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-ivory rounded-lg flex items-center justify-center font-sans font-bold text-charcoal">
+              <div className="w-10 h-10 bg-zinc-50 rounded-lg flex items-center justify-center font-sans font-bold text-charcoal">
                 W
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-sans font-medium text-charcoal">WATI</h3>
                   {config.whatsapp.primary === 'wati' && (
-                    <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                    <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                   )}
                 </div>
                 <p className="font-sans text-sm text-stone">
@@ -435,7 +435,7 @@ export default function IntegrationSettingsPage() {
                 {saving === 'whatsapp-wati' ? (
                   <Loader2 className="w-6 h-6 animate-spin text-stone" />
                 ) : config.whatsapp.wati.enabled ? (
-                  <ToggleRight className="w-8 h-8 text-forest" />
+                  <ToggleRight className="w-8 h-8 text-zinc-800" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-muted" />
                 )}
@@ -444,7 +444,7 @@ export default function IntegrationSettingsPage() {
                 <button
                   onClick={() => setPrimary('whatsapp', 'wati')}
                   disabled={saving !== null}
-                  className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                 >
                   Set Primary
                 </button>
@@ -455,7 +455,7 @@ export default function IntegrationSettingsPage() {
           {/* Meta Cloud API */}
           <div className="p-6 flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 bg-ivory rounded-lg flex items-center justify-center text-charcoal">
+              <div className="w-10 h-10 bg-zinc-50 rounded-lg flex items-center justify-center text-charcoal">
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/>
                 </svg>
@@ -464,7 +464,7 @@ export default function IntegrationSettingsPage() {
                 <div className="flex items-center gap-2">
                   <h3 className="font-sans font-medium text-charcoal">Meta Cloud API</h3>
                   {config.whatsapp.primary === 'meta' && (
-                    <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                    <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                   )}
                 </div>
                 <p className="font-sans text-sm text-stone">
@@ -481,7 +481,7 @@ export default function IntegrationSettingsPage() {
                 {saving === 'whatsapp-meta' ? (
                   <Loader2 className="w-6 h-6 animate-spin text-stone" />
                 ) : config.whatsapp.meta.enabled ? (
-                  <ToggleRight className="w-8 h-8 text-forest" />
+                  <ToggleRight className="w-8 h-8 text-zinc-800" />
                 ) : (
                   <ToggleLeft className="w-8 h-8 text-muted" />
                 )}
@@ -490,7 +490,7 @@ export default function IntegrationSettingsPage() {
                 <button
                   onClick={() => setPrimary('whatsapp', 'meta')}
                   disabled={saving !== null}
-                  className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                  className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                 >
                   Set Primary
                 </button>
@@ -504,8 +504,8 @@ export default function IntegrationSettingsPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center">
-              <Phone className="text-gold-dark" size={20} />
+            <div className="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center">
+              <Phone className="text-indigo-700" size={20} />
             </div>
             <div>
               <h2 className="font-sans font-semibold text-charcoal">Call Center Providers</h2>
@@ -518,14 +518,14 @@ export default function IntegrationSettingsPage() {
           {['exotel', 'knowlarity', 'ozonetel'].map((provider) => (
             <div key={provider} className="p-6 flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 bg-ivory rounded-lg flex items-center justify-center font-sans font-bold text-charcoal uppercase text-sm">
+                <div className="w-10 h-10 bg-zinc-50 rounded-lg flex items-center justify-center font-sans font-bold text-charcoal uppercase text-sm">
                   {provider.substring(0, 2)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-sans font-medium text-charcoal capitalize">{provider}</h3>
                     {config.callCenter.primary === provider && (
-                      <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Primary</span>
+                      <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Primary</span>
                     )}
                   </div>
                   <p className="font-sans text-sm text-stone">
@@ -542,7 +542,7 @@ export default function IntegrationSettingsPage() {
                   {saving === `call-center-${provider}` ? (
                     <Loader2 className="w-6 h-6 animate-spin text-stone" />
                   ) : (config.callCenter as any)[provider]?.enabled ? (
-                    <ToggleRight className="w-8 h-8 text-forest" />
+                    <ToggleRight className="w-8 h-8 text-zinc-800" />
                   ) : (
                     <ToggleLeft className="w-8 h-8 text-muted" />
                   )}
@@ -551,7 +551,7 @@ export default function IntegrationSettingsPage() {
                   <button
                     onClick={() => setPrimary('call-center', provider)}
                     disabled={saving !== null}
-                    className="px-3 py-1.5 font-sans text-sm bg-forest text-white rounded-lg hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                    className="px-3 py-1.5 font-sans text-sm bg-zinc-900 text-white rounded-lg hover:bg-zinc-950 disabled:opacity-50 transition-colors"
                   >
                     Set Primary
                   </button>
@@ -566,7 +566,7 @@ export default function IntegrationSettingsPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="p-6 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-ivory rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-zinc-50 rounded-lg flex items-center justify-center">
               <Bot className="text-charcoal" size={20} />
             </div>
             <div>
@@ -578,13 +578,13 @@ export default function IntegrationSettingsPage() {
 
         <div className="p-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-gold/10 rounded-lg flex items-center justify-center font-sans font-bold text-gold-dark">
+            <div className="w-10 h-10 bg-indigo-500/10 rounded-lg flex items-center justify-center font-sans font-bold text-indigo-700">
               A
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-sans font-medium text-charcoal">Saroni AI Analysis Engine</h3>
-                <span className="font-sans text-xs bg-forest/10 text-forest px-2 py-0.5 rounded-full">Active</span>
+                <span className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-0.5 rounded-full">Active</span>
               </div>
               <p className="font-sans text-sm text-stone">
                 {config.ai.anthropic.configured ? 'Configured' : 'Not configured'} • Saroni vision model
@@ -592,7 +592,7 @@ export default function IntegrationSettingsPage() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="font-sans text-sm text-forest flex items-center gap-1">
+            <span className="font-sans text-sm text-zinc-800 flex items-center gap-1">
               <Check size={16} />
               Connected
             </span>
@@ -601,7 +601,7 @@ export default function IntegrationSettingsPage() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-forest rounded-card p-6 text-white">
+      <div className="bg-zinc-900 rounded-card p-6 text-white">
         <h2 className="font-sans font-semibold mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <button

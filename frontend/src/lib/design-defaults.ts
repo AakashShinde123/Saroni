@@ -40,14 +40,19 @@ export interface CardStageConfig {
   hoverEffect: HoverEffect;
 }
 
-/** Reference-look default: soft blush-pink organic circle behind the packshot. */
+/**
+ * Reference-look default (final palette, 2026-12-02):
+ * lavender→lilac organic BLOB behind the packshot on a TRANSPARENT card surface.
+ * Never a white square: the stage container adds no fill of its own; the
+ * decorative blob supplies the colour and the product floats with a natural shadow.
+ */
 export const CARD_DEFAULT: CardStageConfig = {
-  preset: 'organic-circle',
-  backgroundColor: '#F2CFD1',
-  backgroundColor2: '#F8E4E2',
-  backgroundGradient: false,
-  backgroundOpacity: 0.9,
-  backgroundSize: 74,
+  preset: 'organic-blob',
+  backgroundColor: '#DCD3EE',
+  backgroundColor2: '#F0EAF7',
+  backgroundGradient: true,
+  backgroundOpacity: 0.95,
+  backgroundSize: 82,
   backgroundPositionX: 50,
   backgroundPositionY: 50,
   imageScale: 0.94,
@@ -57,24 +62,26 @@ export const CARD_DEFAULT: CardStageConfig = {
   imageMaxHeight: 84,
   imagePadding: 6,
   imageShadow: true,
-  cardBackground: '#FDFBF4',
+  cardBackground: 'transparent',
   cardRadius: 28,
-  cardShadow: 'soft',
+  cardShadow: 'none',
   badgePosition: 'top-left',
   wishlistPosition: 'top-right',
-  priceColor: '#0F3527',
+  priceColor: '#153D32',
   discountBadgeStyle: 'gold',
   hoverEffect: 'lift',
 };
 
 /** Extra named presets offered in the Product Card Designer. */
+/** Named presets from the FINAL approved palette (safe, non-white treatments). */
 export const CARD_PRESETS: { id: string; label: string; patch: Partial<CardStageConfig> }[] = [
-  { id: 'pink-circle', label: 'Blush Circle (Reference)', patch: { preset: 'organic-circle', backgroundColor: '#F2CFD1', backgroundColor2: '#F8E4E2' } },
-  { id: 'sage-circle', label: 'Sage Circle', patch: { preset: 'organic-circle', backgroundColor: '#C9DABD', backgroundColor2: '#DFF0E2' } },
-  { id: 'blob-gold', label: 'Gold Blob', patch: { preset: 'organic-blob', backgroundColor: '#E9D6A8', backgroundColor2: '#F4E6C4' } },
-  { id: 'arch-mint', label: 'Mint Arch', patch: { preset: 'arch', backgroundColor: '#D8EDDF', backgroundColor2: '#E8F5EA' } },
-  { id: 'soft-square', label: 'Soft Square', patch: { preset: 'soft-square', backgroundColor: '#E9E4F5', backgroundColor2: '#F2EEF9' } },
-  { id: 'transparent', label: 'No Background', patch: { preset: 'transparent' } },
+  { id: 'lavender-blob', label: 'Lavender Blob (Default)', patch: { preset: 'organic-blob', backgroundColor: '#DCD3EE', backgroundColor2: '#F0EAF7', backgroundGradient: true, backgroundOpacity: 0.95 } },
+  { id: 'sage-circle', label: 'Sage Circle', patch: { preset: 'organic-circle', backgroundColor: '#B9D1BD', backgroundColor2: '#E4EFE7', backgroundGradient: true, backgroundOpacity: 0.95 } },
+  { id: 'navy-arch', label: 'Navy Arch (Science)', patch: { preset: 'arch', backgroundColor: '#24405F', backgroundColor2: '#172B49', backgroundGradient: true, backgroundOpacity: 0.96 } },
+  { id: 'blush-soft', label: 'Blush Soft (Skincare)', patch: { preset: 'organic-circle', backgroundColor: '#F0DCE2', backgroundColor2: '#F7F3E9', backgroundGradient: true, backgroundOpacity: 0.95 } },
+  { id: 'ocean-blob', label: 'Ocean Blob (Marine)', patch: { preset: 'organic-blob', backgroundColor: '#285C82', backgroundColor2: '#6E9AB8', backgroundGradient: true, backgroundOpacity: 0.96 } },
+  { id: 'mineral-soft', label: 'Mineral Sand', patch: { preset: 'soft-square', backgroundColor: '#D8C8AA', backgroundColor2: '#F7F3E9', backgroundGradient: true, backgroundOpacity: 0.95 } },
+  { id: 'transparent', label: 'No Background (Transparent)', patch: { preset: 'transparent', cardBackground: 'transparent', imageShadow: true } },
 ];
 
 export type ThemeColors = Record<
@@ -112,6 +119,18 @@ export const THEME_VAR: Record<string, string> = {
   lavender: '--saroni-lavender',
   charcoal: '--saroni-charcoal',
   bark: '--saroni-bark',
+  navy: '--saroni-navy',
+  navyLight: '--saroni-navy-light',
+  navyDark: '--saroni-navy-dark',
+  navyPale: '--saroni-navy-pale',
+  violet: '--saroni-violet',
+  violetLight: '--saroni-violet-light',
+  violetDark: '--saroni-violet-dark',
+  lilac: '--saroni-lilac',
+  mineral: '--saroni-mineral',
+  blush: '--saroni-blush',
+  ocean: '--saroni-ocean',
+  cream: '--saroni-cream',
 };
 
 /** hex → "R G B" channels for the CSS variables */

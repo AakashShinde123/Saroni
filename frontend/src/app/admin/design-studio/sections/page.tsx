@@ -123,14 +123,14 @@ export default function SectionGraphicsPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {toast && (
-        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
+        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-slate-200 bg-slate-50 text-slate-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
           {toast.kind === 'ok' ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />} {toast.text}
         </div>
       )}
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) uploadArt(f); }} />
 
       <div className="border-b border-gray-200 bg-white px-6 py-5">
-        <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Layers className="h-6 w-6 text-emerald-700" /> Section Graphics</h1>
+        <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Layers className="h-6 w-6 text-slate-700" /> Section Graphics</h1>
         <p className="mt-1 text-sm text-gray-500">Section artwork and its presentation — scale, position, fit, overlay. Published styles apply to the live section immediately.</p>
       </div>
 
@@ -143,11 +143,11 @@ export default function SectionGraphicsPage() {
               <div className="space-y-1">
                 {list.map((s) => (
                   <button key={s.id} onClick={() => pick(s)}
-                    className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition ${active?.id === s.id ? 'bg-emerald-50 text-emerald-800' : 'text-gray-600 hover:bg-gray-50'}`}>
+                    className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs font-semibold transition ${active?.id === s.id ? 'bg-slate-50 text-slate-800' : 'text-gray-600 hover:bg-gray-50'}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={s.path} alt="" className="h-8 w-8 rounded object-cover" />
                     <span className="flex-1 truncate font-mono">{s.id}</span>
-                    {published[s.id] && <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.6rem] text-white">v{published[s.id].version}</span>}
+                    {published[s.id] && <span className="rounded bg-slate-600 px-1.5 py-0.5 text-[0.6rem] text-white">v{published[s.id].version}</span>}
                   </button>
                 ))}
               </div>
@@ -172,19 +172,19 @@ export default function SectionGraphicsPage() {
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1 flex justify-between text-xs font-semibold text-gray-600">Image scale <span className="font-mono text-gray-400">{cfg.imageScale.toFixed(2)}×</span></span>
-                  <input type="range" min={0.6} max={1.6} step={0.05} value={cfg.imageScale} onChange={(e) => { setCfg({ ...cfg, imageScale: Number(e.target.value) }); setDirty(true); }} className="w-full accent-emerald-700" />
+                  <input type="range" min={0.6} max={1.6} step={0.05} value={cfg.imageScale} onChange={(e) => { setCfg({ ...cfg, imageScale: Number(e.target.value) }); setDirty(true); }} className="w-full accent-slate-700" />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex justify-between text-xs font-semibold text-gray-600">Vertical position <span className="font-mono text-gray-400">{cfg.imagePositionY}%</span></span>
-                  <input type="range" min={0} max={100} value={cfg.imagePositionY} onChange={(e) => { setCfg({ ...cfg, imagePositionY: Number(e.target.value) }); setDirty(true); }} className="w-full accent-emerald-700" />
+                  <input type="range" min={0} max={100} value={cfg.imagePositionY} onChange={(e) => { setCfg({ ...cfg, imagePositionY: Number(e.target.value) }); setDirty(true); }} className="w-full accent-slate-700" />
                 </label>
                 <label className="block">
                   <span className="mb-1 flex justify-between text-xs font-semibold text-gray-600">Overlay opacity <span className="font-mono text-gray-400">{cfg.overlayOpacity.toFixed(2)}</span></span>
-                  <input type="range" min={0} max={1} step={0.05} value={cfg.overlayOpacity} onChange={(e) => { setCfg({ ...cfg, overlayOpacity: Number(e.target.value) }); setDirty(true); }} className="w-full accent-emerald-700" />
+                  <input type="range" min={0} max={1} step={0.05} value={cfg.overlayOpacity} onChange={(e) => { setCfg({ ...cfg, overlayOpacity: Number(e.target.value) }); setDirty(true); }} className="w-full accent-slate-700" />
                 </label>
                 <label className="block">
                   <span className="mb-1 block text-xs font-semibold text-gray-600">Fit</span>
-                  <select value={cfg.fit} onChange={(e) => { setCfg({ ...cfg, fit: e.target.value as any }); setDirty(true); }} className="w-full rounded border border-gray-300 px-2 py-1.5 text-xs outline-none focus:border-emerald-600">
+                  <select value={cfg.fit} onChange={(e) => { setCfg({ ...cfg, fit: e.target.value as any }); setDirty(true); }} className="w-full rounded border border-gray-300 px-2 py-1.5 text-xs outline-none focus:border-slate-600">
                     <option value="cover">cover — fill the section (crops edges)</option>
                     <option value="contain">contain — show everything</option>
                   </select>
@@ -219,7 +219,7 @@ export default function SectionGraphicsPage() {
                 <button onClick={saveDraft} disabled={saving} className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
                   {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save draft
                 </button>
-                <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">
+                <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
                   {publishing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Publish
                 </button>
                 {dirty && <span className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">Unsaved draft</span>}

@@ -1,0 +1,24 @@
+✓ GET /health returns healthy
+✓ GET /products paginated list
+✓ GET /products pagination envelope
+✓ GET /products/search responds
+✓ GET /products/slug/:slug returns detail
+✓ GET /categories list
+✓ Admin login (valid credentials)
+✓ Admin login (wrong password) → 401
+✓ GET /admin/auth/me verifies token
+✓ GET /admin/orders without token → 401
+✓ GET /admin/products with forged token → 401
+✓ GET /admin/analytics/overview (new endpoint)
+✓ GET /admin/orders/:id
+✓ GET /settings/credentials (admin token works)
+✓ Admin returns endpoint authorizes adminToken
+✗ Customer email login (QA integration user)  — status=429 msg=Too many auth attempts
+✗ product stock snapshot  — skipped — no customer token
+✗ POST /orders (COD)  — skipped — no auth/product
+✓ POST /coupons/validate rejects unknown code
+✗ Razorpay returns 503 when unconfigured (honest degradation)  — status=401
+✓ Admin forgot-password no longer 500s (schema fix)
+✓ Customer auth rate limiting engages under burst
+
+=== SUMMARY: 18/22 passed, 4 failed (2026-12-02T19:23:18.813Z) ===

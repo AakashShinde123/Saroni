@@ -7,6 +7,7 @@ import {
   ArrowLeft, Save, Package, Loader2
 } from 'lucide-react';
 import MultiImageUploader, { ProductImage } from '@/components/admin/MultiImageUploader';
+import ImagePresentationEditor, { type ImagePresentationDraft } from '@/components/admin/ImagePresentationEditor';
 
 interface Category {
   id: string;
@@ -77,6 +78,7 @@ export default function EditProductPage() {
   });
 
   const [images, setImages] = useState<ProductImage[]>([]);
+  const [presentation, setPresentation] = useState<ImagePresentationDraft | null>(null);
 
   useEffect(() => {
     fetchProduct();
@@ -117,6 +119,7 @@ export default function EditProductPage() {
           tags: p.tags?.join(', ') || '',
         });
         setImages(p.images || []);
+        setPresentation((p.imagePresentation as ImagePresentationDraft | null) ?? null);
       } else {
         setError('Product not found');
       }
@@ -157,6 +160,7 @@ export default function EditProductPage() {
         lowStockThreshold: parseInt(formData.lowStockThreshold) || 10,
         benefits: formData.benefits ? formData.benefits.split(',').map(s => s.trim()).filter(Boolean) : [],
         tags: formData.tags ? formData.tags.split(',').map(s => s.trim()).filter(Boolean) : [],
+        imagePresentation: presentation ?? null,
       };
 
       const res = await fetch(`/api/v1/admin/products/${productId}`, {
@@ -202,7 +206,7 @@ export default function EditProductPage() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="w-8 h-8 animate-spin text-forest" />
+        <Loader2 className="w-8 h-8 animate-spin text-zinc-800" />
       </div>
     );
   }
@@ -213,7 +217,7 @@ export default function EditProductPage() {
         <Package className="w-16 h-16 mx-auto text-gray-300 mb-4" />
         <h2 className="font-serif text-xl font-semibold text-charcoal mb-2">Product Not Found</h2>
         <p className="text-gray-500 mb-4">{error}</p>
-        <Link href="/admin/products" className="font-sans text-forest hover:underline">
+        <Link href="/admin/products" className="font-sans text-zinc-800 hover:underline">
           Back to Products
         </Link>
       </div>
@@ -227,7 +231,7 @@ export default function EditProductPage() {
         <div className="flex items-center gap-4">
           <Link
             href="/admin/products"
-            className="p-2 hover:bg-ivory rounded-lg transition-colors"
+            className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
@@ -240,7 +244,7 @@ export default function EditProductPage() {
           type="submit"
           form="product-edit-form"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-gold text-white font-sans font-medium rounded-lg hover:bg-gold-dark disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-500 text-white font-sans font-medium rounded-lg hover:bg-indigo-600 disabled:opacity-50 transition-colors"
         >
           {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
           Save Changes
@@ -254,7 +258,7 @@ export default function EditProductPage() {
         </div>
       )}
       {success && (
-        <div className="bg-forest/5 border border-forest/20 font-sans text-forest px-4 py-3 rounded-lg">
+        <div className="bg-zinc-900/5 border border-zinc-300/20 font-sans text-zinc-800 px-4 py-3 rounded-lg">
           {success}
         </div>
       )}
@@ -274,7 +278,7 @@ export default function EditProductPage() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
 
@@ -287,12 +291,12 @@ export default function EditProductPage() {
                       name="slug"
                       value={formData.slug}
                       onChange={handleChange}
-                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                      className="flex-1 px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                     />
                     <button
                       type="button"
                       onClick={generateSlug}
-                      className="px-3 py-2 bg-ivory border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
+                      className="px-3 py-2 bg-zinc-50 border border-border font-sans text-stone rounded-lg hover:bg-white text-sm transition-colors"
                     >
                       Generate
                     </button>
@@ -306,7 +310,7 @@ export default function EditProductPage() {
                     value={formData.sku}
                     onChange={handleChange}
                     required
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   />
                 </div>
               </div>
@@ -318,7 +322,7 @@ export default function EditProductPage() {
                   name="shortDescription"
                   value={formData.shortDescription}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
 
@@ -329,7 +333,7 @@ export default function EditProductPage() {
                   value={formData.description}
                   onChange={handleChange}
                   rows={4}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -349,7 +353,7 @@ export default function EditProductPage() {
                   required
                   min="0"
                   step="0.01"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -361,7 +365,7 @@ export default function EditProductPage() {
                   onChange={handleChange}
                   min="0"
                   step="0.01"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -372,7 +376,7 @@ export default function EditProductPage() {
                   value={formData.stockQuantity}
                   onChange={handleChange}
                   min="0"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -383,7 +387,7 @@ export default function EditProductPage() {
                   value={formData.lowStockThreshold}
                   onChange={handleChange}
                   min="0"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -400,7 +404,7 @@ export default function EditProductPage() {
                   value={formData.ingredients}
                   onChange={handleChange}
                   rows={3}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -411,7 +415,7 @@ export default function EditProductPage() {
                   value={formData.benefits}
                   onChange={handleChange}
                   placeholder="Benefit 1, Benefit 2, Benefit 3"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -422,7 +426,7 @@ export default function EditProductPage() {
                     name="dosage"
                     value={formData.dosage}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   />
                 </div>
                 <div>
@@ -432,7 +436,7 @@ export default function EditProductPage() {
                     name="sideEffects"
                     value={formData.sideEffects}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                    className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                   />
                 </div>
               </div>
@@ -450,7 +454,7 @@ export default function EditProductPage() {
                   name="metaTitle"
                   value={formData.metaTitle}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -460,7 +464,7 @@ export default function EditProductPage() {
                   value={formData.metaDescription}
                   onChange={handleChange}
                   rows={2}
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
               <div>
@@ -471,7 +475,7 @@ export default function EditProductPage() {
                   value={formData.tags}
                   onChange={handleChange}
                   placeholder="tag1, tag2, tag3"
-                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+                  className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
                 />
               </div>
             </div>
@@ -490,7 +494,7 @@ export default function EditProductPage() {
                   name="isActive"
                   checked={formData.isActive}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Active</span>
               </label>
@@ -500,7 +504,7 @@ export default function EditProductPage() {
                   name="isFeatured"
                   checked={formData.isFeatured}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Featured</span>
               </label>
@@ -510,7 +514,7 @@ export default function EditProductPage() {
                   name="isPremium"
                   checked={formData.isPremium}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Premium</span>
               </label>
@@ -520,7 +524,7 @@ export default function EditProductPage() {
                   name="hasGold"
                   checked={formData.hasGold}
                   onChange={handleChange}
-                  className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                  className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                 />
                 <span className="font-sans text-sm text-charcoal">Has Gold</span>
               </label>
@@ -534,7 +538,7 @@ export default function EditProductPage() {
               name="categoryId"
               value={formData.categoryId}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal"
+              className="w-full px-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal"
             >
               <option value="">Select Category</option>
               {categories.map(cat => (
@@ -548,12 +552,25 @@ export default function EditProductPage() {
 
       {/* Product Images - Full Width Below Form */}
       <div className="bg-white border border-border rounded-card p-6">
+        <h2 className="font-sans font-semibold text-charcoal mb-4">Product Images</h2>
         <MultiImageUploader
           productId={productId}
           productName={formData.name}
           images={images}
           onImagesChange={setImages}
           maxImages={5}
+        />
+      </div>
+
+      {/* Image Presentation (Phase 5) — full width below images */}
+      <div className="bg-white border border-border rounded-card p-6">
+        <h2 className="font-sans font-semibold text-charcoal mb-1">Image Presentation</h2>
+        <p className="text-sm text-stone mb-5">Control how this product is staged on the storefront — background, gradient, scale, position, shadow and more. Preview before publishing; originals are never modified.</p>
+        <ImagePresentationEditor
+          key={images[0]?.url ?? 'no-image'}
+          images={images}
+          initialPresentation={presentation}
+          onChange={setPresentation}
         />
       </div>
     </div>

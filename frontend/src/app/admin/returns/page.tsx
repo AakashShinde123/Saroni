@@ -109,14 +109,14 @@ export default function AdminReturnsPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search return or order number..."
-                className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-forest focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
           </form>
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-forest"
+            className="border border-border rounded-lg px-3 py-2 font-sans text-charcoal bg-white focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Statuses</option>
             {Object.entries(statusConfig).map(([key, val]) => (
@@ -129,7 +129,7 @@ export default function AdminReturnsPage() {
       {/* Returns Table */}
       {loading ? (
         <div className="flex justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-forest"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-zinc-300"></div>
         </div>
       ) : returns.length === 0 ? (
         <div className="bg-white border border-border rounded-card p-12 text-center">
@@ -140,7 +140,7 @@ export default function AdminReturnsPage() {
         <div className="bg-white border border-border rounded-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-ivory border-b border-border">
+              <thead className="bg-zinc-50 border-b border-border">
                 <tr>
                   <th className="text-left px-4 py-3 font-sans text-xs font-semibold text-stone uppercase">Return #</th>
                   <th className="text-left px-4 py-3 font-sans text-xs font-semibold text-stone uppercase">Customer</th>
@@ -156,7 +156,7 @@ export default function AdminReturnsPage() {
                 {returns.map((ret) => {
                   const config = statusConfig[ret.status] || statusConfig.PENDING;
                   return (
-                    <tr key={ret.id} className="hover:bg-ivory/50 transition-colors">
+                    <tr key={ret.id} className="hover:bg-zinc-50/50 transition-colors">
                       <td className="px-4 py-3 font-sans font-medium text-charcoal text-sm">{ret.returnNumber}</td>
                       <td className="px-4 py-3 font-sans text-sm">
                         <p className="text-charcoal">{ret.user.firstName} {ret.user.lastName}</p>
@@ -177,7 +177,7 @@ export default function AdminReturnsPage() {
                             <>
                               <button
                                 onClick={() => handleAction(ret.id, 'approve')}
-                                className="font-sans text-xs bg-forest/10 text-forest px-2 py-1 rounded-lg hover:bg-forest/20 transition-colors"
+                                className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-1 rounded-lg hover:bg-zinc-900/20 transition-colors"
                               >
                                 Approve
                               </button>
@@ -195,7 +195,7 @@ export default function AdminReturnsPage() {
                           {['APPROVED', 'RECEIVED', 'INSPECTED'].includes(ret.status) && (
                             <button
                               onClick={() => handleAction(ret.id, 'complete')}
-                              className="font-sans text-xs bg-forest/10 text-forest px-2 py-1 rounded-lg hover:bg-forest/20 transition-colors"
+                              className="font-sans text-xs bg-zinc-900/10 text-zinc-800 px-2 py-1 rounded-lg hover:bg-zinc-900/20 transition-colors"
                             >
                               Complete & Refund
                             </button>

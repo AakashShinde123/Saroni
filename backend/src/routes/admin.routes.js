@@ -1,4 +1,5 @@
 const express = require('express');
+const { Prisma } = require('@prisma/client');
 const { verifyAdminToken, requirePermission } = require('../middleware/admin.middleware');
 const multer = require('multer');
 const fs = require('fs');
@@ -221,7 +222,7 @@ router.post('/products', requirePermission('products:create'), async (req, res) 
       name, slug, sku, description, shortDescription,
       price, mrp, categoryId, stockQuantity, lowStockThreshold,
       isActive, isFeatured, ingredients, usage, dosage, sideEffects,
-      metaTitle, metaDescription, tags,
+      metaTitle, metaDescription, tags, imagePresentation,
     } = req.body;
 
     const priceValue = parseFloat(price);
@@ -246,6 +247,7 @@ router.post('/products', requirePermission('products:create'), async (req, res) 
         metaTitle,
         metaDescription,
         tags: tags || [],
+        ...(imagePresentation && typeof imagePresentation === 'object' ? { imagePresentation } : {}),
       },
       include: { category: true, images: true },
     });
@@ -260,11 +262,32 @@ router.post('/products', requirePermission('products:create'), async (req, res) 
   }
 });
 
+// Field whitelist for direct product writes (security: never pass raw req.body
+// into Prisma). imagePresentation carries the Admin image-presentation controls.
+const PRODUCT_WRITABLE_FIELDS = [
+  'name', 'slug', 'sku', 'description', 'shortDescription',
+  'price', 'mrp', 'categoryId', 'stockQuantity', 'lowStockThreshold',
+  'isActive', 'isFeatured', 'ingredients', 'usage', 'dosage', 'sideEffects',
+  'metaTitle', 'metaDescription', 'tags', 'imagePresentation',
+];
+
+function pickWritableProductFields(body) {
+  const out = {};
+  for (const key of PRODUCT_WRITABLE_FIELDS) {
+    if (body[key] !== undefined) out[key] = body[key];
+  }
+  return out;
+}
+
 router.put('/products/:id', requirePermission('products:edit'), async (req, res) => {
   try {
     const { id } = req.params;
-    const data = { ...req.body };
-    
+    const data = pickWritableProductFields(req.body);
+
+    if (data.imagePresentation !== undefined && (data.imagePresentation === null || typeof data.imagePresentation === 'object')) {
+      data.imagePresentation = data.imagePresentation === null ? Prisma.JsonNull : data.imagePresentation;
+    }
+
     if (data.price) data.price = parseFloat(data.price);
     if (data.mrp) data.mrp = parseFloat(data.mrp);
     if (data.stockQuantity) data.stockQuantity = parseInt(data.stockQuantity);
@@ -1232,6 +1255,152 @@ router.put('/settings', requirePermission('settings:edit'), async (req, res) => 
   } catch (error) {
     console.error('Update settings error:', error);
     res.status(500).json({ success: false, message: 'Failed to update settings' });
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// REVIEW MODERATION (master re-audit gap #1: reviews were permanently invisible
+// because nothing ever set isApproved=true). Full moderation pipeline.
+// ─────────────────────────────────────────────────────────────────────────────
+router.get('/reviews', requirePermission('products:view'), async (req, res) => {
+  try {
+    const { status = 'all', page = 1, limit = 20 } = req.query;
+    const where = {};
+    if (status === 'pending') where.isApproved = false;
+    if (status === 'approved') where.isApproved = true;
+    const [reviews, total] = await Promise.all([
+      req.prisma.review.findMany({
+        where,
+        include: {
+          product: { select: { name: true, slug: true } },
+          user: { select: { firstName: true, lastName: true, email: true } },
+        },
+        orderBy: { createdAt: 'desc' },
+        skip: (parseInt(page) - 1) * parseInt(limit),
+        take: parseInt(limit),
+      }),
+      req.prisma.review.count({ where }),
+    ]);
+    res.json({ success: true, reviews, total, page: parseInt(page), pages: Math.ceil(total / parseInt(limit)) });
+  } catch (error) {
+    console.error('Admin reviews error:', error);
+    res.status(500).json({ success: false, message: 'Failed to load reviews' });
+  }
+});
+
+router.put('/reviews/:id/approve', requirePermission('products:edit'), async (req, res) => {
+  try {
+    const review = await req.prisma.review.update({ where: { id: req.params.id }, data: { isApproved: true } });
+    res.json({ success: true, review });
+  } catch (error) {
+    console.error('Approve review error:', error);
+    res.status(500).json({ success: false, message: 'Failed to approve review' });
+  }
+});
+
+router.put('/reviews/:id/reject', requirePermission('products:edit'), async (req, res) => {
+  try {
+    const review = await req.prisma.review.update({ where: { id: req.params.id }, data: { isApproved: false } });
+    res.json({ success: true, review });
+  } catch (error) {
+    console.error('Reject review error:', error);
+    res.status(500).json({ success: false, message: 'Failed to reject review' });
+  }
+});
+
+router.delete('/reviews/:id', requirePermission('products:delete'), async (req, res) => {
+  try {
+    await req.prisma.review.delete({ where: { id: req.params.id } });
+    res.json({ success: true, message: 'Review deleted' });
+  } catch (error) {
+    console.error('Delete review error:', error);
+    res.status(500).json({ success: false, message: 'Failed to delete review' });
+  }
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// COUPON MANAGEMENT (master re-audit gap #2: Coupon model + checkout validation
+// existed but there was no way to create a coupon anywhere).
+// ─────────────────────────────────────────────────────────────────────────────
+const COUPON_FIELDS = [
+  'code', 'description', 'type', 'value', 'minOrderAmount', 'maxDiscount',
+  'usageLimit', 'perUserLimit', 'validFrom', 'validUntil', 'isActive',
+  'applicableCategories', 'applicableProducts',
+];
+
+function pickCouponFields(body = {}) {
+  const out = {};
+  for (const key of COUPON_FIELDS) {
+    if (body[key] !== undefined) out[key] = body[key];
+  }
+  if (out.code) out.code = String(out.code).trim().toUpperCase();
+  for (const key of ['value', 'minOrderAmount', 'maxDiscount']) {
+    if (out[key] !== undefined && out[key] !== null && out[key] !== '') {
+      out[key] = parseFloat(out[key]);
+    } else if (out[key] === '') { out[key] = null; }
+  }
+  for (const key of ['usageLimit', 'perUserLimit']) {
+    if (out[key] !== undefined && out[key] !== null && out[key] !== '') {
+      out[key] = parseInt(out[key]);
+    } else if (out[key] === '') { out[key] = null; }
+  }
+  for (const key of ['validFrom', 'validUntil']) {
+    if (out[key]) { const d = new Date(out[key]); if (Number.isNaN(d.getTime())) return { error: `Invalid ${key}` }; out[key] = d; }
+  }
+  if (out.type !== undefined && !['PERCENT', 'FLAT'].includes(out.type)) return { error: 'type must be PERCENT or FLAT' };
+  return { data: out };
+}
+
+router.get('/coupons', requirePermission('products:view'), async (req, res) => {
+  try {
+    const coupons = await req.prisma.coupon.findMany({ orderBy: { createdAt: 'desc' }, take: 200 });
+    res.json({ success: true, coupons });
+  } catch (error) {
+    console.error('Admin coupons error:', error);
+    res.status(500).json({ success: false, message: 'Failed to load coupons' });
+  }
+});
+
+router.post('/coupons', requirePermission('products:create'), async (req, res) => {
+  try {
+    const { data, error } = pickCouponFields(req.body);
+    if (error) return res.status(400).json({ success: false, message: error });
+    if (!data.code || data.value === undefined || data.value === null) {
+      return res.status(400).json({ success: false, message: 'Code and value are required' });
+    }
+    if (!data.validFrom || !data.validUntil) {
+      return res.status(400).json({ success: false, message: 'validFrom and validUntil are required' });
+    }
+    const coupon = await req.prisma.coupon.create({ data });
+    res.status(201).json({ success: true, coupon });
+  } catch (error) {
+    console.error('Create coupon error:', error);
+    if (error.code === 'P2002') return res.status(400).json({ success: false, message: 'Coupon code already exists' });
+    res.status(500).json({ success: false, message: 'Failed to create coupon' });
+  }
+});
+
+router.put('/coupons/:id', requirePermission('products:edit'), async (req, res) => {
+  try {
+    const { data, error } = pickCouponFields(req.body);
+    if (error) return res.status(400).json({ success: false, message: error });
+    const coupon = await req.prisma.coupon.update({ where: { id: req.params.id }, data });
+    res.json({ success: true, coupon });
+  } catch (error) {
+    console.error('Update coupon error:', error);
+    if (error.code === 'P2025') return res.status(404).json({ success: false, message: 'Coupon not found' });
+    res.status(500).json({ success: false, message: 'Failed to update coupon' });
+  }
+});
+
+router.delete('/coupons/:id', requirePermission('products:delete'), async (req, res) => {
+  try {
+    await req.prisma.coupon.delete({ where: { id: req.params.id } });
+    res.json({ success: true, message: 'Coupon deleted' });
+  } catch (error) {
+    console.error('Delete coupon error:', error);
+    if (error.code === 'P2025') return res.status(404).json({ success: false, message: 'Coupon not found' });
+    res.status(500).json({ success: false, message: 'Failed to delete coupon' });
   }
 });
 

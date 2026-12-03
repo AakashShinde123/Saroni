@@ -3,6 +3,9 @@
  * Saroni Wellness
  */
 
+// Standalone runs (`node prisma/seed.js`, `node src/seeders/…`) don't go through
+// bootstrap-env/server.js, so load .env explicitly before PrismaClient.
+try { require('dotenv').config(); } catch { /* dotenv optional */ }
 const { PrismaClient } = require('@prisma/client');
 const bcrypt = require('bcrypt');
 
@@ -77,19 +80,26 @@ async function main() {
     { sku: 'WN-SBP-001', name: 'Supportt-Bones Powder', slug: 'supportt-bones', categoryId: boneCare.id, price: 649, mrp: 799, shortDescription: 'Bone strength formula', stockQuantity: 90, benefits: ['Stronger bones', 'Calcium absorption', 'Prevents osteoporosis'] },
   ];
 
+  // Upsert keyed on slug (the storefront-facing unique key) and REFRESH fields
+  // on existing rows: `update: {}` left stale catalog data behind on re-seeds,
+  // and sku-keyed upserts crashed with P2002 when slug ownership changed.
   for (const product of productsData) {
-    await prisma.product.upsert({ where: { sku: product.sku }, update: {}, create: product });
+    await prisma.product.upsert({ where: { slug: product.slug }, update: { ...product }, create: product });
   }
   console.log(`✅ Created ${productsData.length} products`);
 
   // Admin User
-  const adminPassword = await bcrypt.hash('Admin@123', 12);
+  // `update` MUST refresh the password hash: `update: {}` left stale hashes in
+  // existing databases and produced permanent "Invalid email or password" 401s
+  // on admin login (see src/seeders/admin-user.seed.js header for the full RCA).
+  const adminPassword = await bcrypt.hash(process.env.ADMIN_SEED_PASSWORD || 'Admin@123', 12);
+  const adminEmail = (process.env.ADMIN_SEED_EMAIL || 'admin@welnaceuticals.in').toLowerCase();
   await prisma.user.upsert({
-    where: { email: 'admin@welnaceuticals.in' },
-    update: {},
-    create: { email: 'admin@welnaceuticals.in', passwordHash: adminPassword, firstName: 'Admin', lastName: 'User', role: 'SUPER_ADMIN', emailVerified: true },
+    where: { email: adminEmail },
+    update: { passwordHash: adminPassword, role: 'SUPER_ADMIN', isActive: true, emailVerified: true },
+    create: { email: adminEmail, passwordHash: adminPassword, firstName: 'Admin', lastName: 'User', role: 'SUPER_ADMIN', emailVerified: true, isActive: true },
   });
-  console.log('✅ Admin user created (admin@welnaceuticals.in / Admin@123)');
+  console.log(`✅ Admin user ready (${adminEmail} / password synced)`);
 
   // Settings
   await prisma.setting.upsert({

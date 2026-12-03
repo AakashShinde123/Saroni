@@ -111,8 +111,8 @@ export default function AnalyticsPage() {
   const maxRevenue = Math.max(...salesData.map(d => d.revenue), 1);
 
   const categoryColors = [
-    'bg-forest', 'bg-gold', 'bg-stone', 'bg-charcoal/60',
-    'bg-forest/60', 'bg-gold/70', 'bg-stone/70', 'bg-charcoal/40'
+    'bg-zinc-900', 'bg-indigo-500', 'bg-stone', 'bg-charcoal/60',
+    'bg-zinc-900/60', 'bg-indigo-500/70', 'bg-stone/70', 'bg-charcoal/40'
   ];
 
   return (
@@ -135,8 +135,8 @@ export default function AnalyticsPage() {
               onClick={() => setPeriod(value as typeof period)}
               className={`px-4 py-2 rounded-lg font-sans text-sm font-medium transition-colors ${
                 period === value
-                  ? 'bg-forest text-white'
-                  : 'text-stone hover:bg-ivory'
+                  ? 'bg-zinc-900 text-white'
+                  : 'text-stone hover:bg-zinc-50'
               }`}
             >
               {label}
@@ -147,7 +147,7 @@ export default function AnalyticsPage() {
 
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-forest"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-300"></div>
         </div>
       ) : (
         <>
@@ -161,14 +161,14 @@ export default function AnalyticsPage() {
             ].map(({ label, value, growth, icon: Icon }) => (
               <div key={label} className="bg-white border border-border rounded-card p-6">
                 <div className="flex items-center justify-between">
-                  <div className="p-3 bg-ivory rounded-lg">
+                  <div className="p-3 bg-zinc-50 rounded-lg">
                     {typeof Icon === 'string' ? (
-                      <span className="font-serif text-lg font-bold text-forest">{Icon}</span>
+                      <span className="font-serif text-lg font-bold text-zinc-800">{Icon}</span>
                     ) : (
-                      <Icon className="w-6 h-6 text-forest" />
+                      <Icon className="w-6 h-6 text-zinc-800" />
                     )}
                   </div>
-                  <div className={`flex items-center gap-1 font-sans text-sm ${growth >= 0 ? 'text-forest' : 'text-destructive'}`}>
+                  <div className={`flex items-center gap-1 font-sans text-sm ${growth >= 0 ? 'text-zinc-800' : 'text-destructive'}`}>
                     {growth >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                     {Math.abs(growth).toFixed(1)}%
                   </div>
@@ -184,7 +184,7 @@ export default function AnalyticsPage() {
             <div className="flex items-center justify-between mb-6">
               <h2 className="font-serif text-lg font-bold text-charcoal">Revenue Overview</h2>
               <div className="flex items-center gap-2 font-sans text-sm text-stone">
-                <span className="w-3 h-3 bg-forest rounded-full inline-block"></span>
+                <span className="w-3 h-3 bg-zinc-900 rounded-full inline-block"></span>
                 Revenue
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function AnalyticsPage() {
                     <div key={index} className="flex-1 flex flex-col items-center group">
                       <div className="relative w-full flex justify-center mb-2">
                         <div
-                          className="w-full max-w-8 bg-forest/80 hover:bg-forest rounded-t-sm transition-all cursor-pointer"
+                          className="w-full max-w-8 bg-zinc-900/80 hover:bg-zinc-900 rounded-t-sm transition-all cursor-pointer"
                           style={{
                             height: `${(data.revenue / maxRevenue) * 200}px`,
                             minHeight: data.revenue > 0 ? '4px' : '0'
@@ -250,7 +250,7 @@ export default function AnalyticsPage() {
                 <div className="space-y-4">
                   {topProducts.map((product, index) => (
                     <div key={product.id} className="flex items-center gap-4">
-                      <span className="w-6 h-6 bg-ivory border border-border rounded-full flex items-center justify-center font-sans text-sm font-medium text-stone">
+                      <span className="w-6 h-6 bg-zinc-50 border border-border rounded-full flex items-center justify-center font-sans text-sm font-medium text-stone">
                         {index + 1}
                       </span>
                       {product.image ? (
@@ -260,7 +260,7 @@ export default function AnalyticsPage() {
                           className="w-10 h-10 rounded-lg object-cover"
                         />
                       ) : (
-                        <div className="w-10 h-10 bg-ivory border border-border rounded-lg flex items-center justify-center">
+                        <div className="w-10 h-10 bg-zinc-50 border border-border rounded-lg flex items-center justify-center">
                           <Package2 className="w-5 h-5 text-stone" />
                         </div>
                       )}
@@ -304,7 +304,7 @@ export default function AnalyticsPage() {
                           </span>
                         </div>
                       </div>
-                      <div className="h-2 bg-ivory rounded-full overflow-hidden">
+                      <div className="h-2 bg-zinc-50 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${categoryColors[index % categoryColors.length]} rounded-full transition-all duration-500`}
                           style={{ width: `${category.percentage}%` }}
@@ -338,7 +338,7 @@ export default function AnalyticsPage() {
                   </thead>
                   <tbody className="divide-y divide-border">
                     {salesData.slice(-10).reverse().map((data, index) => (
-                      <tr key={index} className="hover:bg-ivory/50 transition-colors">
+                      <tr key={index} className="hover:bg-zinc-50/50 transition-colors">
                         <td className="py-3 px-4 font-sans text-sm text-charcoal">
                           {new Date(data.date).toLocaleDateString('en-IN', {
                             weekday: 'short', month: 'short', day: 'numeric'

@@ -7,6 +7,7 @@ const express = require('express');
 const { authenticate, staffOnly, requirePermission } = require('../middleware/auth.middleware');
 const { AppError } = require('../middleware/errorHandler');
 const shiprocket = require('../services/shiprocket.service');
+const logger = require('../utils/logger');
 
 const router = express.Router();
 

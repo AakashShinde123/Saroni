@@ -31,7 +31,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
       <span className="text-xs font-semibold text-gray-600">{label}</span>
       <span className="flex items-center gap-2">
         <input type="color" value={safe} onChange={(e) => onChange(e.target.value)} className="h-7 w-9 cursor-pointer rounded border border-gray-300" />
-        <input value={value} onChange={(e) => onChange(e.target.value)} className="w-24 rounded border border-gray-300 px-2 py-1 font-mono text-xs outline-none focus:border-emerald-600" />
+        <input value={value} onChange={(e) => onChange(e.target.value)} className="w-24 rounded border border-gray-300 px-2 py-1 font-mono text-xs outline-none focus:border-slate-600" />
       </span>
     </label>
   );
@@ -43,7 +43,7 @@ function RangeField({ label, value, min, max, step = 1, suffix = '', onChange }:
       <span className="mb-1 flex items-center justify-between text-xs font-semibold text-gray-600">
         {label}<span className="font-mono text-gray-400">{Math.round(value * 100) / 100}{suffix}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-emerald-700" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-slate-700" />
     </label>
   );
 }
@@ -52,7 +52,7 @@ function SelectField<T extends string>({ label, value, options, onChange }: { la
   return (
     <label className="flex items-center justify-between gap-3 py-1.5">
       <span className="text-xs font-semibold text-gray-600">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="rounded border border-gray-300 px-2 py-1.5 text-xs outline-none focus:border-emerald-600">
+      <select value={value} onChange={(e) => onChange(e.target.value as T)} className="rounded border border-gray-300 px-2 py-1.5 text-xs outline-none focus:border-slate-600">
         {options.map((o) => <option key={o} value={o}>{o}</option>)}
       </select>
     </label>
@@ -155,18 +155,18 @@ export default function ProductCardDesignerPage() {
         <div className="relative block aspect-[1/1.05]" style={{ width: widthPx * scale }}>
           <ProductStage product={{ ...p, tagline: '', form: p.category?.name ?? 'Saroni', size: '', badge: null, weight: null, weightUnit: null, images: p.imageUrl ? [{ url: p.imageUrl }] : [], stockQuantity: 10 } as any} configOverride={cfg} className="h-full w-full" />
         </div>
-        <span className={`absolute ${cfg.badgePosition === 'top-right' ? 'right-3 top-3' : 'left-3 top-3'} rounded-full bg-forest px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-ivory`}>Bestseller</span>
+        <span className={`absolute ${cfg.badgePosition === 'top-right' ? 'right-3 top-3' : 'left-3 top-3'} rounded-full bg-zinc-900 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-zinc-100`}>Bestseller</span>
         <span className={`absolute ${cfg.wishlistPosition === 'top-left' ? 'left-3 top-3' : 'right-3 top-3'} grid h-11 w-11 place-items-center rounded-full bg-white/85 shadow-md`}>♡</span>
       </div>
       <div className="mt-4 flex flex-1 flex-col px-1" style={{ width: widthPx * scale }}>
-        <p className="eyebrow text-[0.66rem] text-botanical">{p.category?.name ?? 'Saroni'}</p>
-        <h3 className="mt-2 font-serif text-[1.35rem] leading-snug text-forest">{p.name}</h3>
+        <p className="eyebrow text-[0.66rem] text-indigo-600">{p.category?.name ?? 'Saroni'}</p>
+        <h3 className="mt-2 font-serif text-[1.35rem] leading-snug text-zinc-800">{p.name}</h3>
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span className="font-serif text-2xl font-medium" style={{ color: cfg.priceColor }}>₹{p.price}</span>
           {p.mrp && <><span className="text-sm text-charcoal/50 line-through">₹{p.mrp}</span>
-            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold text-forest ${cfg.discountBadgeStyle === 'gold' ? 'bg-champagne/70' : cfg.discountBadgeStyle === 'green' ? 'bg-botanical/15' : 'bg-rose'}`}>33% off</span></>}
+            <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold text-zinc-800 ${cfg.discountBadgeStyle === 'gold' ? 'bg-champagne/70' : cfg.discountBadgeStyle === 'green' ? 'bg-indigo-600/15' : 'bg-rose'}`}>33% off</span></>}
         </div>
-        <button className="mt-4 w-full rounded-full bg-forest px-6 py-3 text-sm font-semibold text-ivory">Add to bag</button>
+        <button className="mt-4 w-full rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-100">Add to bag</button>
       </div>
     </div>
   );
@@ -174,7 +174,7 @@ export default function ProductCardDesignerPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {toast && (
-        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
+        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-slate-200 bg-slate-50 text-slate-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
           {toast.kind === 'ok' ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />} {toast.text}
         </div>
       )}
@@ -182,7 +182,7 @@ export default function ProductCardDesignerPage() {
       <div className="border-b border-gray-200 bg-white px-6 py-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Layers className="h-6 w-6 text-emerald-700" /> Product Card Designer</h1>
+            <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Layers className="h-6 w-6 text-slate-700" /> Product Card Designer</h1>
             <p className="mt-1 text-sm text-gray-500">
               Two-layer composition: the decorative background stays an independent layer; the product image sits above it. Publish applies sitewide.
             </p>
@@ -193,7 +193,7 @@ export default function ProductCardDesignerPage() {
             <button onClick={saveDraft} disabled={saving} className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save draft
             </button>
-            <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">
+            <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
               {publishing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eye className="h-4 w-4" />} Publish
             </button>
           </div>
@@ -208,7 +208,7 @@ export default function ProductCardDesignerPage() {
             <div className="grid grid-cols-2 gap-2">
               {CARD_PRESETS.map((p) => (
                 <button key={p.id} onClick={() => { setCfg((c) => ({ ...c, ...p.patch })); setDirty(true); }}
-                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${cfg.backgroundColor === p.patch.backgroundColor && (cfg.preset === p.patch.preset) ? 'border-emerald-600 bg-emerald-50 text-emerald-800' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold transition ${cfg.backgroundColor === p.patch.backgroundColor && (cfg.preset === p.patch.preset) ? 'border-slate-600 bg-slate-50 text-slate-800' : 'border-gray-200 text-gray-600 hover:border-gray-300'}`}>
                   <span className="h-5 w-5 rounded-full border border-black/10" style={{ background: p.patch.backgroundColor ?? 'transparent' }} />
                   {p.label}
                 </button>
@@ -219,7 +219,7 @@ export default function ProductCardDesignerPage() {
             <ColorField label="Gradient second stop" value={cfg.backgroundColor2} onChange={(v) => set('backgroundColor2', v)} />
             <label className="flex items-center justify-between py-1.5 text-xs font-semibold text-gray-600">
               Use gradient
-              <input type="checkbox" checked={cfg.backgroundGradient} onChange={(e) => set('backgroundGradient', e.target.checked)} className="h-4 w-4 accent-emerald-700" />
+              <input type="checkbox" checked={cfg.backgroundGradient} onChange={(e) => set('backgroundGradient', e.target.checked)} className="h-4 w-4 accent-slate-700" />
             </label>
             <RangeField label="Background opacity" value={cfg.backgroundOpacity} min={0.1} max={1} step={0.05} onChange={(v) => set('backgroundOpacity', v)} />
             <RangeField label="Background size" value={cfg.backgroundSize} min={30} max={100} suffix="%" onChange={(v) => set('backgroundSize', v)} />
@@ -237,7 +237,7 @@ export default function ProductCardDesignerPage() {
             <RangeField label="Image padding" value={cfg.imagePadding} min={0} max={20} suffix="%" onChange={(v) => set('imagePadding', v)} />
             <label className="flex items-center justify-between py-1.5 text-xs font-semibold text-gray-600">
               Image drop-shadow
-              <input type="checkbox" checked={cfg.imageShadow} onChange={(e) => set('imageShadow', e.target.checked)} className="h-4 w-4 accent-emerald-700" />
+              <input type="checkbox" checked={cfg.imageShadow} onChange={(e) => set('imageShadow', e.target.checked)} className="h-4 w-4 accent-slate-700" />
             </label>
           </section>
 

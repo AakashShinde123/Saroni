@@ -25,33 +25,88 @@ import {
   Truck,
   Megaphone,
   Video,
+  Star,
 } from 'lucide-react';
 
 interface NavItem {
   name: string;
   href: string;
   icon: React.ElementType;
+  /**
+   * Roles allowed to see this item (RBAC groundwork — mirrors the backend
+   * rolePermissions map in backend/src/middleware/admin.middleware.js).
+   * Omitted => visible to every admin role. MANAGER is the restricted role:
+   * it gets dashboard/catalog/sales/design visibility only, matching the
+   * backend's MANAGER permission list, so the UI never offers a link the
+   * API would reject with 403.
+   */
+  roles?: string[];
 }
 
-const navItems: NavItem[] = [
-  { name: 'Dashboard',  href: '/admin',             icon: LayoutDashboard },
-  { name: 'Products',   href: '/admin/products',     icon: Package         },
-  { name: 'Asset Library',      href: '/admin/design-studio/graphics',     icon: ImagesIcon    },
-  { name: 'Card Designer',      href: '/admin/design-studio/product-card', icon: Palette       },
-  { name: 'Section Graphics',   href: '/admin/design-studio/sections',     icon: Layers        },
-  { name: 'Brand Theme',        href: '/admin/design-studio/theme',        icon: Paintbrush    },
-  { name: 'Orders',     href: '/admin/orders',       icon: ShoppingCart    },
-  { name: 'Shipments',  href: '/admin/shipments',    icon: Truck           },
-  { name: 'Marketing & Promotions', href: '/admin/promotions', icon: Megaphone },
-  { name: 'Floating Video Ads', href: '/admin/floating-video', icon: Video },
-  { name: 'Customers',  href: '/admin/customers',    icon: Users           },
-  { name: 'Inventory',  href: '/admin/inventory',    icon: Warehouse       },
-  { name: 'Categories', href: '/admin/categories',   icon: Tags            },
-  { name: 'Returns',    href: '/admin/returns',      icon: RotateCcw       },
-  { name: 'Support',    href: '/admin/support',      icon: Headphones      },
-  { name: 'Chat',       href: '/admin/chat',         icon: MessageSquare   },
-  { name: 'Analytics',  href: '/admin/analytics',    icon: BarChart3       },
-  { name: 'Settings',   href: '/admin/settings',     icon: Settings        },
+interface NavSection {
+  label: string;
+  items: NavItem[];
+}
+
+/**
+ * Admin navigation, grouped into sections. Adding a new admin page = add one
+ * entry here; give it `roles` to lock it away from MANAGER accounts.
+ */
+const navSections: NavSection[] = [
+  {
+    label: 'Overview',
+    items: [
+      { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+      { name: 'Analytics', href: '/admin/analytics', icon: BarChart3 },
+    ],
+  },
+  {
+    label: 'Catalog',
+    items: [
+      { name: 'Products', href: '/admin/products', icon: Package },
+      { name: 'Categories', href: '/admin/categories', icon: Tags },
+      { name: 'Inventory', href: '/admin/inventory', icon: Warehouse },
+    ],
+  },
+  {
+    label: 'Sales',
+    items: [
+      { name: 'Orders', href: '/admin/orders', icon: ShoppingCart },
+      { name: 'Shipments', href: '/admin/shipments', icon: Truck, roles: ['SUPER_ADMIN', 'ADMIN'] },
+      { name: 'Returns', href: '/admin/returns', icon: RotateCcw, roles: ['SUPER_ADMIN', 'ADMIN'] },
+    ],
+  },
+  {
+    label: 'Marketing',
+    items: [
+      { name: 'Marketing & Promotions', href: '/admin/promotions', icon: Megaphone, roles: ['SUPER_ADMIN', 'ADMIN'] },
+      { name: 'Floating Video Ads', href: '/admin/floating-video', icon: Video, roles: ['SUPER_ADMIN', 'ADMIN'] },
+      { name: 'Reviews', href: '/admin/reviews', icon: Star, roles: ['SUPER_ADMIN', 'ADMIN'] },
+    ],
+  },
+  {
+    label: 'Content Studio',
+    items: [
+      { name: 'Asset Library', href: '/admin/design-studio/graphics', icon: ImagesIcon },
+      { name: 'Card Designer', href: '/admin/design-studio/product-card', icon: Palette },
+      { name: 'Section Graphics', href: '/admin/design-studio/sections', icon: Layers },
+      { name: 'Brand Theme', href: '/admin/design-studio/theme', icon: Paintbrush },
+    ],
+  },
+  {
+    label: 'Support',
+    items: [
+      { name: 'Customers', href: '/admin/customers', icon: Users },
+      { name: 'Support', href: '/admin/support', icon: Headphones, roles: ['SUPER_ADMIN', 'ADMIN'] },
+      { name: 'Chat', href: '/admin/chat', icon: MessageSquare, roles: ['SUPER_ADMIN', 'ADMIN'] },
+    ],
+  },
+  {
+    label: 'System',
+    items: [
+      { name: 'Settings', href: '/admin/settings', icon: Settings, roles: ['SUPER_ADMIN', 'ADMIN'] },
+    ],
+  },
 ];
 
 interface AdminSidebarProps {
@@ -80,6 +135,19 @@ export default function AdminSidebar({
 
   const sidebarWidth = collapsed ? 'w-16' : 'w-60';
 
+  // RBAC filter: until the user object arrives show everything (no flicker on
+  // the login→dashboard transition); once known, hide sections/items the role
+  // cannot use. Sections that end up empty are not rendered at all.
+  const role = user?.role;
+  const visibleSections = navSections
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) => !item.roles || !role || item.roles.includes(role)
+      ),
+    }))
+    .filter((section) => section.items.length > 0);
+
   const NavLink = ({ item }: { item: NavItem }) => {
     const active = isActive(item.href);
     return (
@@ -92,20 +160,20 @@ export default function AdminSidebar({
           transition-colors duration-150 group
           ${collapsed ? 'px-0 py-3 justify-center' : 'px-4 py-2.5'}
           ${active
-            ? 'text-ivory bg-white/10'
-            : 'text-forest-muted hover:text-ivory hover:bg-white/8'}
+            ? 'bg-zinc-800 text-white'
+            : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'}
         `}
       >
-        {/* Gold left accent bar */}
+        {/* Indigo left accent bar */}
         {active && (
           <span
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-gold rounded-r-full"
+            className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-indigo-500 rounded-r-full"
             aria-hidden="true"
           />
         )}
 
         <item.icon
-          className={`flex-shrink-0 w-5 h-5 ${active ? 'text-gold' : 'text-forest-muted group-hover:text-ivory'}`}
+          className={`flex-shrink-0 w-5 h-5 ${active ? 'text-indigo-400' : 'text-zinc-500 group-hover:text-zinc-200'}`}
         />
 
         {!collapsed && (
@@ -117,7 +185,7 @@ export default function AdminSidebar({
           <span
             className="
               pointer-events-none absolute left-full ml-3 whitespace-nowrap
-              rounded-md bg-charcoal px-2 py-1 text-xs text-ivory
+              rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-100 border border-zinc-700
               opacity-0 group-hover:opacity-100 transition-opacity z-50
             "
           >
@@ -129,25 +197,25 @@ export default function AdminSidebar({
   };
 
   const SidebarContent = ({ onClose }: { onClose?: () => void }) => (
-    <div className={`flex flex-col h-full bg-forest transition-all duration-200 ${sidebarWidth}`}>
+    <div className={`flex flex-col h-full bg-zinc-900 border-r border-zinc-800 transition-all duration-200 ${sidebarWidth}`}>
       {/* Logo / Brand */}
-      <div className={`h-16 flex items-center border-b border-white/10 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-5 gap-2'}`}>
+      <div className={`h-16 flex items-center border-b border-zinc-800 flex-shrink-0 ${collapsed ? 'justify-center px-0' : 'px-5 gap-2'}`}>
         {!collapsed ? (
           <>
             <Link href="/admin" className="flex items-center gap-2 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-gold flex items-center justify-center flex-shrink-0">
-                <span className="font-serif text-ivory font-bold text-sm">S</span>
+              <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center flex-shrink-0">
+                <span className="font-serif text-white font-bold text-sm">S</span>
               </div>
               <div className="min-w-0">
-                <p className="font-serif text-ivory font-semibold text-base leading-tight truncate">Saroni</p>
-                <p className="text-forest-muted text-[11px] leading-tight">Admin Panel</p>
+                <p className="font-serif text-white font-semibold text-base leading-tight truncate">Saroni</p>
+                <p className="text-zinc-500 text-[11px] leading-tight">Admin Panel</p>
               </div>
             </Link>
             {/* Close button — mobile drawer only */}
             {onClose && (
               <button
                 onClick={onClose}
-                className="ml-auto p-1.5 text-forest-muted hover:text-ivory rounded-md"
+                className="ml-auto p-1.5 text-zinc-500 hover:text-white rounded-md"
                 aria-label="Close sidebar"
               >
                 <X className="w-4 h-4" />
@@ -155,32 +223,44 @@ export default function AdminSidebar({
             )}
           </>
         ) : (
-          <Link href="/admin" className="w-8 h-8 rounded-lg bg-gold flex items-center justify-center">
-            <span className="font-serif text-ivory font-bold text-sm">S</span>
+          <Link href="/admin" className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center">
+            <span className="font-serif text-white font-bold text-sm">S</span>
           </Link>
         )}
       </div>
 
-      {/* Navigation */}
-      <nav className={`flex-1 overflow-y-auto py-4 space-y-0.5 ${collapsed ? 'px-2' : 'px-3'}`}>
-        {navItems.map((item) => (
-          <NavLink key={item.href} item={item} />
+      {/* Navigation — grouped by section */}
+      <nav className={`flex-1 overflow-y-auto py-3 ${collapsed ? 'px-2' : 'px-3'}`}>
+        {visibleSections.map((section, si) => (
+          <div key={section.label} className={si === 0 ? '' : 'mt-4'}>
+            {!collapsed && (
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-zinc-500 select-none">
+                {section.label}
+              </p>
+            )}
+            {collapsed && si > 0 && <div className="my-3 border-t border-zinc-800" />}
+            <div className="space-y-0.5">
+              {section.items.map((item) => (
+                <NavLink key={item.href} item={item} />
+              ))}
+            </div>
+          </div>
         ))}
       </nav>
 
       {/* User info + collapse toggle */}
-      <div className={`border-t border-white/10 flex-shrink-0 ${collapsed ? 'px-2 py-3' : 'px-3 py-3'}`}>
+      <div className="border-t border-zinc-800 flex-shrink-0 px-3 py-3">
         {/* User avatar row */}
         <div className={`flex items-center gap-3 mb-3 ${collapsed ? 'justify-center' : ''}`}>
-          <div className="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center flex-shrink-0">
-            <span className="text-gold font-semibold text-sm">
+          <div className="w-8 h-8 rounded-full bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center flex-shrink-0">
+            <span className="text-indigo-300 font-semibold text-sm">
               {user?.name?.charAt(0)?.toUpperCase() ?? 'A'}
             </span>
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <p className="text-ivory text-sm font-medium truncate">{user?.name ?? 'Admin'}</p>
-              <p className="text-forest-muted text-xs capitalize truncate">
+              <p className="text-white text-sm font-medium truncate">{user?.name ?? 'Admin'}</p>
+              <p className="text-zinc-500 text-xs capitalize truncate">
                 {user?.role?.toLowerCase() ?? 'admin'}
               </p>
             </div>
@@ -192,7 +272,7 @@ export default function AdminSidebar({
           onClick={onToggleCollapse}
           className={`
             hidden lg:flex items-center gap-2 w-full rounded-lg px-2 py-1.5
-            text-forest-muted hover:text-ivory hover:bg-white/8
+            text-zinc-500 hover:text-white hover:bg-zinc-800/60
             text-xs font-medium transition-colors
             ${collapsed ? 'justify-center' : ''}
           `}

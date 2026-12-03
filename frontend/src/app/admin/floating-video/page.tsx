@@ -8,6 +8,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { Plus, Pencil, Trash2, RefreshCw } from 'lucide-react';
+import GraphicUrlField, { SLOTS } from '@/components/admin/GraphicUrlField';
 
 interface FloatingVideoAd {
   id?: string;
@@ -24,14 +25,20 @@ interface FloatingVideoAd {
   pages: string[];
   devices: string[];
   enabled: boolean;
+  status: string;
+  frequency: string;
+  autoplay: boolean;
+  muted: boolean;
   priority: number;
   startAt?: string;
   endAt?: string;
+  derivedStatus?: string;
 }
 
 const EMPTY: FloatingVideoAd = {
   title: '', videoUrl: '', position: 'left', desktopWidth: 150, mobileWidth: 110,
   pages: [], devices: ['desktop', 'tablet', 'mobile'], enabled: false, priority: 0,
+  status: 'draft', frequency: 'always', autoplay: true, muted: true,
 };
 
 export default function AdminFloatingVideoPage() {
@@ -47,7 +54,11 @@ export default function AdminFloatingVideoPage() {
     try {
       const token = localStorage.getItem('adminToken');
       const res = await fetch('/api/v1/promo-video/admin', { headers: { Authorization: `Bearer ${token}` } });
-      if (!res.ok) throw new Error('Failed to load ads');
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        // actionable message for 503 DB_UNREACHABLE etc.
+        throw new Error(data.message || data.error || 'Failed to load ads');
+      }
       setAds((await res.json()).ads || []);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Failed to load');
@@ -88,7 +99,7 @@ export default function AdminFloatingVideoPage() {
 
   const set = (patch: Partial<FloatingVideoAd>) => setDraft((d) => (d ? { ...d, ...patch } : d));
 
-  if (loading) return <div className="flex justify-center py-24"><div className="h-10 w-10 animate-spin rounded-full border-2 border-forest border-t-transparent" /></div>;
+  if (loading) return <div className="flex justify-center py-24"><div className="h-10 w-10 animate-spin rounded-full border-2 border-zinc-300 border-t-transparent" /></div>;
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -98,19 +109,19 @@ export default function AdminFloatingVideoPage() {
           <p className="font-sans text-sm text-stone">Compact 9:16 promotional video window shown on the storefront</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 font-sans text-sm hover:bg-ivory"><RefreshCw className="h-4 w-4" /> Refresh</button>
-          <button onClick={() => setDraft({ ...EMPTY })} className="inline-flex items-center gap-2 rounded-lg bg-forest px-4 py-2 font-sans text-sm font-medium text-ivory hover:bg-botanical"><Plus className="h-4 w-4" /> New video ad</button>
+          <button onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 font-sans text-sm hover:bg-zinc-50"><RefreshCw className="h-4 w-4" /> Refresh</button>
+          <button onClick={() => setDraft({ ...EMPTY })} className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 font-sans text-sm font-medium text-zinc-100 hover:bg-indigo-600"><Plus className="h-4 w-4" /> New video ad</button>
         </div>
       </div>
 
-      {notice && <div className="rounded-lg border border-botanical/30 bg-mint/30 px-4 py-3 font-sans text-sm text-forest">{notice}</div>}
+      {notice && <div className="rounded-lg border border-indigo-300/30 bg-zinc-100/30 px-4 py-3 font-sans text-sm text-zinc-800">{notice}</div>}
       {error && <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 font-sans text-sm text-destructive">{error}</div>}
 
       {draft && (
         <div className="space-y-3 rounded-card border border-border bg-white p-5">
           <input className="field" placeholder="Campaign title" value={draft.title} onChange={(e) => set({ title: e.target.value })} />
           <input className="field" placeholder="Video URL or Cloudinary public ID (required)" value={draft.videoUrl} onChange={(e) => set({ videoUrl: e.target.value })} />
-          <input className="field" placeholder="Poster image URL" value={draft.posterUrl || ''} onChange={(e) => set({ posterUrl: e.target.value })} />
+          <GraphicUrlField label="Poster image (Cloudinary)" value={draft.posterUrl || ''} onChange={(v) => set({ posterUrl: v })} slot={SLOTS.videoPoster} placeholder="Video plays without poster" />
           <div className="grid gap-3 sm:grid-cols-2">
             <input className="field" placeholder="CTA text" value={draft.ctaText || ''} onChange={(e) => set({ ctaText: e.target.value })} />
             <input className="field" placeholder="CTA destination (/products)" value={draft.ctaUrl || ''} onChange={(e) => set({ ctaUrl: e.target.value })} />
@@ -127,6 +138,18 @@ export default function AdminFloatingVideoPage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="font-sans text-xs text-stone">Start<input type="datetime-local" className="field" value={draft.startAt?.slice(0, 16) || ''} onChange={(e) => set({ startAt: e.target.value ? new Date(e.target.value).toISOString() : undefined })} /></label>
             <label className="font-sans text-xs text-stone">End<input type="datetime-local" className="field" value={draft.endAt?.slice(0, 16) || ''} onChange={(e) => set({ endAt: e.target.value ? new Date(e.target.value).toISOString() : undefined })} /></label>
+            <label className="font-sans text-xs text-stone">Campaign status
+              <select className="field" value={draft.status} onChange={(e) => set({ status: e.target.value })} aria-label="Campaign status">
+                {['draft', 'scheduled', 'active', 'paused', 'expired'].map((st) => <option key={st} value={st}>{st}</option>)}
+              </select>
+            </label>
+            <label className="font-sans text-xs text-stone">Display frequency
+              <select className="field" value={draft.frequency} onChange={(e) => set({ frequency: e.target.value })} aria-label="Display frequency">
+                {[['always', 'Always'], ['once-per-visit', 'Once per visit'], ['once-ever', 'Once (until replaced)']].map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 font-sans text-xs text-stone"><input type="checkbox" checked={draft.autoplay} onChange={(e) => set({ autoplay: e.target.checked })} /> Autoplay (muted)</label>
+            <label className="flex items-center gap-2 font-sans text-xs text-stone"><input type="checkbox" checked={draft.muted} onChange={(e) => set({ muted: e.target.checked })} /> Start muted</label>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <input className="field" placeholder="Target pages (comma-separated paths, empty = all)" value={draft.pages.join(', ')} onChange={(e) => set({ pages: e.target.value.split(',').map((x) => x.trim()).filter(Boolean) })} />
@@ -150,11 +173,11 @@ export default function AdminFloatingVideoPage() {
                 <p className="truncate font-sans font-medium text-charcoal">{a.title}</p>
                 <p className="truncate font-sans text-xs text-stone">{a.videoUrl}</p>
               </div>
-              <span className={`rounded-full px-2.5 py-1 font-sans text-xs font-medium ${a.enabled ? 'bg-forest/10 text-forest' : 'bg-stone/10 text-stone'}`}>{a.enabled ? 'LIVE' : 'OFF'}</span>
+              <span className={`rounded-full px-2.5 py-1 font-sans text-xs font-medium ${a.derivedStatus === 'active' ? 'bg-zinc-900/10 text-zinc-800' : a.derivedStatus === 'expired' ? 'bg-rose/40 text-terracotta' : 'bg-stone/10 text-stone'}`}>{(a.derivedStatus || (a.enabled ? 'active' : 'draft')).toUpperCase()}</span>
             </div>
             <p className="mt-2 font-sans text-xs text-stone">{a.position} edge · {a.desktopWidth}px · priority {a.priority}{a.pages.length ? ` · ${a.pages.join(', ')}` : ' · all pages'}</p>
             <div className="mt-3 flex gap-1.5">
-              <button onClick={() => setDraft({ ...a })} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 font-sans text-xs hover:bg-ivory"><Pencil className="h-3.5 w-3.5" /> Edit</button>
+              <button onClick={() => setDraft({ ...a })} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 font-sans text-xs hover:bg-zinc-50"><Pencil className="h-3.5 w-3.5" /> Edit</button>
               <button onClick={() => a.id && remove(a.id)} className="inline-flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1.5 font-sans text-xs text-destructive hover:bg-destructive/10"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
             </div>
           </div>

@@ -4,24 +4,51 @@
 
 /* Saroni Design System — theme channels (Admin → Design Studio → Brand Theme
    publishes overrides; DesignProvider applies them by resetting these vars). */
+/* Saroni Design System — FINAL approved palette (2026-12-02 master directive).
+   11-colour identity: Forest · Emerald · Sage · Navy · Ocean · Violet ·
+   Lavender · Lilac · Cream · Mineral Sand · Blush.
+   Channel format keeps Tailwind alpha modifiers working and lets the Admin
+   Design Studio retheme at runtime. */
 :root {
-  --saroni-forest: 15 53 39;
-  --saroni-forest-light: 29 92 66;
-  --saroni-forest-dark: 10 36 27;
-  --saroni-forest-pale: 220 233 218;
-  --saroni-forest-muted: 111 143 124;
-  --saroni-botanical: 46 125 91;
-  --saroni-ivory: 250 246 235;
-  --saroni-mint: 220 240 225;
-  --saroni-sage: 183 203 169;
-  --saroni-champagne: 224 195 126;
+  /* Greens — botanical, editorial */
+  --saroni-forest: 21 61 50;         /* #153D32 Forest Green — deep editorial sections */
+  --saroni-forest-light: 40 118 93;  /* #28765D Emerald — primary green accents */
+  --saroni-forest-dark: 13 40 32;    /* #0D2820 deepest green grounds */
+  --saroni-forest-pale: 227 239 230; /* #E3EFE6 pale green wash */
+  --saroni-forest-muted: 110 143 127;/* #6E8F7F muted green text */
+  --saroni-botanical: 40 118 93;     /* #28765D Emerald — accent green */
+  --saroni-sage: 185 209 189;        /* #B9D1BD Sage — soft botanical backgrounds */
+  --saroni-mint: 228 239 231;        /* #E4EFE7 sage-tinted light wash */
+  /* Blues — science, marine, premium */
+  --saroni-navy: 23 43 73;           /* #172B49 Navy Blue — science / AI / research */
+  --saroni-navy-light: 36 64 95;     /* #24405F raised navy surfaces */
+  --saroni-navy-dark: 15 29 51;      /* #0F1D33 deepest navy grounds */
+  --saroni-navy-pale: 225 231 242;   /* #E1E7F2 pale navy wash */
+  --saroni-ocean: 40 92 130;         /* #285C82 Ocean Blue — marine compositions */
+  --saroni-ocean-light: 110 154 184; /* #6E9AB8 shallow water accents */
+  --saroni-ocean-dark: 28 68 99;     /* #1C4463 deep marine surfaces */
+  --saroni-ocean-deep: 20 47 68;     /* #142F44 deep-sea editorial grounds */
+  --saroni-aqua: 141 214 208;        /* #8DD6D0 aqua accent */
+  --saroni-seafoam: 223 242 239;     /* #DFF2EF ocean-tinted background */
+  /* Violet & lavender — wellness, AI, sleep, premium skincare */
+  --saroni-violet: 119 101 143;      /* #77658F Muted Violet — wellness accents */
+  --saroni-violet-light: 154 139 179;/* #9A8BB3 raised violet surfaces */
+  --saroni-violet-dark: 90 76 112;   /* #5A4C70 deep violet grounds */
+  --saroni-lavender: 220 211 238;    /* #DCD3EE Lavender — editorial sections */
+  --saroni-lilac: 240 234 247;       /* #F0EAF7 Pale Lilac — light backgrounds */
+  /* Neutrals & earth */
+  --saroni-ivory: 247 243 233;       /* #F7F3E9 Warm Cream — main neutral background */
+  --saroni-cream: 247 243 233;       /* #F7F3E9 alias */
+  --saroni-mineral: 216 200 170;     /* #D8C8AA Mineral Sand — earth compositions */
+  --saroni-sandstone: 168 164 154;   /* #A8A49A stone neutral */
+  --saroni-blush: 240 220 226;       /* #F0DCE2 Blush — skincare accents */
+  --saroni-champagne: 224 195 126;   /* legacy gold — sparing use only */
   --saroni-gold-light: 242 226 174;
   --saroni-gold-dark: 185 144 47;
   --saroni-turmeric: 217 164 65;
   --saroni-rose: 236 201 196;
   --saroni-terracotta: 196 105 63;
   --saroni-teal: 111 181 172;
-  --saroni-lavender: 223 216 244;
   --saroni-bark: 122 85 48;
   --saroni-charcoal: 31 38 32;
   --saroni-stone: 94 107 96;
@@ -36,17 +63,36 @@
    ============================================================ */
 
 :root {
-  --color-forest: #0F3527;
-  --color-botanical: #1D5C42;
-  --color-ivory: #FAF6EB;
-  --color-sage: #B7CBA9;
+  --color-forest: #153D32;
+  --color-botanical: #28765D;
+  --color-ivory: #F7F3E9;
+  --color-sage: #B9D1BD;
   --color-champagne: #E0C37E;
-  --color-lavender: #DFD8F4;
-  --color-mint: #DCF0E1;
+  --color-lavender: #DCD3EE;
+  --color-mint: #E4EFE7;
   --color-turmeric: #D9A441;
   --color-rose: #ECC9C4;
   --color-terracotta: #C4693F;
   --color-teal: #6FB5AC;
+  /* environment expansion — ocean / mineral / science (see ENVIRONMENT_COLOUR_TOKENS.md) */
+  --color-ocean: #285C82;
+  --color-ocean-light: #6E9AB8;
+  --color-ocean-dark: #1C4463;
+  --color-ocean-deep: #142F44;
+  --color-aqua: #8DD6D0;
+  --color-seafoam: #DFF2EF;
+  --color-mineral: #D8C8AA;
+  --color-sandstone: #A8A49A;
+  --color-cream: #F7F3E9;
+  --color-blush: #F0DCE2;
+  --color-navy: #172B49;
+  --color-navy-light: #24405F;
+  --color-navy-dark: #0F1D33;
+  --color-navy-pale: #E1E7F2;
+  --color-violet: #77658F;
+  --color-violet-light: #9A8BB3;
+  --color-violet-dark: #5A4C70;
+  --color-lilac: #F0EAF7;
   --color-charcoal: #1F2620;
   --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -460,4 +506,23 @@
     transform: none !important;
     filter: none !important;
   }
+}
+
+
+/* ===== Admin shell (neutral professional palette) =====
+   The storefront keeps its botanical brand tokens; everything rendered inside
+   the admin shell remaps the shared green UI classes to neutral ones so the
+   admin panel reads as a calm back-office, not a storefront clone. */
+.admin-shell .btn-forest {
+  background: #18181b; /* zinc-900 */
+  color: #f4f4f5;
+  box-shadow: 0 10px 24px -10px rgba(24, 24, 27, 0.55);
+}
+.admin-shell .btn-forest:hover {
+  background: #4f46e5; /* indigo-600 */
+}
+.admin-shell .field:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25);
 }

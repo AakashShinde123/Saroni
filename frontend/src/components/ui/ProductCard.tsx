@@ -23,6 +23,8 @@ interface ProductCardProps {
   revealDelay?: number;
 }
 
+import { derivePresentation } from '@/lib/product-images';
+
 /**
  * Consolidated card adapter (spec PART 3): all product cards render through the
  * single canonical ProductCard (components/ProductCard.tsx) which owns the
@@ -47,6 +49,7 @@ export function ProductCard({ product, revealDelay }: ProductCardProps) {
     reviewCount: product.reviewCount,
     stock: 99,
     badge: product.featured ? 'Featured' : undefined,
+    presentation: derivePresentation(product.images?.[0]?.url ?? undefined),
   } as unknown as StoreProduct;
   return <CanonicalProductCard product={normalized} />;
 }

@@ -181,6 +181,9 @@ model Product {
   subscriptionEligible Boolean @default(false)
   
   metaTitle       String?
+  /// Per-product image presentation controls (Admin Phase 5): background,
+  /// gradient, scale, position, fit, shadow, editorial-scene flag, etc.
+  imagePresentation Json?
   metaDescription String?
   
   images          ProductImage[]
@@ -968,6 +971,12 @@ model FloatingVideoAd {
   pages          String[]  @default([])
   devices        String[]  @default(["desktop", "tablet", "mobile"])
   enabled        Boolean   @default(false)
+  /// Campaign lifecycle: draft | scheduled | active | paused | expired
+  status         String    @default("draft")
+  /// Display frequency: always | once-per-visit | once-ever
+  frequency      String    @default("always")
+  autoplay       Boolean   @default(true)
+  muted          Boolean   @default(true)
   priority       Int       @default(0)
   startAt        DateTime?
   endAt          DateTime?

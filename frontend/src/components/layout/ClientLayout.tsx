@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import CookieConsent from '@/components/CookieConsent';
-import WhatsAppChatWidget from '@/components/WhatsAppChatWidget';
+import ZenAiAssistant from '@/components/ai/ZenAiAssistant';
 import FloatingPromoVideo from '@/components/promo/FloatingPromoVideo';
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -27,7 +27,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         <Footer />
       </div>
       <CookieConsent />
-      <WhatsAppChatWidget />
+      <ZenAiAssistant />
       {/* DB-driven floating promotional video (spec V2 §7) — hidden on checkout to avoid obstructing payment controls */}
       {!pathname?.startsWith('/checkout') && <FloatingPromoVideo page={pathname || ''} />}
     </>

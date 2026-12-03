@@ -92,7 +92,7 @@ const WHATSAPP_PROVIDERS: Record<string, ProviderConfig> = {
   },
 };
 
-const inputClass = 'w-full px-4 py-3 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-forest focus:border-transparent';
+const inputClass = 'w-full px-4 py-3 border border-border rounded-lg font-sans text-charcoal placeholder:text-muted focus:ring-2 focus:ring-indigo-500 focus:border-transparent';
 const labelClass = 'block font-sans text-sm font-medium text-charcoal mb-2';
 
 export default function CredentialsSettingsPage() {
@@ -259,8 +259,8 @@ export default function CredentialsSettingsPage() {
           onClick={() => { setActiveSection('payment'); setSelectedProvider('razorpay'); }}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-sans font-medium text-sm transition-all ${
             activeSection === 'payment'
-              ? 'bg-forest text-white'
-              : 'bg-white border border-border text-stone hover:bg-ivory'
+              ? 'bg-zinc-900 text-white'
+              : 'bg-white border border-border text-stone hover:bg-zinc-50'
           }`}
         >
           <CreditCard size={18} />
@@ -270,8 +270,8 @@ export default function CredentialsSettingsPage() {
           onClick={() => { setActiveSection('whatsapp'); setSelectedProvider('msg91'); }}
           className={`flex items-center gap-2 px-5 py-2.5 rounded-lg font-sans font-medium text-sm transition-all ${
             activeSection === 'whatsapp'
-              ? 'bg-forest text-white'
-              : 'bg-white border border-border text-stone hover:bg-ivory'
+              ? 'bg-zinc-900 text-white'
+              : 'bg-white border border-border text-stone hover:bg-zinc-50'
           }`}
         >
           <MessageCircle size={18} />
@@ -282,9 +282,9 @@ export default function CredentialsSettingsPage() {
       {/* Message */}
       {message && (
         <div className={`p-4 rounded-lg flex items-center gap-2 font-sans text-sm ${
-          message.type === 'success' ? 'bg-forest/5 text-forest border border-forest/20' :
+          message.type === 'success' ? 'bg-zinc-900/5 text-zinc-800 border border-zinc-300/20' :
           message.type === 'error' ? 'bg-destructive/5 text-destructive border border-destructive/20' :
-          'bg-gold/10 text-gold-dark border border-gold/20'
+          'bg-indigo-500/10 text-indigo-700 border border-indigo-300/20'
         }`}>
           {message.type === 'success' ? <CheckCircle size={18} /> :
            message.type === 'error' ? <AlertCircle size={18} /> : <Info size={18} />}
@@ -304,8 +304,8 @@ export default function CredentialsSettingsPage() {
                   onClick={() => setSelectedProvider(key)}
                   className={`w-full flex items-center gap-3 p-4 rounded-lg text-left transition-all ${
                     selectedProvider === key
-                      ? 'bg-forest/5 border-2 border-forest'
-                      : 'bg-ivory border-2 border-transparent hover:bg-ivory/80'
+                      ? 'bg-zinc-900/5 border-2 border-zinc-300'
+                      : 'bg-zinc-50 border-2 border-transparent hover:bg-zinc-50/80'
                   }`}
                 >
                   <span className="text-2xl">{provider.logo}</span>
@@ -313,7 +313,7 @@ export default function CredentialsSettingsPage() {
                     <div className="flex items-center gap-2">
                       <span className="font-sans font-medium text-charcoal">{provider.name}</span>
                       {isConfigured(key) && (
-                        <CheckCircle className="text-forest" size={16} />
+                        <CheckCircle className="text-zinc-800" size={16} />
                       )}
                     </div>
                     <p className="font-sans text-xs text-stone mt-0.5">{provider.description}</p>
@@ -324,9 +324,9 @@ export default function CredentialsSettingsPage() {
           </div>
 
           {/* Security Notice */}
-          <div className="bg-gold/10 border border-gold/20 rounded-card p-4">
+          <div className="bg-indigo-500/10 border border-indigo-300/20 rounded-card p-4">
             <div className="flex items-start gap-3">
-              <Shield className="text-gold-dark flex-shrink-0 mt-0.5" size={20} />
+              <Shield className="text-indigo-700 flex-shrink-0 mt-0.5" size={20} />
               <div>
                 <h4 className="font-sans font-medium text-charcoal">Security Notice</h4>
                 <p className="font-sans text-sm text-stone mt-1">
@@ -352,7 +352,7 @@ export default function CredentialsSettingsPage() {
                   </div>
                 </div>
                 {isConfigured(selectedProvider) && (
-                  <span className="flex items-center gap-1 font-sans text-sm text-forest bg-forest/10 px-3 py-1 rounded-full">
+                  <span className="flex items-center gap-1 font-sans text-sm text-zinc-800 bg-zinc-900/10 px-3 py-1 rounded-full">
                     <CheckCircle size={14} />
                     Configured
                   </span>
@@ -413,11 +413,11 @@ export default function CredentialsSettingsPage() {
               {/* Test Result */}
               {testResult && (
                 <div className={`p-4 rounded-lg ${
-                  testResult.success ? 'bg-forest/5 border border-forest/20' : 'bg-destructive/5 border border-destructive/20'
+                  testResult.success ? 'bg-zinc-900/5 border border-zinc-300/20' : 'bg-destructive/5 border border-destructive/20'
                 }`}>
                   <div className="flex items-center gap-2 mb-2">
                     {testResult.success ? (
-                      <CheckCircle className="text-forest" size={20} />
+                      <CheckCircle className="text-zinc-800" size={20} />
                     ) : (
                       <AlertCircle className="text-destructive" size={20} />
                     )}
@@ -426,7 +426,7 @@ export default function CredentialsSettingsPage() {
                     </span>
                   </div>
                   {testResult.details && (
-                    <pre className="font-sans text-xs text-stone bg-ivory p-2 rounded mt-2 overflow-auto">
+                    <pre className="font-sans text-xs text-stone bg-zinc-50 p-2 rounded mt-2 overflow-auto">
                       {JSON.stringify(testResult.details, null, 2)}
                     </pre>
                   )}
@@ -435,11 +435,11 @@ export default function CredentialsSettingsPage() {
             </div>
 
             {/* Actions */}
-            <div className="p-6 bg-ivory border-t border-border flex flex-wrap gap-3">
+            <div className="p-6 bg-zinc-50 border-t border-border flex flex-wrap gap-3">
               <button
                 onClick={testConnection}
                 disabled={testing}
-                className="flex items-center gap-2 px-5 py-2.5 bg-gold/10 text-gold-dark border border-gold/30 rounded-lg font-sans font-medium text-sm hover:bg-gold/20 disabled:opacity-50 transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 bg-indigo-500/10 text-indigo-700 border border-indigo-300/30 rounded-lg font-sans font-medium text-sm hover:bg-indigo-500/20 disabled:opacity-50 transition-colors"
               >
                 {testing ? <Loader2 size={18} className="animate-spin" /> : <TestTube size={18} />}
                 Test Connection
@@ -448,7 +448,7 @@ export default function CredentialsSettingsPage() {
               <button
                 onClick={saveCredentials}
                 disabled={saving}
-                className="flex items-center gap-2 px-5 py-2.5 bg-forest text-white rounded-lg font-sans font-medium text-sm hover:bg-forest-dark disabled:opacity-50 transition-colors"
+                className="flex items-center gap-2 px-5 py-2.5 bg-zinc-900 text-white rounded-lg font-sans font-medium text-sm hover:bg-zinc-950 disabled:opacity-50 transition-colors"
               >
                 {saving ? <Loader2 size={18} className="animate-spin" /> : <Save size={18} />}
                 Save Credentials
@@ -477,7 +477,7 @@ export default function CredentialsSettingsPage() {
                 `That's it! Your ${activeSection === 'payment' ? 'payment gateway' : 'WhatsApp chatbot'} is ready to use`,
               ].map((step, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <span className="w-6 h-6 bg-forest/10 text-forest rounded-full flex items-center justify-center font-sans text-xs font-bold flex-shrink-0">{i + 1}</span>
+                  <span className="w-6 h-6 bg-zinc-900/10 text-zinc-800 rounded-full flex items-center justify-center font-sans text-xs font-bold flex-shrink-0">{i + 1}</span>
                   <p className="font-sans text-sm text-stone">{step}</p>
                 </div>
               ))}

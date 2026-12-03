@@ -5,10 +5,10 @@ import { Truck, Package, MapPin, RefreshCw } from 'lucide-react';
 
 const statusTone: Record<string, string> = {
   CREATED: 'bg-champagne/20 text-bark',
-  PICKUP_SCHEDULED: 'bg-mint/40 text-forest',
+  PICKUP_SCHEDULED: 'bg-zinc-100/40 text-zinc-800',
   IN_TRANSIT: 'bg-lavender/40 text-charcoal',
   OUT_FOR_DELIVERY: 'bg-lavender/40 text-charcoal',
-  DELIVERED: 'bg-forest/10 text-forest',
+  DELIVERED: 'bg-zinc-900/10 text-zinc-800',
   CANCELLED: 'bg-destructive/10 text-destructive',
   RTO_INITIATED: 'bg-destructive/10 text-destructive',
   NDR: 'bg-destructive/10 text-destructive',
@@ -88,7 +88,7 @@ export default function AdminShipmentsPage() {
   };
 
   if (loading) {
-    return <div className="flex justify-center py-24"><div className="w-10 h-10 rounded-full border-2 border-forest border-t-transparent animate-spin" /></div>;
+    return <div className="flex justify-center py-24"><div className="w-10 h-10 rounded-full border-2 border-zinc-300 border-t-transparent animate-spin" /></div>;
   }
 
   return (
@@ -98,23 +98,23 @@ export default function AdminShipmentsPage() {
           <h1 className="font-serif text-2xl font-semibold text-charcoal">Shipments</h1>
           <p className="font-sans text-sm text-stone">Shiprocket fulfillment — create shipments, assign AWB, track delivery</p>
         </div>
-        <button onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 font-sans text-sm text-charcoal hover:bg-ivory">
+        <button onClick={load} className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 font-sans text-sm text-charcoal hover:bg-zinc-50">
           <RefreshCw className="w-4 h-4" /> Refresh
         </button>
       </div>
 
-      {notice && <div className="rounded-lg bg-mint/30 border border-botanical/30 px-4 py-3 font-sans text-sm text-forest">{notice}</div>}
+      {notice && <div className="rounded-lg bg-zinc-100/30 border border-indigo-300/30 px-4 py-3 font-sans text-sm text-zinc-800">{notice}</div>}
       {error && <div className="rounded-lg bg-destructive/10 border border-destructive/30 px-4 py-3 font-sans text-sm text-destructive">{error}</div>}
 
       {/* Eligible orders */}
       <section className="bg-white border border-border rounded-card p-5">
-        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Package className="w-4 h-4 text-forest" /> Eligible orders ({eligible.length})</h2>
+        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><Package className="w-4 h-4 text-zinc-800" /> Eligible orders ({eligible.length})</h2>
         {eligible.length === 0 ? (
           <p className="font-sans text-sm text-stone">No unshipped confirmed orders right now.</p>
         ) : (
           <div className="space-y-3">
             {eligible.map((o) => (
-              <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-ivory p-4">
+              <div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-zinc-50 p-4">
                 <div>
                   <p className="font-sans font-medium text-charcoal">{o.orderNumber}</p>
                   <p className="font-sans text-sm text-stone">
@@ -125,7 +125,7 @@ export default function AdminShipmentsPage() {
                 <button
                   onClick={() => createShipment(o.id)}
                   disabled={busyId === o.id}
-                  className="inline-flex items-center gap-2 rounded-lg bg-forest px-4 py-2 font-sans text-sm font-medium text-ivory hover:bg-botanical disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 font-sans text-sm font-medium text-zinc-100 hover:bg-indigo-600 disabled:opacity-60"
                 >
                   <Truck className="w-4 h-4" /> {busyId === o.id ? 'Creating…' : 'Create shipment'}
                 </button>
@@ -137,7 +137,7 @@ export default function AdminShipmentsPage() {
 
       {/* Existing shipments */}
       <section className="bg-white border border-border rounded-card p-5">
-        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><MapPin className="w-4 h-4 text-forest" /> All shipments ({shipments.length})</h2>
+        <h2 className="flex items-center gap-2 font-sans font-medium text-charcoal mb-4"><MapPin className="w-4 h-4 text-zinc-800" /> All shipments ({shipments.length})</h2>
         {shipments.length === 0 ? (
           <p className="font-sans text-sm text-stone">No shipments yet.</p>
         ) : (
@@ -154,10 +154,10 @@ export default function AdminShipmentsPage() {
                     <td className="py-2.5 pr-4 font-medium text-charcoal">{s.order?.orderNumber}</td>
                     <td className="py-2.5 pr-4 text-stone">{s.courierName || '—'}</td>
                     <td className="py-2.5 pr-4 text-charcoal">{s.awbCode || 'pending'}</td>
-                    <td className="py-2.5 pr-4"><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusTone[s.status] || 'bg-ivory text-charcoal'}`}>{s.status.replace(/_/g, ' ')}</span></td>
+                    <td className="py-2.5 pr-4"><span className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusTone[s.status] || 'bg-zinc-50 text-charcoal'}`}>{s.status.replace(/_/g, ' ')}</span></td>
                     <td className="py-2.5 pr-4 text-stone">{fmtDate(s.createdAt)}</td>
                     <td className="py-2.5">
-                      {s.labelUrl ? <a href={s.labelUrl} target="_blank" rel="noreferrer" className="text-forest underline underline-offset-4">open</a> : '—'}
+                      {s.labelUrl ? <a href={s.labelUrl} target="_blank" rel="noreferrer" className="text-zinc-800 underline underline-offset-4">open</a> : '—'}
                     </td>
                   </tr>
                 ))}

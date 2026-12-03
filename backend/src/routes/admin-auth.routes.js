@@ -1,13 +1,14 @@
 const express = require('express');
-const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const { verifyAdminToken, requireRole } = require('../middleware/admin.middleware');
+const { signAdminToken, authDiagnostics } = require('../config/auth.config');
 const logger = require('../utils/logger');
 
 const router = express.Router();
 
-const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
+// Admin token expiry is centralized in auth.config (JWT_ADMIN_EXPIRY || JWT_ACCESS_EXPIRY || '1d').
+// Previously this file defaulted to 7d, diverging from the customer token policy.
 
 // Admin Login
 router.post('/login', async (req, res) => {
@@ -61,10 +62,9 @@ router.post('/login', async (req, res) => {
       data: { lastLoginAt: new Date() },
     });
 
-    const token = require('../config/auth.config').signToken(
-      { userId: user.id, email: user.email, role: user.role },
-      { expiresIn: JWT_EXPIRES_IN }
-    );
+    const token = signAdminToken({
+      userId: user.id, email: user.email, role: user.role,
+    });
 
     res.json({
       success: true,
@@ -80,9 +80,15 @@ router.post('/login', async (req, res) => {
     });
   } catch (error) {
     console.error('Admin login error:', error);
+    // Tagged codes let the frontend show an actionable message instead of a
+    // generic "server temporarily unavailable" for configuration failures.
+    const misconfigured = /JWT|secret|config/i.test(error.message || '');
     res.status(500).json({
       success: false,
-      message: 'Login failed. Please try again.',
+      code: misconfigured ? 'AUTH_MISCONFIGURED' : 'LOGIN_INTERNAL_ERROR',
+      message: misconfigured
+        ? 'Authentication is misconfigured on the server: JWT secret missing or invalid. Check the backend environment (JWT_ACCESS_SECRET).'
+        : 'Login failed. Please try again.',
     });
   }
 });
@@ -98,11 +104,10 @@ router.get('/me', verifyAdminToken, async (req, res) => {
 // Refresh Token
 router.post('/refresh', verifyAdminToken, async (req, res) => {
   try {
-    const token = jwt.sign(
-      { userId: req.user.id, email: req.user.email, role: req.user.role },
-      process.env.JWT_ACCESS_SECRET || process.env.JWT_SECRET,
-      { expiresIn: JWT_EXPIRES_IN }
-    );
+    // Signed through the centralized config (same secret that verification uses).
+    const token = signAdminToken({
+      userId: req.user.id, email: req.user.email, role: req.user.role,
+    });
 
     res.json({
       success: true,

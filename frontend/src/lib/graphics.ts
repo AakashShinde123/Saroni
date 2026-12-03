@@ -12,7 +12,8 @@
 
 export type GraphicKind =
   | "hero-bg" | "hero-botanical" | "category" | "ingredient" | "diagram"
-  | "campaign" | "journal" | "decor" | "brand" | "photo";
+  | "campaign" | "journal" | "decor" | "brand" | "photo"
+  | "environment" | "molecular";
 
 export type GraphicAsset = {
   id: string;
@@ -50,6 +51,8 @@ export const KIND_TARGETS: Record<GraphicKind, { tablet: string; mobile: string 
   decor: { tablet: "600 × 600", mobile: "400 × 400" },
   brand: { tablet: "1200 × 900", mobile: "900 × 1200" },
   photo: { tablet: "900 × 1200", mobile: "750 × 1000" },
+  environment: { tablet: "700 × 850", mobile: "600 × 750" },
+  molecular: { tablet: "900 × 700", mobile: "750 × 900" },
 };
 
 const SVG = "generated-svg" as const;
@@ -63,6 +66,10 @@ const goal = (
   background: bg, desktop: "45% of tile width, hover: scale 1.06 + rotate 3°", tablet: "42% of tile width", mobile: "40% of tile width, never overlaps title",
   fit: "contain", fallback: "Tile keeps its gradient + title; illustration area stays empty", status: SVG,
 });
+/** Environment-aware category tile artwork (lives in /graphics/environments/). */
+const goalArt = (
+  id: string, file: string, usage: string, bg: string,
+): GraphicAsset => ({ ...goal(id, file, usage, bg), path: `/graphics/environments/${file}` });
 const ing = (id: string, file: string, name: string, bg: string): GraphicAsset => ({
   id, path: `/graphics/ingredients/${file}`, w: 900, h: 1100, kind: "ingredient", actual: "vector (viewBox 900×1100)",
   usage: `${name} botanical illustration`, display: "Desktop 220–300px high · tablet 180–240 · mobile 140–200",
@@ -75,6 +82,17 @@ const jrn = (id: string, file: string, usage: string): GraphicAsset => ({
   usage, display: "Large card ≈ 760×420 crop · small ≈ 400×300", position: "Top of article card", layer: "Base layer of card, wave mask on bottom edge",
   background: "Full-bleed artwork (contains own background)", desktop: "4:3 frame, wave-bottom mask", tablet: "4:3 frame", mobile: "4:3 frame, full width",
   fit: "cover", fallback: "Card shows forest-green fill", status: SVG,
+});
+/** Nature × Science environment artwork (Forest · Ocean · Earth-minerals · Science). */
+const env = (
+  id: string, file: string, usage: string, w: number, h: number,
+  background: string, desktop: string,
+): GraphicAsset => ({
+  id, path: `/graphics/environments/${file}`, w, h, kind: "environment", actual: `vector (viewBox ${w}×${h})`,
+  usage, display: desktop, position: "Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)",
+  layer: "Decorative layer per placement", background,
+  desktop, tablet: "Scales proportionally, cropped centre", mobile: "Dedicated crop, decorations reduced",
+  fit: "contain", fallback: "Section keeps its gradient/tint; art area stays empty", status: SVG,
 });
 
 export const ASSETS: GraphicAsset[] = [
@@ -174,6 +192,74 @@ export const ASSETS: GraphicAsset[] = [
     background: "Transparent", desktop: "repeat", tablet: "repeat", mobile: "repeat",
     fit: "cover", fallback: "Plain colour", status: SVG,
   },
+
+  /* ──────── NATURE × SCIENCE — environment artwork (Dec 2026 evolution) ──────── */
+  env("ENV-FOREST-01", "forest-env.svg",
+    "Forest environment composition — layered canopy, trunks, light rays, roots and sprigs",
+    900, 1100, "Full-bleed artwork (contains own sage→forest background)", "Portrait card ≈ 380×465"),
+  env("ENV-OCEAN-01", "ocean-env.svg",
+    "Ocean environment composition — surface waves, underwater light rays, kelp, sea minerals and bubbles",
+    900, 1100, "Full-bleed artwork (contains own seafoam→deep-marine background)", "Portrait card ≈ 380×465"),
+  env("ENV-EARTH-01", "earth-env.svg",
+    "Earth environment composition — mineral dunes, geological strata, crystal formations and a surface sprig",
+    900, 1100, "Full-bleed artwork (contains own cream→sandstone background)", "Portrait card ≈ 380×465"),
+  env("ENV-SCIENCE-01", "science-env.svg",
+    "Modern science environment composition — molecular rings, translucent spheres, laboratory glass and botanical hexagon",
+    900, 1100, "Full-bleed artwork (contains own cream→lavender background)", "Portrait card ≈ 380×465"),
+  env("ENV-BANNER-01", "env-editorial-banner.svg",
+    "Four-environment editorial banner — flowing forest → ocean → earth → science panels",
+    2400, 1200, "Full-bleed artwork (contains own four-panel background)", "Editorial strip ≈ 1320×660"),
+  env("SHOP-HERO-FOREST-01", "shop-hero-forest.svg",
+    "Forest-tinted page hero background (contours, translucent sprigs, floating leaves)",
+    2400, 900, "Full-bleed artwork (sage→ivory gradient, transparent motifs)", "Page hero 1440×540"),
+  env("SHOP-HERO-OCEAN-01", "shop-hero-ocean.svg",
+    "Ocean-tinted page hero background (surface waves, soft light rays)",
+    2400, 900, "Full-bleed artwork (seafoam→cream gradient, transparent motifs)", "Page hero 1440×540"),
+  env("SHOP-HERO-EARTH-01", "shop-hero-earth.svg",
+    "Earth-tinted page hero background (mineral strata bands, translucent crystals)",
+    2400, 900, "Full-bleed artwork (sandstone→ivory gradient, transparent motifs)", "Page hero 1440×540"),
+  env("SHOP-HERO-SCIENCE-01", "shop-hero-science.svg",
+    "Science-tinted page hero background (molecules, translucent spheres, contour lines)",
+    2400, 900, "Full-bleed artwork (cream→lavender gradient, transparent motifs)", "Page hero 1440×540"),
+  {
+    id: "SCI-MOLECULE-01", path: "/graphics/science/molecule-formulation.svg", w: 1200, h: 900, kind: "molecular", actual: "vector (viewBox 1200×900, rounded corners)",
+    usage: "Molecular formulation diagram (compound ring + bonded chain, illustrative)", display: "≈ 560×420", position: "Science visualization panels",
+    layer: "z-10 over light panels", background: "Full-bleed artwork (cream→lavender, rounded corners)",
+    desktop: "4:3", tablet: "4:3, full width", mobile: "4:3, full width",
+    fit: "contain", fallback: "Panel keeps caption", status: SVG,
+  },
+  {
+    id: "SCI-MARINE-01", path: "/graphics/science/marine-science.svg", w: 1200, h: 900, kind: "molecular", actual: "vector (viewBox 1200×900)",
+    usage: "Marine minerals & hydration illustration (droplet, mineral strata, bubbles — illustrative, no product claims)",
+    display: "≈ 560×420", position: "Science visualization panels", layer: "z-10 over light panels",
+    background: "Full-bleed artwork (seafoam→aqua, rounded corners)", desktop: "4:3", tablet: "4:3, full width", mobile: "4:3, full width",
+    fit: "contain", fallback: "Panel keeps caption", status: SVG,
+  },
+  {
+    id: "SCI-MINERAL-01", path: "/graphics/science/mineral-science.svg", w: 1200, h: 900, kind: "molecular", actual: "vector (viewBox 1200×900)",
+    usage: "Mineral formations diagram (crystal lattice, hero crystal, strata — illustrative)",
+    display: "≈ 560×420", position: "Science visualization panels", layer: "z-10 over light panels",
+    background: "Full-bleed artwork (cream→sand, rounded corners)", desktop: "4:3", tablet: "4:3, full width", mobile: "4:3, full width",
+    fit: "contain", fallback: "Panel keeps caption", status: SVG,
+  },
+  {
+    id: "SCI-LAB-01", path: "/graphics/science/botanical-lab.svg", w: 1200, h: 900, kind: "molecular", actual: "vector (viewBox 1200×900)",
+    usage: "From botanical extract to formulation (flask, dropper, beaker, mortar — illustrative)",
+    display: "≈ 560×420", position: "Science visualization panels", layer: "z-10 over light panels",
+    background: "Full-bleed artwork (cream→mint, rounded corners)", desktop: "4:3", tablet: "4:3, full width", mobile: "4:3, full width",
+    fit: "contain", fallback: "Panel keeps caption", status: SVG,
+  },
+  jrn("JRN-04", "journal-ocean.svg", "Journal cover — marine minerals & hydration"),
+  jrn("JRN-05", "journal-mineral.svg", "Journal cover — earth minerals"),
+  jrn("JRN-06", "journal-science.svg", "Journal cover — formulation science"),
+  goalArt("CAT-SKIN-BLOOM-01", "cat-skin-bloom.svg", "Skin Care tile — blush botanical flowers with marine-hydration droplets", "Blush / rose gradient"),
+  goalArt("CAT-BEAUTY-LAVENDER-01", "cat-beauty-lavender.svg", "Beauty & Skin Care tile — elegant lavender botanicals", "Lavender → violet gradient"),
+  goalArt("CAT-SKINCURE-FOREST-01", "cat-skincure-forest.svg", "Skin Cure tile — deep forest leaves", "Mint-green gradient"),
+  goalArt("CAT-MUSCLE-EARTH-01", "cat-muscle-earth.svg", "Muscle Care tile — earth minerals with recovery botanical", "Mineral sand gradient"),
+  goalArt("CAT-GENERAL-SCIENCE-01", "cat-general-science.svg", "General Health tile — mint science (molecule + leaf)", "Mint / citrus gradient"),
+  goalArt("CAT-PAIN-SAND-01", "cat-pain-sand.svg", "Pain Relief tile — warm mineral sand with herbal sprigs", "Turmeric / amber gradient"),
+  goalArt("CAT-BONE-LATTICE-01", "cat-bone-lattice.svg", "Bone Care tile — mineral crystal lattice", "Gold gradient"),
+  goalArt("CAT-SEXUAL-LAVENDER-01", "cat-sexual-lavender.svg", "Sexual Health tile — muted lavender elegance", "Rose / blush gradient"),
 ];
 
 const byId = new Map(ASSETS.map((a) => [a.id, a]));

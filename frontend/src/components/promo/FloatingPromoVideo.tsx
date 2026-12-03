@@ -21,15 +21,25 @@ interface FloatingVideoAd {
   position: string;
   desktopWidth: number;
   mobileWidth: number;
+  frequency?: 'always' | 'once-per-visit' | 'once-ever';
+  autoplay?: boolean;
+  muted?: boolean;
 }
 
 const DISMISS_KEY = 'saroni-floating-video-dismissed';
+
+function currentDevice(): 'desktop' | 'tablet' | 'mobile' {
+  if (typeof window === 'undefined') return 'desktop';
+  const w = window.innerWidth;
+  return w < 640 ? 'mobile' : w < 1024 ? 'tablet' : 'desktop';
+}
 
 export default function FloatingPromoVideo({ page = '' }: { page?: string }) {
   const [ad, setAd] = useState<FloatingVideoAd | null>(null);
   const [dismissed, setDismissed] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  // campaign mute preference wins; autoplay never plays sound (browser policy safe)
   const [entered, setEntered] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduceMotion =
@@ -37,15 +47,17 @@ export default function FloatingPromoVideo({ page = '' }: { page?: string }) {
 
   useEffect(() => {
     // Respect dismissal for this campaign id (persisted until a new campaign id appears)
-    fetch(`/api/v1/promo-video/active?page=${encodeURIComponent(page)}&device=desktop`)
+    fetch(`/api/v1/promo-video/active?page=${encodeURIComponent(page)}&device=${currentDevice()}`)
       .then((r) => (r.ok ? r.json() : { ad: null }))
       .then((d) => {
         const a = d.ad as FloatingVideoAd | null;
         if (!a) return;
         setAd(a);
         try {
-          const seen = JSON.parse(localStorage.getItem(DISMISS_KEY) || '""');
-          setDismissed(seen === a.id);
+          const onceEver = JSON.parse(localStorage.getItem(DISMISS_KEY) || '""') === a.id;
+          const onceVisit = a.frequency === 'once-per-visit'
+            && sessionStorage.getItem(DISMISS_KEY) === a.id;
+          setDismissed(onceEver || onceVisit);
         } catch {
           setDismissed(false);
         }
@@ -55,12 +67,19 @@ export default function FloatingPromoVideo({ page = '' }: { page?: string }) {
       .catch(() => {});
   }, [page]);
 
+  useEffect(() => {
+    if (ad && ad.muted === false) setMuted(false);
+  }, [ad]);
+
   if (!ad || dismissed) return null;
 
   const close = () => {
     setDismissed(true);
     try {
-      localStorage.setItem(DISMISS_KEY, JSON.stringify(ad.id));
+      // once-per-visit closes are remembered for the session only;
+      // always/once-ever closes persist (once-ever = until a new campaign id).
+      if (ad.frequency === 'once-per-visit') sessionStorage.setItem(DISMISS_KEY, ad.id);
+      else localStorage.setItem(DISMISS_KEY, JSON.stringify(ad.id));
     } catch {
       // private mode — dismissal is session-only
     }
@@ -103,8 +122,9 @@ export default function FloatingPromoVideo({ page = '' }: { page?: string }) {
             playsInline
             muted={muted}
             loop
-            preload="none"
-            onLoadedData={(e) => { if (!reduceMotion) { e.currentTarget.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); } }}
+            preload="metadata"
+            autoPlay={(ad.autoplay ?? true) && !reduceMotion}
+            onLoadedData={(e) => { if ((ad.autoplay ?? true) && !reduceMotion) { e.currentTarget.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); } }}
           />
           {!playing && (
             <button

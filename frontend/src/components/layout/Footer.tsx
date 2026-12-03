@@ -23,7 +23,7 @@ const cols = [
       ["Ingredients", "/ingredients"],
       ["Wellness journal", "/journal"],
       ["About Saroni", "/about"],
-      ["Healthzen AI", "/ai-consultant"],
+      ["Zen AI", "/ai-consultant"],
     ],
   },
   {

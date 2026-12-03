@@ -42,7 +42,7 @@ export default function AIConsultantPage() {
       });
 
       if (res.status === 504) {
-        setError('Vaidya is taking longer than expected. Please try again.');
+        setError('Zen AI is taking longer than expected. Please try again.');
         return;
       }
       if (!res.ok) throw new Error(`Server error: ${res.status}`);
@@ -77,7 +77,7 @@ export default function AIConsultantPage() {
     <div className="min-h-screen bg-[linear-gradient(180deg,#FAF7F2_0%,#F7F5EF_100%)]">
       <VaidyaBanner
         title="What brings you here today?"
-        subtitle="Share your concern and receive personalised Ayurvedic guidance from Vaidya, your AI wellness companion."
+        subtitle="Share your concern and receive personalised Ayurvedic guidance from Zen AI, your wellness companion."
       />
 
       <main className="mx-auto max-w-5xl px-5 py-8 sm:px-6 md:py-10 lg:px-8">

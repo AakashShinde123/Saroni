@@ -93,12 +93,16 @@ function checkRatio(width, height, asset) {
 function registryMeta(assetId) {
   const reg = registryById.get(assetId);
   if (!reg) return { section: 'global' };
-  const page = reg.section === 'Homepage hero' || reg.section === 'Campaign sections' || reg.section === 'Wellness goal tiles'
+  const section = String(reg.section || '');
+  const page = section === 'Homepage hero' || section === 'Campaign sections' || section === 'Wellness goal tiles'
     ? 'Homepage'
-    : reg.section === 'Brand story' ? 'About'
-    : reg.section === 'Journal covers' ? 'Journal'
-    : reg.section === 'Science diagrams' ? 'Science'
-    : reg.section === 'Ingredient illustrations' ? 'Ingredients'
+    : section === 'Brand story' ? 'About'
+    : section === 'Journal covers' || section === 'Journal' ? 'Journal'
+    : section === 'Science diagrams' || section === 'Science visualizations' ? 'Science'
+    : section === 'Ingredient illustrations' ? 'Ingredients'
+    : section.startsWith('Nature environments') || section === 'Nature editorial banner' ? 'Homepage'
+    : section.startsWith('Listing hero') ? 'Products'
+    : section.startsWith('Category') ? 'Categories'
     : 'Global';
   return {
     section: reg.section,

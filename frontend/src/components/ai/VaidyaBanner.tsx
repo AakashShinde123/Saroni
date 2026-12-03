@@ -38,7 +38,7 @@ export function VaidyaBanner({ title, subtitle }: VaidyaBannerProps) {
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
           />
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark">
-            The Vaidya suite
+            The Zen AI suite
           </p>
         </motion.div>
         <motion.h1

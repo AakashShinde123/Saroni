@@ -57,6 +57,51 @@ export const ARTICLES: Article[] = [
       { p: "As with any botanical, check the pack for directions and consult a healthcare professional if you are unsure whether it suits you." },
     ],
   },
+  {
+    slug: "hydration-and-the-ocean-within",
+    title: "Hydration and the ocean within",
+    category: "Rituals",
+    readTime: "4 min read",
+    excerpt: "The ocean shapes how we think about water, bathing and everyday hydration rituals — a visual journey rather than an ingredient story.",
+    assetId: "JRN-04",
+    accent: "#14556B",
+    body: [
+      { p: "Wellness has always lived close to water. Warm baths, steam, a glass of water first thing in the morning — the ocean is the largest reminder that the simplest wellness ingredients are the oldest ones." },
+      { h: "Water as a setting", p: "At Saroni, the ocean is part of our visual world: it stands for hydration, for bathing rituals, and for the calm of an evening wind-down. You will see it in our imagery wherever water leads the story." },
+      { h: "Everyday hydration rituals", p: "A carafe on the desk, a warm bath after a long day, a splash of cold water in the morning — hydration rituals are less about products and more about rhythm." },
+      { p: "Our range currently contains no marine-derived ingredients. If that ever changes, the first place you will read about it is the ingredient index — always named, always on the label." },
+    ],
+  },
+  {
+    slug: "minerals-from-the-ground-up",
+    title: "Minerals, from the ground up",
+    category: "Ingredients",
+    readTime: "3 min read",
+    excerpt: "Rock salt, purified sulphur preparations and mineral powders — the earth-derived materials already present in the Saroni range.",
+    assetId: "JRN-05",
+    accent: "#7A5530",
+    body: [
+      { p: "Not every ingredient in an ayurvedic cupboard is a plant. Minerals have their own long history — rock salts, purified stones and earth preparations sit alongside the botanicals in classical texts." },
+      { h: "Named on the label", p: "BioSulf Powder, for example, lists Kala Namak (rock salt) and Gandhak Rasayan, a classical purified-sulphur preparation, right on its label. MSM Powder is built around MSM, a mineral compound the manufacturer describes as originating in subsea volcanoes." },
+      { h: "Why origins matter", p: "Knowing whether an ingredient is botanical, mineral or pharmacopoeial tells you how to read the rest of the label. That is why our ingredient index groups everything by origin." },
+      { p: "Always read the pack and follow its directions; consult a qualified professional before adding anything new to your routine." },
+    ],
+  },
+  {
+    slug: "how-to-read-a-formulation-label",
+    title: "How to read a formulation label",
+    category: "Science",
+    readTime: "5 min read",
+    excerpt: "Extracts, excipients, pharmacopoeial names — a plain-language tour of what the words on a wellness label actually mean.",
+    assetId: "JRN-06",
+    accent: "#6A58C4",
+    body: [
+      { p: "A good label is a map. It tells you what is in the pack, how much of it, and in what form. Learning to read one takes about five minutes and lasts a lifetime." },
+      { h: "The ingredient line", p: "Botanicals usually appear with a plant part: ashwagandha root, tulsi leaf, turmeric rhizome. Minerals appear as materials: rock salt, purified sulphur. Words like 'excipient' mark formulation helpers rather than active ingredients." },
+      { h: "Pharmacopoeial names", p: "A name such as Gandhak Rasayan (Pharmacopoeial) refers to a classical preparation made to a documented standard. The word 'pharmacopoeial' signals that the preparation follows an official monograph." },
+      { h: "Directions and disclaimers", p: "Usage guidance on the pack always takes precedence. Saroni products follow the same rule we print on every page: read the label, follow the directions, and ask a professional when unsure." },
+    ],
+  },
 ];
 
 export const articleBySlug = (s: string) => ARTICLES.find((a) => a.slug === s);

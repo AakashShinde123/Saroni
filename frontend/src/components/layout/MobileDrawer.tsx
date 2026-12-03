@@ -124,7 +124,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
             {/* Navigation */}
             <nav className="flex-1 overflow-y-auto">
               <NavSection title="Shop" links={shopLinks} onClose={onClose} />
-              <NavSection title="Healthzen" links={vaidyaLinks} onClose={onClose} />
+              <NavSection title="Zen AI" links={vaidyaLinks} onClose={onClose} />
 
               <Link
                 href="/about"

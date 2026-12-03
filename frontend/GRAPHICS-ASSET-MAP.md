@@ -35,6 +35,30 @@ Status key: **generated-svg** = procedurally drawn SVG by `scripts/generate-grap
 | GLOBAL-SPRIG-A | `/graphics/global/sprig-a.svg` | 800 × 800 | 600 × 600 / 400 × 400 | 1:1 | vector (viewBox 800×800) | generated-svg |
 | GLOBAL-SPRIG-B | `/graphics/global/sprig-b.svg` | 800 × 800 | 600 × 600 / 400 × 400 | 1:1 | vector (viewBox 800×800) | generated-svg |
 | GLOBAL-PATTERN-01 | `/graphics/global/leaf-pattern.svg` | 400 × 400 | 600 × 600 / 400 × 400 | 1:1 | vector tile (400×400) | generated-svg |
+| ENV-FOREST-01 | `/graphics/environments/forest-env.svg` | 900 × 1100 | 700 × 850 / 600 × 750 | 9:11 | vector (viewBox 900×1100) | generated-svg |
+| ENV-OCEAN-01 | `/graphics/environments/ocean-env.svg` | 900 × 1100 | 700 × 850 / 600 × 750 | 9:11 | vector (viewBox 900×1100) | generated-svg |
+| ENV-EARTH-01 | `/graphics/environments/earth-env.svg` | 900 × 1100 | 700 × 850 / 600 × 750 | 9:11 | vector (viewBox 900×1100) | generated-svg |
+| ENV-SCIENCE-01 | `/graphics/environments/science-env.svg` | 900 × 1100 | 700 × 850 / 600 × 750 | 9:11 | vector (viewBox 900×1100) | generated-svg |
+| ENV-BANNER-01 | `/graphics/environments/env-editorial-banner.svg` | 2400 × 1200 | 700 × 850 / 600 × 750 | 2:1 | vector (viewBox 2400×1200) | generated-svg |
+| SHOP-HERO-FOREST-01 | `/graphics/environments/shop-hero-forest.svg` | 2400 × 900 | 700 × 850 / 600 × 750 | 8:3 | vector (viewBox 2400×900) | generated-svg |
+| SHOP-HERO-OCEAN-01 | `/graphics/environments/shop-hero-ocean.svg` | 2400 × 900 | 700 × 850 / 600 × 750 | 8:3 | vector (viewBox 2400×900) | generated-svg |
+| SHOP-HERO-EARTH-01 | `/graphics/environments/shop-hero-earth.svg` | 2400 × 900 | 700 × 850 / 600 × 750 | 8:3 | vector (viewBox 2400×900) | generated-svg |
+| SHOP-HERO-SCIENCE-01 | `/graphics/environments/shop-hero-science.svg` | 2400 × 900 | 700 × 850 / 600 × 750 | 8:3 | vector (viewBox 2400×900) | generated-svg |
+| SCI-MOLECULE-01 | `/graphics/science/molecule-formulation.svg` | 1200 × 900 | 900 × 700 / 750 × 900 | 4:3 | vector (viewBox 1200×900, rounded corners) | generated-svg |
+| SCI-MARINE-01 | `/graphics/science/marine-science.svg` | 1200 × 900 | 900 × 700 / 750 × 900 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| SCI-MINERAL-01 | `/graphics/science/mineral-science.svg` | 1200 × 900 | 900 × 700 / 750 × 900 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| SCI-LAB-01 | `/graphics/science/botanical-lab.svg` | 1200 × 900 | 900 × 700 / 750 × 900 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| JRN-04 | `/graphics/journal/journal-ocean.svg` | 1200 × 900 | 900 × 700 / 750 × 950 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| JRN-05 | `/graphics/journal/journal-mineral.svg` | 1200 × 900 | 900 × 700 / 750 × 950 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| JRN-06 | `/graphics/journal/journal-science.svg` | 1200 × 900 | 900 × 700 / 750 × 950 | 4:3 | vector (viewBox 1200×900) | generated-svg |
+| CAT-SKIN-BLOOM-01 | `/graphics/environments/cat-skin-bloom.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-BEAUTY-LAVENDER-01 | `/graphics/environments/cat-beauty-lavender.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-SKINCURE-FOREST-01 | `/graphics/environments/cat-skincure-forest.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-MUSCLE-EARTH-01 | `/graphics/environments/cat-muscle-earth.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-GENERAL-SCIENCE-01 | `/graphics/environments/cat-general-science.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-PAIN-SAND-01 | `/graphics/environments/cat-pain-sand.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-BONE-LATTICE-01 | `/graphics/environments/cat-bone-lattice.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
+| CAT-SEXUAL-LAVENDER-01 | `/graphics/environments/cat-sexual-lavender.svg` | 800 × 800 | 600 × 600 / 500 × 500 | 1:1 | vector (viewBox 800×800) | generated-svg |
 
 ## Per-asset placement detail
 
@@ -428,6 +452,342 @@ Status key: **generated-svg** = procedurally drawn SVG by `scripts/generate-grap
 - **Mobile:** repeat
 - **Fit / crop:** cover
 - **Fallback:** Plain colour
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### ENV-FOREST-01
+- **File:** `public/graphics/environments/forest-env.svg`
+- **Usage:** Forest environment composition — layered canopy, trunks, light rays, roots and sprigs
+- **Display size:** Portrait card ≈ 380×465
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (contains own sage→forest background)
+- **Desktop:** Portrait card ≈ 380×465
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### ENV-OCEAN-01
+- **File:** `public/graphics/environments/ocean-env.svg`
+- **Usage:** Ocean environment composition — surface waves, underwater light rays, kelp, sea minerals and bubbles
+- **Display size:** Portrait card ≈ 380×465
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (contains own seafoam→deep-marine background)
+- **Desktop:** Portrait card ≈ 380×465
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### ENV-EARTH-01
+- **File:** `public/graphics/environments/earth-env.svg`
+- **Usage:** Earth environment composition — mineral dunes, geological strata, crystal formations and a surface sprig
+- **Display size:** Portrait card ≈ 380×465
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (contains own cream→sandstone background)
+- **Desktop:** Portrait card ≈ 380×465
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### ENV-SCIENCE-01
+- **File:** `public/graphics/environments/science-env.svg`
+- **Usage:** Modern science environment composition — molecular rings, translucent spheres, laboratory glass and botanical hexagon
+- **Display size:** Portrait card ≈ 380×465
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (contains own cream→lavender background)
+- **Desktop:** Portrait card ≈ 380×465
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### ENV-BANNER-01
+- **File:** `public/graphics/environments/env-editorial-banner.svg`
+- **Usage:** Four-environment editorial banner — flowing forest → ocean → earth → science panels
+- **Display size:** Editorial strip ≈ 1320×660
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (contains own four-panel background)
+- **Desktop:** Editorial strip ≈ 1320×660
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SHOP-HERO-FOREST-01
+- **File:** `public/graphics/environments/shop-hero-forest.svg`
+- **Usage:** Forest-tinted page hero background (contours, translucent sprigs, floating leaves)
+- **Display size:** Page hero 1440×540
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (sage→ivory gradient, transparent motifs)
+- **Desktop:** Page hero 1440×540
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SHOP-HERO-OCEAN-01
+- **File:** `public/graphics/environments/shop-hero-ocean.svg`
+- **Usage:** Ocean-tinted page hero background (surface waves, soft light rays)
+- **Display size:** Page hero 1440×540
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (seafoam→cream gradient, transparent motifs)
+- **Desktop:** Page hero 1440×540
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SHOP-HERO-EARTH-01
+- **File:** `public/graphics/environments/shop-hero-earth.svg`
+- **Usage:** Earth-tinted page hero background (mineral strata bands, translucent crystals)
+- **Display size:** Page hero 1440×540
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (sandstone→ivory gradient, transparent motifs)
+- **Desktop:** Page hero 1440×540
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SHOP-HERO-SCIENCE-01
+- **File:** `public/graphics/environments/shop-hero-science.svg`
+- **Usage:** Science-tinted page hero background (molecules, translucent spheres, contour lines)
+- **Display size:** Page hero 1440×540
+- **Position:** Per-section placement (see NATURE_GRAPHIC_PLACEMENT_MAP.md)
+- **Layering:** Decorative layer per placement
+- **Background:** Full-bleed artwork (cream→lavender gradient, transparent motifs)
+- **Desktop:** Page hero 1440×540
+- **Tablet:** Scales proportionally, cropped centre
+- **Mobile:** Dedicated crop, decorations reduced
+- **Fit / crop:** contain
+- **Fallback:** Section keeps its gradient/tint; art area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SCI-MOLECULE-01
+- **File:** `public/graphics/science/molecule-formulation.svg`
+- **Usage:** Molecular formulation diagram (compound ring + bonded chain, illustrative)
+- **Display size:** ≈ 560×420
+- **Position:** Science visualization panels
+- **Layering:** z-10 over light panels
+- **Background:** Full-bleed artwork (cream→lavender, rounded corners)
+- **Desktop:** 4:3
+- **Tablet:** 4:3, full width
+- **Mobile:** 4:3, full width
+- **Fit / crop:** contain
+- **Fallback:** Panel keeps caption
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SCI-MARINE-01
+- **File:** `public/graphics/science/marine-science.svg`
+- **Usage:** Marine minerals & hydration illustration (droplet, mineral strata, bubbles — illustrative, no product claims)
+- **Display size:** ≈ 560×420
+- **Position:** Science visualization panels
+- **Layering:** z-10 over light panels
+- **Background:** Full-bleed artwork (seafoam→aqua, rounded corners)
+- **Desktop:** 4:3
+- **Tablet:** 4:3, full width
+- **Mobile:** 4:3, full width
+- **Fit / crop:** contain
+- **Fallback:** Panel keeps caption
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SCI-MINERAL-01
+- **File:** `public/graphics/science/mineral-science.svg`
+- **Usage:** Mineral formations diagram (crystal lattice, hero crystal, strata — illustrative)
+- **Display size:** ≈ 560×420
+- **Position:** Science visualization panels
+- **Layering:** z-10 over light panels
+- **Background:** Full-bleed artwork (cream→sand, rounded corners)
+- **Desktop:** 4:3
+- **Tablet:** 4:3, full width
+- **Mobile:** 4:3, full width
+- **Fit / crop:** contain
+- **Fallback:** Panel keeps caption
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### SCI-LAB-01
+- **File:** `public/graphics/science/botanical-lab.svg`
+- **Usage:** From botanical extract to formulation (flask, dropper, beaker, mortar — illustrative)
+- **Display size:** ≈ 560×420
+- **Position:** Science visualization panels
+- **Layering:** z-10 over light panels
+- **Background:** Full-bleed artwork (cream→mint, rounded corners)
+- **Desktop:** 4:3
+- **Tablet:** 4:3, full width
+- **Mobile:** 4:3, full width
+- **Fit / crop:** contain
+- **Fallback:** Panel keeps caption
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### JRN-04
+- **File:** `public/graphics/journal/journal-ocean.svg`
+- **Usage:** Journal cover — marine minerals & hydration
+- **Display size:** Large card ≈ 760×420 crop · small ≈ 400×300
+- **Position:** Top of article card
+- **Layering:** Base layer of card, wave mask on bottom edge
+- **Background:** Full-bleed artwork (contains own background)
+- **Desktop:** 4:3 frame, wave-bottom mask
+- **Tablet:** 4:3 frame
+- **Mobile:** 4:3 frame, full width
+- **Fit / crop:** cover
+- **Fallback:** Card shows forest-green fill
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### JRN-05
+- **File:** `public/graphics/journal/journal-mineral.svg`
+- **Usage:** Journal cover — earth minerals
+- **Display size:** Large card ≈ 760×420 crop · small ≈ 400×300
+- **Position:** Top of article card
+- **Layering:** Base layer of card, wave mask on bottom edge
+- **Background:** Full-bleed artwork (contains own background)
+- **Desktop:** 4:3 frame, wave-bottom mask
+- **Tablet:** 4:3 frame
+- **Mobile:** 4:3 frame, full width
+- **Fit / crop:** cover
+- **Fallback:** Card shows forest-green fill
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### JRN-06
+- **File:** `public/graphics/journal/journal-science.svg`
+- **Usage:** Journal cover — formulation science
+- **Display size:** Large card ≈ 760×420 crop · small ≈ 400×300
+- **Position:** Top of article card
+- **Layering:** Base layer of card, wave mask on bottom edge
+- **Background:** Full-bleed artwork (contains own background)
+- **Desktop:** 4:3 frame, wave-bottom mask
+- **Tablet:** 4:3 frame
+- **Mobile:** 4:3 frame, full width
+- **Fit / crop:** cover
+- **Fallback:** Card shows forest-green fill
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-SKIN-BLOOM-01
+- **File:** `public/graphics/environments/cat-skin-bloom.svg`
+- **Usage:** Skin Care tile — blush botanical flowers with marine-hydration droplets
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Blush / rose gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-BEAUTY-LAVENDER-01
+- **File:** `public/graphics/environments/cat-beauty-lavender.svg`
+- **Usage:** Beauty & Skin Care tile — elegant lavender botanicals
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Lavender → violet gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-SKINCURE-FOREST-01
+- **File:** `public/graphics/environments/cat-skincure-forest.svg`
+- **Usage:** Skin Cure tile — deep forest leaves
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Mint-green gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-MUSCLE-EARTH-01
+- **File:** `public/graphics/environments/cat-muscle-earth.svg`
+- **Usage:** Muscle Care tile — earth minerals with recovery botanical
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Mineral sand gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-GENERAL-SCIENCE-01
+- **File:** `public/graphics/environments/cat-general-science.svg`
+- **Usage:** General Health tile — mint science (molecule + leaf)
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Mint / citrus gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-PAIN-SAND-01
+- **File:** `public/graphics/environments/cat-pain-sand.svg`
+- **Usage:** Pain Relief tile — warm mineral sand with herbal sprigs
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Turmeric / amber gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-BONE-LATTICE-01
+- **File:** `public/graphics/environments/cat-bone-lattice.svg`
+- **Usage:** Bone Care tile — mineral crystal lattice
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Gold gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
+- **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
+
+### CAT-SEXUAL-LAVENDER-01
+- **File:** `public/graphics/environments/cat-sexual-lavender.svg`
+- **Usage:** Sexual Health tile — muted lavender elegance
+- **Display size:** Large tile ≈ 230×230 · medium ≈ 190 · small ≈ 160 (35–50% of tile area)
+- **Position:** Bottom-right of tile, may overflow tile edge by ~6%
+- **Layering:** Above tile gradient, below tile text link focus ring
+- **Background:** Rose / blush gradient
+- **Desktop:** 45% of tile width, hover: scale 1.06 + rotate 3°
+- **Tablet:** 42% of tile width
+- **Mobile:** 40% of tile width, never overlaps title
+- **Fit / crop:** contain
+- **Fallback:** Tile keeps its gradient + title; illustration area stays empty
 - **Replace:** overwrite the file (same aspect ratio) or edit `path` in the registry.
 
 ## Slots built in code (not file assets)

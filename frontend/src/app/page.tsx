@@ -85,7 +85,6 @@ export default function HomePage() {
       <CurvedSectionDivider from={FOREST} to={IV} variant={1} />
       <IngredientIndex />
       <SaroniScience />
-      <CurvedSectionDivider from="#DCE9DA" to={IV} variant={3} />
       <NewArrivals products={newest} />
       <CurvedSectionDivider from={IV} to={LAV} variant={2} />
       <JournalSection />

@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-ivory flex items-center justify-center p-4">
+    <div className="min-h-screen bg-zinc-50 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
             {success ? (
               <div className="text-center py-6">
                 <div className="flex justify-center mb-4">
-                  <CheckCircle className="w-16 h-16 text-forest" />
+                  <CheckCircle className="w-16 h-16 text-zinc-800" />
                 </div>
                 <h3 className="font-serif text-xl font-bold text-charcoal mb-2">Check Your Email</h3>
                 <p className="font-sans text-stone mb-6">
@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
                 </p>
                 <Link
                   href="/admin/login"
-                  className="inline-flex items-center gap-2 font-sans text-forest hover:text-forest-dark font-medium transition-colors"
+                  className="inline-flex items-center gap-2 font-sans text-zinc-800 hover:text-zinc-900 font-medium transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Back to Login
@@ -90,7 +90,7 @@ export default function ForgotPasswordPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="admin@saroni.life"
                       required
-                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted outline-none transition-shadow"
+                      className="w-full pl-12 pr-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted outline-none transition-shadow"
                     />
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export default function ForgotPasswordPage() {
                 <div className="text-center pt-4 border-t border-border">
                   <Link
                     href="/admin/login"
-                    className="font-sans text-forest hover:text-forest-dark text-sm font-medium inline-flex items-center gap-1 transition-colors"
+                    className="font-sans text-zinc-800 hover:text-zinc-900 text-sm font-medium inline-flex items-center gap-1 transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4" />
                     Back to Login

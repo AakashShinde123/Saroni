@@ -87,6 +87,14 @@ export function ProductImageStage({
   /** scale multiplier relative to the configured image scale (small surfaces) */
   fitHint = 1,
   imgClassName = "",
+  /** stage aspect ratio override, e.g. "1/1.05" (default) or "4/5", "1/1" */
+  aspectRatio,
+  /** object-fit for the product layer: contain (packshots) or cover (editorial scenes) */
+  imageFit,
+  /** show the decorative background layer (off for bare transparent stages) */
+  decorativeArtwork = true,
+  /** natural product shadow (falls back to the configured default) */
+  naturalShadow,
 }: {
   product: StoreProduct;
   className?: string;
@@ -97,27 +105,46 @@ export function ProductImageStage({
   configOverride?: Partial<CardStageConfig>;
   fitHint?: number;
   imgClassName?: string;
+  aspectRatio?: string;
+  imageFit?: "contain" | "cover";
+  decorativeArtwork?: boolean;
+  naturalShadow?: boolean;
 }) {
   const published = useCardConfig(product.category?.slug ?? null);
-  const config = { ...published, ...(configOverride ?? {}) };
+  // Per-product presentation overrides (Admin Phase 5) sit between the
+  // category/global published config and any explicit prop override.
+  const config = {
+    ...published,
+    ...(product.presentation?.stageOverride ?? {}),
+    ...(configOverride ?? {}),
+  };
   const [imgFailed, setImgFailed] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
   const showImage = Boolean(product.imageUrl) && !imgFailed;
 
   const radius = radiusOverride ?? `${config.cardRadius}px`;
   const shadow = SHADOWS[shadowOverride ?? config.cardShadow];
   const scale = Math.min(1.6, Math.max(0.3, config.imageScale * fitHint));
+  const wantShadow = naturalShadow ?? config.imageShadow;
+  const fit = imageFit ?? (product.presentation?.isEditorialScene ? "cover" : "contain");
 
   return (
     <div
-      className={`group/stage relative aspect-[1/1.05] overflow-hidden transition duration-500 ease-out ${HOVER[config.hoverEffect]} ${className}`}
+      className={`group/stage relative overflow-hidden transition duration-500 ease-out ${HOVER[config.hoverEffect]} ${className}`}
       style={{
+        aspectRatio: aspectRatio ?? product.presentation?.aspectRatio ?? "1/1.05",
         borderRadius: radius,
         background: config.cardBackground === "transparent" ? "transparent" : config.cardBackground,
         boxShadow: shadow,
       }}
     >
       {/* ── Layer 1: independent decorative background ── */}
-      <DecorativeBackground config={config} />
+      {decorativeArtwork && <DecorativeBackground config={config} />}
+
+      {/* ── loading shimmer (before first paint of the image) ── */}
+      {showImage && !imgLoaded && (
+        <div aria-hidden className="absolute inset-[18%] animate-shimmer rounded-[inherit] bg-gradient-to-r from-lilac/0 via-lilac/70 to-lilac/0 [background-size:200%_100%]" />
+      )}
 
       {/* ── Layer 2: the product image (transparent packshot layered above) ── */}
       <div
@@ -132,7 +159,10 @@ export function ProductImageStage({
         }}
       >
         {showImage ? (
-          <div className={`relative h-full w-full ${imgClassName}`}>
+          <div
+            className={`relative h-full w-full overflow-hidden ${imgClassName}`}
+            style={fit === "cover" ? { borderRadius: `${Math.max(14, Math.round(config.cardRadius * 0.8))}px` } : undefined}
+          >
             <Image
               src={product.imageUrl as string}
               alt={product.name}
@@ -140,10 +170,11 @@ export function ProductImageStage({
               sizes={sizes}
               priority={priority}
               onError={() => setImgFailed(true)}
-              className="object-contain"
+              onLoad={() => setImgLoaded(true)}
+              className={fit === "cover" ? "object-cover" : "object-contain"}
               style={{
                 transform: `scale(${scale})`,
-                filter: config.imageShadow
+                filter: wantShadow
                   ? "drop-shadow(0 18px 16px rgba(15,53,39,0.24))"
                   : undefined,
               }}
@@ -154,7 +185,7 @@ export function ProductImageStage({
             className="h-full w-full"
             style={{
               transform: `scale(${scale})`,
-              filter: config.imageShadow ? "drop-shadow(0 14px 12px rgba(15,53,39,0.2))" : undefined,
+              filter: wantShadow ? "drop-shadow(0 14px 12px rgba(15,53,39,0.2))" : undefined,
             }}
           >
             <Packshot product={product} sizes={sizes} priority={priority} className="h-full w-full" />

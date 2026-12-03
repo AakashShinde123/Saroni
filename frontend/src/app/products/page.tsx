@@ -12,6 +12,8 @@ import { useCart } from '@/context/CartContext';
 import { Button, Input, ProductCard, SkeletonProductGrid } from '@/components/ui';
 import { ScrollReveal } from '@/components/animations';
 import { easeOut } from '@/components/motion/reveal';
+import { ENVIRONMENTS } from '@/lib/nature';
+import { goalForSlug } from '@/lib/catalog';
 
 interface Product {
   id: string;
@@ -354,16 +356,30 @@ function ProductsPageContent() {
     <div className="min-h-screen bg-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
 
-        {/* Page Header — Saroni shop hero */}
-        <section className="relative -mx-4 mb-8 overflow-hidden px-4 pb-10 pt-2 md:-mx-6 md:mb-10 md:px-6 lg:-mx-8 lg:px-8" style={{ background: 'linear-gradient(115deg,#DFEDD9 0%,#F1F2DE 55%,#FAF6EB 100%)' }}>
-          <Graphic id="GLOBAL-SPRIG-A" className="sway pointer-events-none absolute -right-6 top-[-16%] hidden w-[280px] opacity-90 sm:block" sizes="280px" />
-          <Graphic id="GLOBAL-SPRIG-B" className="float pointer-events-none absolute bottom-[-40%] right-[30%] hidden w-[200px] opacity-60 lg:block" sizes="200px" />
+        {/* Page Header — environment-aware Saroni shop hero.
+            With a category filter active, the hero adopts that category's
+            natural environment (forest / ocean / earth / science). */}
+        {(() => {
+          const goal = selectedCategory ? goalForSlug(selectedCategory, 0) : null;
+          const env = goal ? ENVIRONMENTS[goal.environment] : null;
+          const heroBg = env
+            ? `linear-gradient(115deg, ${env.tint} 0%, #F1F2DE 55%, #FAF6EB 100%)`
+            : 'linear-gradient(115deg,#DFEDD9 0%,#F1F2DE 55%,#FAF6EB 100%)';
+          const bgId = env ? env.heroAssetId : 'SHOP-HERO-FOREST-01';
+          const accent = env ? env.accent : '#1D5C42';
+          const eyebrow = env ? `The Saroni collection · ${env.label}` : 'The Saroni collection';
+          return (
+        <section className="relative -mx-4 mb-8 overflow-hidden px-4 pb-10 pt-2 md:-mx-6 md:mb-10 md:px-6 lg:-mx-8 lg:px-8" style={{ background: heroBg }}>
+          <Graphic id={bgId} ratio={false} className="pointer-events-none absolute inset-0 h-full w-full opacity-70" sizes="100vw" />
+          <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(100deg, rgba(250,246,235,0.85) 30%, rgba(250,246,235,0.25) 100%)' }} />
+          <Graphic id="GLOBAL-SPRIG-A" className="sway pointer-events-none absolute -right-6 top-[-16%] hidden w-[280px] opacity-80 sm:block" sizes="280px" />
+          <Graphic id="GLOBAL-SPRIG-B" className="float pointer-events-none absolute bottom-[-40%] right-[30%] hidden w-[200px] opacity-50 lg:block" sizes="200px" />
           <ScrollReveal>
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="eyebrow hero-rise text-botanical mb-3 inline-flex items-center gap-3"><span className="h-px w-10 bg-botanical" />The Saroni collection</p>
+                <p className="eyebrow hero-rise mb-3 inline-flex items-center gap-3" style={{ color: accent }}><span className="h-px w-10" style={{ background: accent }} />{eyebrow}</p>
                 <h1 className="display h-section hero-rise mt-2 text-forest" style={{ ["--d" as string]: "120ms" }}>
-                  Wellness, <em className="text-botanical">thoughtfully made.</em>
+                  Wellness, <em style={{ color: accent }}>thoughtfully made.</em>
                 </h1>
                 <p className="hero-rise mt-3 max-w-2xl leading-relaxed text-charcoal/75" style={{ ["--d" as string]: "240ms" }}>
                   Explore Ayurvedic essentials, crafted to support your everyday rituals.
@@ -371,13 +387,15 @@ function ProductsPageContent() {
               </div>
               {!loading && (
                 <div className="inline-flex items-center gap-2 self-start rounded-full bg-white px-4 py-2 font-sans text-sm text-stone shadow-md sm:self-auto">
-                  <Package size={16} className="text-botanical" />
+                  <Package size={16} style={{ color: accent }} />
                   <span><strong className="text-forest">{totalProducts}</strong> products</span>
                 </div>
               )}
             </div>
           </ScrollReveal>
         </section>
+          );
+        })()}
 
         {/* Search Bar */}
         <ScrollReveal delay={0.05}>

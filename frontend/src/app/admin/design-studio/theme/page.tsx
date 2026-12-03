@@ -139,7 +139,7 @@ export default function BrandThemePage() {
   return (
     <div className="min-h-screen bg-gray-50" style={previewVars}>
       {toast && (
-        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
+        <div className={`fixed right-6 top-6 z-50 flex items-center gap-2 rounded-xl border px-4 py-3 text-sm shadow-lg ${toast.kind === 'ok' ? 'border-slate-200 bg-slate-50 text-slate-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
           {toast.kind === 'ok' ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />} {toast.text}
         </div>
       )}
@@ -147,7 +147,7 @@ export default function BrandThemePage() {
       <div className="border-b border-gray-200 bg-white px-6 py-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Palette className="h-6 w-6 text-emerald-700" /> Brand Theme</h1>
+            <h1 className="flex items-center gap-2.5 text-2xl font-bold text-gray-900"><Palette className="h-6 w-6 text-slate-700" /> Brand Theme</h1>
             <p className="mt-1 text-sm text-gray-500">Saroni brand colors as design tokens. Publishing rethemes the whole site instantly (CSS variables, no rebuild).</p>
           </div>
           <div className="flex items-center gap-3">
@@ -156,7 +156,7 @@ export default function BrandThemePage() {
             <button onClick={saveDraft} disabled={saving} className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save draft
             </button>
-            <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60">
+            <button onClick={publish} disabled={publishing} className="inline-flex items-center gap-2 rounded-lg bg-slate-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60">
               {publishing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />} Publish
             </button>
           </div>
@@ -170,7 +170,7 @@ export default function BrandThemePage() {
             <div className="space-y-2">
               {palettes.map((p) => (
                 <button key={p.name} onClick={() => applyPalette(p)}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 px-3 py-2.5 text-left transition hover:border-emerald-400 hover:bg-emerald-50/40">
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-200 px-3 py-2.5 text-left transition hover:border-slate-400 hover:bg-slate-50/40">
                   <span className="text-xs font-semibold text-gray-700">{p.name}</span>
                   <span className="flex gap-1">
                     {Object.values(p.colors).slice(0, 6).map((hex, i) => (
@@ -193,7 +193,7 @@ export default function BrandThemePage() {
                     onChange={(e) => { setColors((c) => ({ ...c, [k]: e.target.value })); setDirty(true); }}
                     className="h-7 w-9 cursor-pointer rounded border border-gray-300" />
                   <input value={colors[k]} onChange={(e) => { setColors((c) => ({ ...c, [k]: e.target.value })); setDirty(true); }}
-                    className="w-24 rounded border border-gray-300 px-2 py-1 font-mono text-xs outline-none focus:border-emerald-600" />
+                    className="w-24 rounded border border-gray-300 px-2 py-1 font-mono text-xs outline-none focus:border-slate-600" />
                 </span>
               </label>
             ))}

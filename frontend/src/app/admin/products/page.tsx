@@ -216,7 +216,7 @@ export default function AdminProductsPage() {
               placeholder="Search products by name or SKU..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-12 pr-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted"
+              className="w-full pl-12 pr-4 py-2.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted"
             />
           </div>
 
@@ -224,13 +224,13 @@ export default function AdminProductsPage() {
             <button
               onClick={() => setShowFilters(!showFilters)}
               className={`flex items-center gap-2 px-4 py-2.5 border rounded-lg font-sans text-sm transition-colors ${
-                showFilters ? 'border-forest bg-forest/5 text-forest' : 'border-border text-stone hover:bg-ivory'
+                showFilters ? 'border-zinc-300 bg-zinc-900/5 text-zinc-800' : 'border-border text-stone hover:bg-zinc-50'
               }`}
             >
               <Filter className="w-5 h-5" />
               Filters
               {(categoryFilter || statusFilter) && (
-                <span className="w-2 h-2 bg-forest rounded-full" />
+                <span className="w-2 h-2 bg-zinc-900 rounded-full" />
               )}
             </button>
           </div>
@@ -241,7 +241,7 @@ export default function AdminProductsPage() {
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-forest font-sans text-charcoal bg-white"
+              className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal bg-white"
             >
               <option value="">All Categories</option>
               {categories.map((cat) => (
@@ -252,7 +252,7 @@ export default function AdminProductsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-forest font-sans text-charcoal bg-white"
+              className="px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 font-sans text-charcoal bg-white"
             >
               <option value="">All Status</option>
               <option value="active">Active</option>
@@ -273,8 +273,8 @@ export default function AdminProductsPage() {
 
       {/* Bulk Actions */}
       {selectedProducts.length > 0 && (
-        <div className="bg-forest/5 border border-forest/20 rounded-lg p-4 flex items-center justify-between">
-          <span className="font-sans font-medium text-forest">
+        <div className="bg-zinc-900/5 border border-zinc-300/20 rounded-lg p-4 flex items-center justify-between">
+          <span className="font-sans font-medium text-zinc-800">
             {selectedProducts.length} product(s) selected
           </span>
           <div className="flex items-center gap-2">
@@ -295,14 +295,14 @@ export default function AdminProductsPage() {
       <div className="bg-white border border-border rounded-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-ivory border-b border-border">
+            <thead className="bg-zinc-50 border-b border-border">
               <tr>
                 <th className="px-4 py-3 text-left">
                   <input
                     type="checkbox"
                     checked={selectedProducts.length === products.length && products.length > 0}
                     onChange={toggleSelectAll}
-                    className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                    className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                   />
                 </th>
                 <th className="px-4 py-3 text-left text-sm font-sans font-semibold text-stone">Product</th>
@@ -319,7 +319,7 @@ export default function AdminProductsPage() {
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i}>
                     <td colSpan={8} className="px-4 py-4">
-                      <div className="h-12 bg-ivory rounded animate-pulse" />
+                      <div className="h-12 bg-zinc-50 rounded animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -333,7 +333,7 @@ export default function AdminProductsPage() {
                 </tr>
               ) : (
                 products.map((product) => (
-                  <tr key={product.id} className="hover:bg-ivory/50 transition-colors">
+                  <tr key={product.id} className="hover:bg-zinc-50/50 transition-colors">
                     <td className="px-4 py-3">
                       <input
                         type="checkbox"
@@ -345,12 +345,12 @@ export default function AdminProductsPage() {
                             setSelectedProducts(selectedProducts.filter(id => id !== product.id));
                           }
                         }}
-                        className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                        className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                       />
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 bg-ivory rounded-lg overflow-hidden flex-shrink-0">
+                        <div className="w-12 h-12 bg-zinc-50 rounded-lg overflow-hidden flex-shrink-0">
                           {product.images?.[0]?.url ? (
                             <img
                               src={product.images[0].url}
@@ -366,7 +366,7 @@ export default function AdminProductsPage() {
                         <div>
                           <p className="font-sans font-medium text-charcoal line-clamp-1">{product.name}</p>
                           {product.isFeatured && (
-                            <span className="font-sans text-xs text-gold-dark font-medium">★ Featured</span>
+                            <span className="font-sans text-xs text-indigo-700 font-medium">★ Featured</span>
                           )}
                         </div>
                       </div>
@@ -401,14 +401,14 @@ export default function AdminProductsPage() {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => setImageModalProduct(product)}
-                          className="p-2 text-stone hover:text-forest hover:bg-forest/5 rounded-lg transition-colors"
+                          className="p-2 text-stone hover:text-zinc-800 hover:bg-zinc-900/5 rounded-lg transition-colors"
                           title="Manage Images"
                         >
                           <Image className="w-4 h-4" />
                         </button>
                         <Link
                           href={`/admin/products/${product.id}`}
-                          className="p-2 text-stone hover:text-forest hover:bg-forest/5 rounded-lg transition-colors"
+                          className="p-2 text-stone hover:text-zinc-800 hover:bg-zinc-900/5 rounded-lg transition-colors"
                           title="Edit"
                         >
                           <Edit className="w-4 h-4" />
@@ -438,14 +438,14 @@ export default function AdminProductsPage() {
               <button
                 onClick={() => setPage(Math.max(1, page - 1))}
                 disabled={page === 1}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-50 transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setPage(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
-                className="p-2 border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ivory transition-colors"
+                className="p-2 border border-border rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-50 transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -465,7 +465,7 @@ export default function AdminProductsPage() {
               </div>
               <button
                 onClick={() => setImageModalProduct(null)}
-                className="p-2 hover:bg-ivory rounded-lg transition-colors"
+                className="p-2 hover:bg-zinc-50 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5 text-stone" />
               </button>
@@ -505,7 +505,7 @@ export default function AdminProductsPage() {
                     placeholder="Enter image URL..."
                     value={newImageUrl}
                     onChange={(e) => setNewImageUrl(e.target.value)}
-                    className="flex-1 px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted"
+                    className="flex-1 px-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted"
                   />
                   <Button
                     variant="primary"

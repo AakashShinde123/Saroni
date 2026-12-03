@@ -1,11 +1,13 @@
 'use client';
 
 import Link from "next/link";
+import { Factory, Lock, Sprout, Tag } from "lucide-react";
 import { Graphic } from "@/components/Graphic";
 import { ProductStage } from "@/components/ProductStage";
 import { Icon } from "@/components/ui/Icon";
 import { OrganicBackground, OrganicBlob, OrganicImageFrame, OrganicWave } from "@/components/organic";
 import { goalForSlug, type Goal, type StoreProduct } from "@/lib/catalog";
+import { ENVIRONMENTS } from "@/lib/nature";
 
 type CategoryLite = { id: string; name: string; slug: string; _count?: { products?: number } };
 
@@ -16,15 +18,15 @@ export function Hero({ products, categories }: { products: StoreProduct[]; categ
   const mid = pick(1);
   const right = pick(2);
   return (
-    <section className="relative overflow-hidden" style={{ background: "linear-gradient(115deg,#DFEDD9 0%,#F1F2DE 52%,#FAF6EB 100%)" }}>
+    <section className="relative overflow-hidden" style={{ background: "linear-gradient(115deg,#F0EAF7 0%,#F7F3E9 48%,#DCD3EE 100%)" }}>
       <div aria-hidden className="absolute inset-0"><Graphic id="HOME-HERO-BG-01" ratio={false} className="absolute inset-0 h-full w-full opacity-80" sizes="100vw" /></div>
       <OrganicBackground preset="hero" className="lg:min-h-[740px]">
         <div className="container-page grid items-center gap-6 pb-24 pt-8 lg:min-h-[720px] lg:grid-cols-[42fr_58fr] lg:gap-4 lg:pb-20 lg:pt-4">
           {/* text */}
           <div className="relative z-30">
-            <p className="eyebrow hero-rise inline-flex items-center gap-3 text-botanical"><span className="h-px w-10 bg-botanical" />Botanical science · Daily rituals</p>
+            <p className="eyebrow hero-rise inline-flex items-center gap-3 text-violet-dark"><span className="h-px w-10 bg-violet" />Botanical science · Daily rituals</p>
             <h1 className="display h-hero hero-rise mt-5 text-forest" style={{ ["--d" as string]: "140ms" }}>
-              Where <em className="text-botanical">botanicals</em> meet modern wellness
+              Wellness, rooted in nature. <em className="text-violet-dark">Refined by science.</em>
             </h1>
             <p className="hero-rise mt-6 max-w-md text-lg leading-relaxed text-charcoal/75" style={{ ["--d" as string]: "280ms" }}>
               Saroni presents Welnaceuticals — authentic Ayurvedic care from EBNL, formulated for everyday rituals and made to fit real life.
@@ -53,21 +55,20 @@ export function Hero({ products, categories }: { products: StoreProduct[]; categ
             <div className="relative mx-auto aspect-[640/640] w-full max-w-[640px] lg:mr-0">
               {/* artwork */}
               <div className="hero-unveil absolute right-[0%] top-[2%] z-10 w-[62%]" style={{ ["--d" as string]: "200ms" }}>
-                <OrganicImageFrame assetId="HOME-HERO-01" alt="Illustrated botanical composition with warm light, leaves and natural ingredients" shape="arch" aspect="400 / 540" backdrop="#E0C37E" priority sizes="(min-width:1024px) 400px, 62vw" />
+                <OrganicImageFrame assetId="HOME-HERO-01" alt="Illustrated botanical composition with warm light, leaves and natural ingredients" shape="arch" aspect="400 / 540" backdrop="#172B49" priority sizes="(min-width:1024px) 400px, 62vw" />
               </div>
               {/* floating ingredient chips */}
               <div className="hero-grow float absolute right-[-2%] top-[40%] z-30 w-[19%]" style={{ ["--d" as string]: "900ms" }}>
                 <div className="om-pebble aspect-square p-[10%]" style={{ background: "#DFD8F4" }}><Graphic id="ING-ASHWAGANDHA-01" ratio={false} className="h-full w-full" sizes="120px" /></div>
               </div>
               <div className="hero-grow float absolute left-[46%] top-[-1%] z-30 w-[15%]" style={{ ["--d" as string]: "1100ms" }}>
-                <div className="om-pebble aspect-square p-[10%]" style={{ background: "#F4D98C" }}><Graphic id="ING-TURMERIC-01" ratio={false} className="h-full w-full" sizes="100px" /></div>
+                <div className="om-pebble aspect-square p-[10%]" style={{ background: "#F0EAF7" }}><Graphic id="ING-TURMERIC-01" ratio={false} className="h-full w-full" sizes="100px" /></div>
               </div>
-              {/* botanical illustration extending outside the mask */}
-              <div className="hero-grow absolute left-[-2%] top-[-2%] z-20 w-[50%] sm:left-[-6%]" style={{ ["--d" as string]: "500ms" }} data-parallax="0.06">
-                <Graphic id="HOME-HERO-02" className="sway w-full drop-shadow-[0_20px_24px_rgba(15,53,39,0.22)]" priority sizes="(min-width:1024px) 320px, 50vw" />
+              {/* multidimensional nature accents — subtle ocean water + earth mineral */}
+              <div className="hero-grow float absolute left-[30%] top-[30%] z-30 hidden w-[13%] sm:block" style={{ ["--d" as string]: "1250ms" }}>
+                <div className="om-pebble aspect-square p-[8%]" style={{ background: "#DFF2EF" }}><Graphic id="SCI-MINERAL-01" ratio={false} className="h-full w-full" sizes="90px" /></div>
               </div>
-              {/* decorative sprig */}
-              <Graphic id="GLOBAL-SPRIG-B" className="float absolute bottom-[4%] left-[-8%] z-0 w-[34%] opacity-60" sizes="220px" />
+              <OrganicBlob shape={2} color="#172B49" opacity={0.9} className="-right-[6%] top-[6%] h-[64%] w-[52%]" delay={2} />
               {/* product trio — real featured products, placeholder packs until images are supplied */}
               {left && mid && right && (
                 <div className="absolute bottom-[-2%] left-[4%] z-30 h-[56%] w-[92%]" data-parallax="-0.04">
@@ -80,17 +81,19 @@ export function Hero({ products, categories }: { products: StoreProduct[]; categ
           </div>
         </div>
       </OrganicBackground>
-      <div className="absolute inset-x-0 bottom-[-1px] z-20"><OrganicWave variant={1} fill="#FAF6EB" flip height={70} /></div>
+      <div className="absolute inset-x-0 bottom-[-1px] z-20"><OrganicWave variant={1} fill="#F7F3E9" flip height={70} /></div>
     </section>
   );
 }
 
-/* --------------------------- 05 TRUST STRIP --------------------------- */
+/* --------------------------- 05 TRUST STRIP ---------------------------
+   Same approved copy; icons now lean nature-and-science and each card
+   carries one of the four environment tints (forest/ocean/earth/science). */
 const TRUST = [
-  { icon: "factory", title: "Manufactured by EBNL", text: "Saroni products are made by EBNL (VedaCeuticals)." },
-  { icon: "leaf", title: "Botanical-first formulas", text: "Every ingredient named, with the plant part used." },
-  { icon: "tag", title: "Transparent pricing", text: "MRP and selling price shown on every product." },
-  { icon: "lock", title: "Secure account & checkout", text: "Your details stay private and protected." },
+  { icon: <Factory size={22} strokeWidth={1.8} />, title: "Manufactured by EBNL", text: "Saroni products are made by EBNL (VedaCeuticals).", tint: "#DCF0E1", ink: "#1D5C42" },
+  { icon: <Sprout size={22} strokeWidth={1.8} />, title: "Botanical-first formulas", text: "Every ingredient named, with the plant part used.", tint: "#E7DDF2", ink: "#4A3F7A" },
+  { icon: <Tag size={22} strokeWidth={1.8} />, title: "Transparent pricing", text: "MRP and selling price shown on every product.", tint: "#DFF2EF", ink: "#14556B" },
+  { icon: <Lock size={22} strokeWidth={1.8} />, title: "Secure account & checkout", text: "Your details stay private and protected.", tint: "#F2E7D5", ink: "#7A5530" },
 ];
 export function TrustStrip() {
   return (
@@ -99,7 +102,7 @@ export function TrustStrip() {
         <div className="reveal grid gap-px overflow-hidden rounded-[2rem] bg-forest/10 shadow-[0_30px_60px_-30px_rgba(15,53,39,0.4)] sm:grid-cols-2 lg:grid-cols-4">
           {TRUST.map((t) => (
             <div key={t.title} className="flex items-start gap-4 bg-white px-6 py-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mint text-botanical"><Icon name={t.icon} size={22} /></span>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full" style={{ background: t.tint, color: t.ink }}>{t.icon}</span>
               <div>
                 <p className="font-serif text-lg leading-tight text-forest">{t.title}</p>
                 <p className="mt-1 text-[0.82rem] leading-snug text-charcoal/65">{t.text}</p>
@@ -148,7 +151,7 @@ export function WellnessGoals({ categories }: { categories: CategoryLite[] }) {
                   >
                     <OrganicBlob shape={i + 1} color="#fff" opacity={0.28} className="-bottom-[25%] -right-[10%] h-[85%] w-[70%]" delay={i} />
                     <div className="relative z-10 flex h-full max-w-[60%] flex-col">
-                      <p className="eyebrow text-[0.66rem] opacity-75">{g.short}</p>
+                      <p className="eyebrow text-[0.66rem] opacity-75">{g.short} · {ENVIRONMENTS[g.environment].label}</p>
                       <h3 className={`display mt-3 ${TILE_TEXT[i % TILE_TEXT.length]}`}>{c.name}</h3>
                       <p className="mt-3 hidden text-sm leading-snug opacity-80 lg:block">{g.blurb}</p>
                       <span className="mt-auto inline-flex items-center gap-3 text-sm font-semibold">

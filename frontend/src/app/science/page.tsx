@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Graphic } from "@/components/Graphic";
 import { PageHero } from "@/components/PageHero";
 import { OrganicBlob } from "@/components/organic";
+import { ScienceVisualization } from "@/components/nature/NatureEditorial";
 
 export const metadata: Metadata = { title: "Our science" };
 
 export default function SciencePage() {
   return (
     <>
-      <PageHero eyebrow="Saroni science" title={<>Botanicals, <em>understood</em></>} intro="How we present botanical ingredients: named, drawn, and explained in plain language." bg="#0F3527" text="text-ivory" art="SCI-PLATE-01" art2="GLOBAL-SPRIG-A" next="#FAF6EB" tall preset="campaign" />
+      <PageHero eyebrow="Saroni science" title={<>Botanicals, <em>understood</em></>} intro="How we present ingredients — botanical, mineral or pharmacopoeial: named, drawn, and explained in plain language." bg="#0F3527" text="text-ivory" art="SCI-PLATE-01" art2="GLOBAL-SPRIG-A" next="#FAF6EB" tall preset="campaign" />
       <section className="container-page grid items-center gap-12 py-14 lg:grid-cols-2">
         <div className="reveal">
           <p className="eyebrow text-botanical">Plant anatomy</p>
@@ -28,7 +29,47 @@ export default function SciencePage() {
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-ivory/65">This diagram is an illustrative overview of the journey from plant to product, not a detailed description of any specific manufacturing process.</p>
         </div>
       </section>
-      <section className="container-page py-20 text-center"><h2 className="display text-4xl text-forest">Meet the <em className="text-botanical">botanicals</em></h2><Link href="/ingredients" className="btn btn-forest mt-7">Ingredient guide</Link></section>
+      {/* Nature × Science visualization grid — molecules, marine, minerals, laboratory */}
+      <section className="container-page py-20">
+        <div className="reveal mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-botanical">The wider natural world</p>
+          <h2 className="display h-section mt-4 text-forest">Molecules, minerals and <em className="text-botanical">the science between</em></h2>
+          <p className="mt-5 text-lg leading-relaxed text-charcoal/70">Saroni&apos;s ingredients come from more than plants — the diagrams below are illustrative tours of the four worlds our formulations draw on.</p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <ScienceVisualization
+            assetId="SCI-MOLECULE-01"
+            eyebrow="Formulation intelligence"
+            title={<>Reading a structure, <em>plainly</em></>}
+            caption="An illustrative compound diagram in the style a formulation scientist would sketch — rings, bonds and substituents, no claims attached."
+          />
+          <ScienceVisualization
+            assetId="SCI-MARINE-01"
+            eyebrow="Ocean & hydration"
+            title={<>Water and <em>marine minerals</em></>}
+            caption="Hydration and the sea — an honest shelf: our range holds no marine-derived ingredients today, and the ocean still informs our rituals."
+            tone="dark"
+            background="linear-gradient(165deg,#14556B,#0E3E50)"
+          />
+          <ScienceVisualization
+            assetId="SCI-MINERAL-01"
+            eyebrow="Earth minerals"
+            title={<>Crystals, salts and <em>strata</em></>}
+            caption="Rock salt and purified geological preparations already appear on Saroni labels — shown exactly as named on the pack."
+            background="linear-gradient(165deg,#F2E7D5,#E8DCC3)"
+          />
+          <ScienceVisualization
+            assetId="SCI-LAB-01"
+            eyebrow="Botanical extracts"
+            title={<>From extract to <em>formulation</em></>}
+            caption="Flask, dropper, mortar — the everyday grammar of turning a named botanical into a finished product."
+            href="/ingredients"
+            linkLabel="Meet the botanicals"
+            accentBlob={{ shape: 5, color: "#B7CBA9", opacity: 0.4 }}
+          />
+        </div>
+      </section>
+      <section className="container-page pb-20 text-center"><h2 className="display text-4xl text-forest">Meet the <em className="text-botanical">botanicals</em></h2><Link href="/ingredients" className="btn btn-forest mt-7">Ingredient guide</Link></section>
     </>
   );
 }

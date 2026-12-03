@@ -66,6 +66,30 @@ const verifyAdminToken = async (req, res, next) => {
         message: 'Token expired. Please login again.',
       });
     }
+    if (['P1000', 'P1001', 'P1002', 'P1008', 'P1010', 'P1017'].includes(error.code)) {
+      console.error('Admin auth error: database unreachable (', error.code, ')');
+      return res.status(503).json({
+        success: false,
+        message: 'Database is unreachable, so your session cannot be verified. Check DATABASE_URL in backend/.env and run `npm run db:doctor`.',
+        code: 'DB_UNREACHABLE',
+      });
+    }
+    if (['P2021', 'P2022'].includes(error.code)) {
+      console.error('Admin auth error: schema out of sync (', error.code, ')');
+      return res.status(503).json({
+        success: false,
+        message: 'Schema is out of sync with the database. Run `npm run db:sync` inside backend/ to push the current schema.',
+        code: 'SCHEMA_OUT_OF_SYNC',
+      });
+    }
+    if (error instanceof TypeError) {
+      console.error('Admin auth error: stale Prisma client');
+      return res.status(503).json({
+        success: false,
+        message: 'Prisma client is out of date. Stop the backend and run `npx prisma generate`, then start it again.',
+        code: 'PRISMA_CLIENT_STALE',
+      });
+    }
     console.error('Admin auth error:', error);
     return res.status(500).json({
       success: false,

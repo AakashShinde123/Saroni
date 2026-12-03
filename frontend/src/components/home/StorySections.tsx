@@ -7,35 +7,18 @@ import { Icon, Stars } from "@/components/ui/Icon";
 import { BotanicalMask, OrganicBlob, OrganicImageFrame } from "@/components/organic";
 import { ReviewForm } from "@/components/forms/ReviewForm";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
-import { INGREDIENTS } from "@/lib/catalog";
+import { IngredientOriginSection, ScienceVisualization } from "@/components/nature";
 import { ARTICLES } from "@/lib/journal";
 
-/* ------------------------ 09 BOTANICAL INGREDIENT INDEX ------------------------ */
+/* ------------------------ 09 INGREDIENT INDEX ------------------------
+   Now grouped by origin (botanical / mineral / actives / marine) via the
+   shared IngredientOriginSection — see components/nature. */
 export function IngredientIndex() {
   return (
     <section className="relative overflow-hidden bg-ivory pb-24 pt-10 md:pt-16">
       <OrganicBlob shape={4} color="#DFD8F4" opacity={0.5} className="-right-32 top-0 w-[520px]" />
-      <OrganicBlob shape={1} color="#F4D98C" opacity={0.4} className="-left-32 bottom-0 w-[460px]" delay={3} />
-      <div className="container-page relative">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow="The botanical index" title={<>Know your <em className="text-botanical">ingredients</em></>} intro="Six botanicals from the Ayurvedic tradition — drawn like a field guide, described plainly." />
-          <Link href="/ingredients" className="reveal btn btn-ghost self-start text-forest md:self-auto">Full ingredient guide <Icon name="arrow" size={18} /></Link>
-        </div>
-        <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-6">
-          {INGREDIENTS.map((ing, i) => (
-            <li key={ing.slug} className={`reveal group ${i % 2 ? "lg:mt-14" : ""}`} style={{ ["--d" as string]: `${i * 80}ms` }}>
-              <Link href={`/ingredients#${ing.slug}`} className="block">
-                <BotanicalMask shape="arch" tint={ing.tint} className="h-[200px] transition duration-500 group-hover:-translate-y-2 sm:h-[240px] lg:h-[280px]">
-                  <Graphic id={ing.assetId} ratio={false} className="absolute inset-x-[6%] bottom-[2%] top-[8%] transition duration-700 group-hover:scale-105" sizes="260px" />
-                </BotanicalMask>
-                <p className="eyebrow mt-5 text-[0.62rem]" style={{ color: ing.deep }}>{ing.partUsed}</p>
-                <h3 className="mt-1 font-serif text-2xl text-forest">{ing.name}</h3>
-                <p className="serif-italic text-sm text-charcoal/55">{ing.latin}</p>
-                <p className="mt-2 text-[0.85rem] leading-snug text-charcoal/70">{ing.description}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <div className="relative py-4">
+        <IngredientOriginSection />
       </div>
     </section>
   );
@@ -90,21 +73,53 @@ export function SaroniScience() {
           </div>
           <div className="reveal reveal-right drop-shadow-[0_30px_36px_rgba(15,53,39,0.3)]" style={{ ["--d" as string]: "120ms" }}>
             <div className="om-panel-c relative overflow-hidden bg-botanical px-6 pb-12 pt-10 text-ivory sm:px-12">
-              <OrganicBlob shape={2} color="#0F3527" opacity={0.6} className="-right-20 -top-24 w-[340px]" />
               <p className="eyebrow relative text-champagne">From botanical to ritual</p>
               <h3 className="display relative mt-2 text-3xl sm:text-4xl">An illustrated <em className="text-champagne">overview</em></h3>
               <Graphic id="SCI-PROCESS-01" className="relative mt-5 w-full" sizes="(min-width:1024px) 600px, 90vw" />
             </div>
           </div>
         </div>
+        {/* nature-and-science visualizations — botanical extract, marine, mineral */}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <ScienceVisualization
+            assetId="SCI-LAB-01"
+            eyebrow="Botanical extracts"
+            title={<>From leaf to <em>extract</em></>}
+            caption="How a named botanical travels from the plant part printed on the label to the finished formulation."
+            href="/ingredients"
+            linkLabel="Meet the botanicals"
+            accentBlob={{ shape: 5, color: "#B7CBA9", opacity: 0.4 }}
+          />
+          <ScienceVisualization
+            assetId="SCI-MARINE-01"
+            eyebrow="Ocean & hydration"
+            title={<>Water, the quiet <em>ingredient</em></>}
+            caption="Hydration, bathing and water-based rituals shape how we think about everyday wellness."
+            tone="dark"
+            background="linear-gradient(165deg,#14556B,#0E3E50)"
+          />
+          <ScienceVisualization
+            assetId="SCI-MINERAL-01"
+            eyebrow="Earth minerals"
+            title={<>Minerals, <em>drawn honestly</em></>}
+            caption="Rock salt, purified geological ingredients and their classical preparations — named exactly as on the pack."
+            href="/ingredients"
+            linkLabel="See mineral origins"
+            background="linear-gradient(165deg,#F2E7D5,#E8DCC3)"
+            accentBlob={{ shape: 3, color: "#D9C7A5", opacity: 0.5 }}
+          />
+        </div>
       </div>
     </section>
   );
 }
 
-/* ------------------------------- 12 JOURNAL ------------------------------- */
+/* ------------------------------- 12 JOURNAL -------------------------------
+   Editorial imagery now spans the four visual worlds (forest covers,
+   ocean, mineral and science illustrations) as journal data grows. */
 export function JournalSection() {
-  const [big, ...small] = ARTICLES;
+  const [big, ...rest] = ARTICLES;
+  const small = rest.slice(0, 4);
   return (
     <section className="relative overflow-hidden bg-[#DFD8F4] pb-24 pt-10 md:pt-16">
       <OrganicBlob shape={0} color="#DFD8F4" opacity={0.8} className="-left-28 top-10 w-[460px]" />
@@ -164,8 +179,7 @@ export function BrandStory() {
         <div className="reveal reveal-scale relative mx-auto aspect-[1/1.02] w-full max-w-[520px]">
           <div className="absolute left-0 top-0 w-[68%]"><OrganicImageFrame assetId="BRAND-STORY-02" alt="Illustrated fresh botanical leaves" shape="blob-a" aspect="1 / 1.1" backdrop="#E0C37E" sizes="360px" /></div>
           <div className="absolute bottom-0 right-0 w-[56%]" data-parallax="-0.05"><OrganicImageFrame assetId="HOME-CAMPAIGN-02" alt="Illustrated herbs on a teal surface" shape="pebble" aspect="1 / 1" backdrop="#6FB5AC" backdropShift="-6%, 5%" sizes="300px" /></div>
-          <Graphic id="GLOBAL-SPRIG-B" className="float absolute -right-6 top-[6%] w-[34%] opacity-80" sizes="180px" />
-        </div>
+            </div>
       </div>
     </section>
   );
@@ -203,7 +217,6 @@ export function Reviews({ reviews, products }: { reviews: HomeReview[]; products
             </div>
           ) : (
             <div className="reveal relative overflow-hidden rounded-[2.5rem] bg-mint p-10 sm:p-14">
-              <OrganicBlob shape={2} color="#B7CBA9" opacity={0.7} className="-right-16 -top-16 w-72" />
               <Graphic id="ING-TULSI-01" className="absolute -bottom-6 right-4 w-[34%] opacity-90" sizes="200px" />
               <p className="eyebrow relative text-botanical">No reviews yet</p>
               <h3 className="display relative mt-4 max-w-sm text-3xl text-forest sm:text-4xl">We only publish <em>real</em> words from real customers.</h3>
@@ -228,10 +241,6 @@ export function Newsletter() {
       <div className="container-page">
         <div className="reveal drop-shadow-[0_36px_44px_rgba(15,53,39,0.22)]">
           <div className="om-panel-a relative overflow-hidden px-6 py-20 text-center sm:px-16 lg:py-24" style={{ background: "linear-gradient(120deg,#F2E2AE 0%,#ECC9C4 100%)" }}>
-            <OrganicBlob shape={0} color="#E0C37E" opacity={0.5} className="-right-20 -top-32 w-[480px]" />
-            <OrganicBlob shape={5} color="#FAF6EB" opacity={0.5} className="-bottom-48 -left-16 w-[420px]" delay={3} />
-            <Graphic id="GLOBAL-SPRIG-A" className="sway absolute -left-6 bottom-[-6%] w-[190px] opacity-80 sm:w-[250px]" sizes="250px" />
-            <Graphic id="GLOBAL-SPRIG-B" className="float absolute -right-4 top-[2%] w-[170px] opacity-80 sm:w-[240px]" sizes="240px" />
             <div className="relative mx-auto max-w-xl">
               <p className="eyebrow text-forest/70">The Saroni letter</p>
               <h2 className="display mt-4 text-5xl text-forest sm:text-6xl">Letters from <em>the garden</em></h2>

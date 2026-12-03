@@ -42,23 +42,39 @@ export default function AdminLoginPage() {
     setIsLoading(true);
 
     try {
-      const res = await fetch('/api/v1/admin/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+      let res: Response;
+      try {
+        res = await fetch('/api/v1/admin/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        });
+      } catch {
+        // Network-level failure: the API server is unreachable (down, or the proxy has no upstream).
+        throw new Error(
+          'Cannot reach the API server. The backend is down or unreachable — start it (npm run backend) or check the deployment URL.'
+        );
+      }
 
-      let data: { error?: string; message?: string; token?: string; user?: unknown } = {};
+      let data: { error?: string; message?: string; code?: string; token?: string; user?: unknown } = {};
       try {
         data = await res.json();
       } catch {
         // Non-JSON body: happens when the API is restarting/unreachable through the proxy
-        throw new Error('The server is temporarily unavailable. Please try again in a few seconds.');
+        throw new Error(
+          'The API returned an invalid response (non-JSON). The backend may be restarting — if this persists, check the backend logs.'
+        );
       }
 
       if (!res.ok) {
+        if (data.code === 'AUTH_MISCONFIGURED') {
+          throw new Error(
+            'Authentication is misconfigured on the server: the JWT secret is missing or invalid. '
+            + 'Set JWT_ACCESS_SECRET in the backend environment (see docs/audit/ADMIN_AUTH_ROOT_CAUSE.md).'
+          );
+        }
         if (res.status >= 500) {
-          throw new Error('The server is temporarily unavailable. Please try again in a few seconds.');
+          throw new Error(data.message || 'The API server encountered an internal error. Check the backend logs.');
         }
         throw new Error(data.error || data.message || 'Login failed');
       }
@@ -78,9 +94,9 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-ivory">
+    <div className="min-h-screen flex bg-zinc-50">
       {/* Left Side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-forest relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-zinc-900 relative overflow-hidden">
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -131,7 +147,7 @@ export default function AdminLoginPage() {
       </div>
 
       {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-ivory">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-zinc-50">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
           <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
@@ -171,7 +187,7 @@ export default function AdminLoginPage() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="admin@saroni.life"
                     required
-                    className="w-full pl-12 pr-4 py-3.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted transition-shadow"
+                    className="w-full pl-12 pr-4 py-3.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted transition-shadow"
                   />
                 </div>
               </div>
@@ -188,7 +204,7 @@ export default function AdminLoginPage() {
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     placeholder="Enter your password"
                     required
-                    className="w-full pl-12 pr-12 py-3.5 border border-border rounded-lg focus:ring-2 focus:ring-forest focus:border-transparent font-sans text-charcoal placeholder:text-muted transition-shadow"
+                    className="w-full pl-12 pr-12 py-3.5 border border-border rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent font-sans text-charcoal placeholder:text-muted transition-shadow"
                   />
                   <button
                     type="button"
@@ -206,13 +222,13 @@ export default function AdminLoginPage() {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-border text-forest focus:ring-forest"
+                    className="w-4 h-4 rounded border-border text-zinc-800 focus:ring-indigo-500"
                   />
                   <span className="font-sans text-sm text-stone">Remember me</span>
                 </label>
                 <Link
                   href="/admin/forgot-password"
-                  className="font-sans text-sm text-forest hover:text-forest-dark font-medium transition-colors"
+                  className="font-sans text-sm text-zinc-800 hover:text-zinc-900 font-medium transition-colors"
                 >
                   Forgot password?
                 </Link>
@@ -233,7 +249,7 @@ export default function AdminLoginPage() {
           <div className="text-center mt-6">
             <Link
               href="/"
-              className="font-sans text-stone hover:text-forest text-sm transition-colors"
+              className="font-sans text-stone hover:text-zinc-800 text-sm transition-colors"
             >
               ← Back to Store
             </Link>

@@ -97,15 +97,15 @@ function StatCard({
   const up = (trend?.pct ?? 0) >= 0;
   return (
     <Card
-      className={`p-6 shadow-card flex flex-col gap-4 ${accent ? 'bg-forest border-forest' : 'bg-card'}`}
+      className={`p-6 shadow-card flex flex-col gap-4 ${accent ? 'bg-zinc-900 border-zinc-300' : 'bg-card'}`}
     >
       <div className="flex items-start justify-between">
         <div
           className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${
-            accent ? 'bg-white/15' : 'bg-forest/8'
+            accent ? 'bg-white/15' : 'bg-zinc-900/8'
           }`}
         >
-          <span className={accent ? 'text-gold-light' : 'text-forest'}>{icon}</span>
+          <span className={accent ? 'text-indigo-600-light' : 'text-zinc-800'}>{icon}</span>
         </div>
         {trend && (
           <div
@@ -175,7 +175,7 @@ function RevenueChartPlaceholder({ current, previous }: { current: number; previ
             <div className="w-full flex items-end" style={{ height: '88px' }}>
               <div
                 className={`w-full rounded-t-md transition-all duration-500 ${
-                  isLast ? 'bg-gold' : 'bg-forest/20'
+                  isLast ? 'bg-indigo-500' : 'bg-zinc-900/20'
                 }`}
                 style={{ height: `${Math.max(pct, 4)}%` }}
               />
@@ -360,11 +360,11 @@ export default function AdminDashboard() {
             </div>
             <div className="flex items-center gap-4 text-xs font-sans text-stone">
               <span className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-sm bg-gold inline-block" />
+                <span className="w-3 h-3 rounded-sm bg-indigo-500 inline-block" />
                 This month
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-sm bg-forest/20 inline-block" />
+                <span className="w-3 h-3 rounded-sm bg-zinc-900/20 inline-block" />
                 Previous
               </span>
             </div>
@@ -399,16 +399,16 @@ export default function AdminDashboard() {
         {/* AI Vaidya engagement */}
         <Card className="p-6 shadow-card flex flex-col gap-5">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center">
-              <Brain className="w-6 h-6 text-gold" />
+            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center">
+              <Brain className="w-6 h-6 text-indigo-600" />
             </div>
             <div>
-              <h2 className="font-sans font-semibold text-charcoal">AI Vaidya</h2>
-              <p className="text-xs text-stone font-sans">Health consultation engine</p>
+              <h2 className="font-sans font-semibold text-charcoal">Zen AI</h2>
+              <p className="text-xs text-stone font-sans">Wellness consultation engine</p>
             </div>
           </div>
 
-          <div className="bg-ivory rounded-xl p-4 text-center">
+          <div className="bg-zinc-50 rounded-xl p-4 text-center">
             <p className="font-sans text-[40px] font-semibold text-charcoal leading-none">
               {(stats?.totalConsultations ?? 0).toLocaleString('en-IN')}
             </p>
@@ -432,7 +432,7 @@ export default function AdminDashboard() {
 
           <Link
             href="/admin/analytics"
-            className="mt-auto flex items-center justify-center gap-1.5 text-xs font-sans text-forest hover:text-forest-light transition-colors"
+            className="mt-auto flex items-center justify-center gap-1.5 text-xs font-sans text-zinc-800 hover:text-indigo-600 transition-colors"
           >
             View AI analytics <ChevronRight className="w-3.5 h-3.5" />
           </Link>
@@ -451,7 +451,7 @@ export default function AdminDashboard() {
             </div>
             <Link
               href="/admin/orders"
-              className="text-xs text-forest hover:text-forest-light font-sans font-medium flex items-center gap-1 transition-colors"
+              className="text-xs text-zinc-800 hover:text-indigo-600 font-sans font-medium flex items-center gap-1 transition-colors"
             >
               View all <ChevronRight className="w-3.5 h-3.5" />
             </Link>
@@ -473,11 +473,11 @@ export default function AdminDashboard() {
                   <Link
                     key={order.id}
                     href={`/admin/orders/${order.id}`}
-                    className="flex items-center justify-between px-6 py-3.5 hover:bg-ivory transition-colors"
+                    className="flex items-center justify-between px-6 py-3.5 hover:bg-zinc-50 transition-colors"
                   >
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-9 h-9 rounded-lg bg-forest/8 flex items-center justify-center shrink-0">
-                        <ShoppingCart className="w-4 h-4 text-forest" />
+                      <div className="w-9 h-9 rounded-lg bg-zinc-900/8 flex items-center justify-center shrink-0">
+                        <ShoppingCart className="w-4 h-4 text-zinc-800" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -518,7 +518,7 @@ export default function AdminDashboard() {
             </div>
             <Link
               href="/admin/inventory"
-              className="text-xs text-forest hover:text-forest-light font-sans font-medium flex items-center gap-1 transition-colors"
+              className="text-xs text-zinc-800 hover:text-indigo-600 font-sans font-medium flex items-center gap-1 transition-colors"
             >
               Manage <ChevronRight className="w-3.5 h-3.5" />
             </Link>
@@ -550,7 +550,7 @@ export default function AdminDashboard() {
                         ? 'bg-destructive/10 text-destructive'
                         : product.stockQuantity <= 5
                         ? 'bg-amber-100 text-amber-700'
-                        : 'bg-gold/10 text-gold-dark'
+                        : 'bg-indigo-500/10 text-indigo-700'
                     }`}
                   >
                     {product.stockQuantity === 0 ? (
@@ -577,21 +577,21 @@ export default function AdminDashboard() {
         <h2 className="font-sans font-semibold text-charcoal mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
           {[
-            { href: '/admin/products/new', icon: <Package className="w-5 h-5" />, label: 'Add Product', sub: 'New listing', color: 'text-forest bg-forest/8 group-hover:bg-forest/15' },
-            { href: '/admin/orders',       icon: <ShoppingCart className="w-5 h-5" />, label: 'Orders',   sub: 'Process orders', color: 'text-gold bg-gold/8 group-hover:bg-gold/15' },
-            { href: '/admin/inventory',    icon: <Warehouse className="w-5 h-5" />,    label: 'Inventory', sub: 'Manage stock',  color: 'text-forest bg-forest/8 group-hover:bg-forest/15' },
-            { href: '/admin/analytics',    icon: <TrendingUp className="w-5 h-5" />,   label: 'Analytics', sub: 'View reports',  color: 'text-gold bg-gold/8 group-hover:bg-gold/15' },
-            { href: '/admin/chat',         icon: <MessageSquare className="w-5 h-5" />,label: 'Support', sub: 'Chat messages',  color: 'text-forest bg-forest/8 group-hover:bg-forest/15' },
+            { href: '/admin/products/new', icon: <Package className="w-5 h-5" />, label: 'Add Product', sub: 'New listing', color: 'text-zinc-800 bg-zinc-900/8 group-hover:bg-zinc-900/15' },
+            { href: '/admin/orders',       icon: <ShoppingCart className="w-5 h-5" />, label: 'Orders',   sub: 'Process orders', color: 'text-indigo-600 bg-indigo-500/8 group-hover:bg-indigo-500/15' },
+            { href: '/admin/inventory',    icon: <Warehouse className="w-5 h-5" />,    label: 'Inventory', sub: 'Manage stock',  color: 'text-zinc-800 bg-zinc-900/8 group-hover:bg-zinc-900/15' },
+            { href: '/admin/analytics',    icon: <TrendingUp className="w-5 h-5" />,   label: 'Analytics', sub: 'View reports',  color: 'text-indigo-600 bg-indigo-500/8 group-hover:bg-indigo-500/15' },
+            { href: '/admin/chat',         icon: <MessageSquare className="w-5 h-5" />,label: 'Support', sub: 'Chat messages',  color: 'text-zinc-800 bg-zinc-900/8 group-hover:bg-zinc-900/15' },
           ].map(({ href, icon, label, sub, color }) => (
             <Link
               key={href}
               href={href}
-              className="group bg-card border border-border rounded-card p-4 hover:border-forest/30 hover:shadow-soft transition-all"
+              className="group bg-card border border-border rounded-card p-4 hover:border-zinc-300/30 hover:shadow-soft transition-all"
             >
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${color}`}>
                 {icon}
               </div>
-              <p className="font-sans font-medium text-sm text-charcoal group-hover:text-forest transition-colors">
+              <p className="font-sans font-medium text-sm text-charcoal group-hover:text-zinc-800 transition-colors">
                 {label}
               </p>
               <p className="font-sans text-xs text-muted mt-0.5">{sub}</p>

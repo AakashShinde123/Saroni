@@ -13,7 +13,18 @@
 require('dotenv').config();
 
 // Fail fast with a clear configuration error if auth secrets are missing (spec V2 §1.3)
-require('./config/auth.config').validateAuthConfig();
+const { validateAuthConfig, authDiagnostics } = require('./config/auth.config');
+validateAuthConfig();
+
+// Startup auth banner: booleans/warnings only — never secret values.
+// Makes environment misconfiguration visible in deploy logs at a glance.
+(function logAuthBanner() {
+  const d = authDiagnostics();
+  console.log('[auth] configuration OK — '
+    + `env=${d.nodeEnv}, adminTokenExpiry=${d.adminAccessExpiry}, customerTokenExpiry=${d.accessExpiry}, `
+    + `refreshSecretDistinct=${d.refreshSecretDistinct}, cookieSecret=${d.cookieSecretPresent}`);
+  d.warnings.forEach((w) => console.warn('[auth] WARNING: ' + w));
+})();
 
 const express = require('express');
 const cors = require('cors');
@@ -191,7 +202,9 @@ app.get('/', (req, res) => {
 });
 
 app.get('/health', (req, res) => res.json({ 
-  status: 'healthy', 
+  status: dbState.connected ? 'healthy' : 'degraded', 
+  database: dbState.connected ? 'up' : 'unreachable',
+  dbHint: dbState.connected ? undefined : 'Run `npm run db:doctor` inside backend/ for a diagnosis.',
   timestamp: new Date().toISOString(), 
   org: 'Saroni Wellness',
   requestId: req.requestId,
@@ -285,11 +298,30 @@ app.use(errorHandler);
 // SERVER STARTUP
 // ========================================
 
+// Tracks DB connectivity for /health (shared with errorHandler — see src/lib/db-state.js).
+const dbState = require('./lib/db-state');
+
+const maskHost = (url) => {
+  try { return new URL(url.replace('postgresql://', 'http://')).host; }
+  catch { return '(unparsed)'; }
+};
+
 const start = async () => {
+  // Try to connect, but DO NOT exit when the database is down (Neon free tier
+  // pauses/deletes endpoints; the API should still boot and return clean 503s
+  // instead of crash-looping). /health reports degraded state.
+  dbState.host = maskHost(process.env.DATABASE_URL || '');
   try {
     await prisma.$connect();
+    dbState.connected = true;
     logger.info('✅ Database connected');
-    
+  } catch (dbError) {
+    logger.error('⚠️  DATABASE UNREACHABLE — booting anyway; DB-backed routes return 503 until it is reachable.');
+    logger.error(`   Host: ${dbState.host}`);
+    logger.error('   Run `npm run db:doctor` inside backend/ for a full diagnosis.');
+  }
+
+  try {
     const server = app.listen(PORT, '0.0.0.0', () => {
       logger.info(`
 ╔═══════════════════════════════════════════════════════════════╗
@@ -339,6 +371,17 @@ const start = async () => {
     if (Sentry) Sentry.captureException(error);
     process.exit(1);
   }
+
+  // Watchdog: retry the DB connection every 30 s so the API recovers on its own
+  // when Neon wakes up / local Postgres comes back, without a restart.
+  setInterval(async () => {
+    if (dbState.connected) return;
+    try {
+      await prisma.$queryRaw`SELECT 1`;
+      dbState.connected = true;
+      logger.info('✅ Database connection recovered');
+    } catch { /* stay degraded, retry in 30 s */ }
+  }, 30000).unref();
 };
 
 // Graceful shutdown
