@@ -245,7 +245,11 @@ SAFETY GUIDELINES
 
   async chat(userMessage, history = [], products = []) {
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) { const err = new Error('GEMINI_API_KEY is not configured'); err.statusCode = 503; err.code = 'AI_NOT_CONFIGURED'; throw err; }
+    if (!apiKey) {
+      // AppError → isOperational: the friendly message reaches the client as an
+      // honest 503 (spec §2.3) instead of a generic "Internal server error".
+      throw new AppError('AI consultation is temporarily unavailable — it is not configured on this server. Please check back soon.', 503, 'AI_NOT_CONFIGURED');
+    }
 
     const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
     const contents = history.map((message) => ({

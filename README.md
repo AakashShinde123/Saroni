@@ -135,6 +135,12 @@ GOKWIK_WEBHOOK_SECRET=…    # webhook verification material
 Restart the backend — the same button then hands over to GoKwik's hosted checkout, and the
 verified webhook (`POST /api/v1/payments/gokwik/webhook`) is the sole payment authority.
 
+**Local test mode (no GoKwik account needed):** `node scripts/gokwik-local-mock.mjs` fakes GoKwik's
+session + hosted checkout + signed webhook so you can test the entire paid loop locally;
+`node scripts/gokwik-local-e2e.js` verifies it end-to-end (8 checks).
+Full step-by-step guide (dashboard credentials, webhook registration, sandbox → live checklist,
+troubleshooting): `docs/GOKWIK-SETUP.md`.
+
 ## 📚 Documentation index
 
 | Doc | What it covers |
@@ -148,6 +154,11 @@ verified webhook (`POST /api/v1/payments/gokwik/webhook`) is the sole payment au
 | `docs/assets/FINAL_MISSING_GRAPHICS_REPORT.md` | The final shortlist of graphics still needed |
 | `docs/implementation/PAGE_COMPLETION_MATRIX.md` | Route-by-route completion audit incl. backend gaps |
 | `docs/QA-REPORT.md` | Visual + functional QA results, tested viewports, known limitations |
+| `docs/GOKWIK-SETUP.md` | Full GoKwik setup: env details, webhook registration, sandbox→live checklist, **local test mode** |
+| `docs/ROOT_CAUSE_REPORT.md` | Master-spec V2 root-cause analysis (admin login, media Prisma, AI 503, Razorpay, coupon enum chain) |
+| `docs/TEST_REPORT.md` | This session's verification evidence: 9/9 admin-auth, 13/13 phase 3–5, 8/8 GoKwik e2e |
+| `docs/BROWSER_QA_REPORT.md` | Spec §17 browser QA: 27 screenshots, real admin-login interaction, dashboard-revenue defect fixed |
+| `docs/research/COMPETITOR_ECOMMERCE_FEATURE_AUDIT.md` | mCaffeine / OZiva / PharmEasy feature research (spec §9) |
 | `docs/API.md`, `docs/DATABASE.md`, `docs/DEPLOYMENT.md` | Original backend docs (still valid) |
 
 ## 🧱 Tech stack

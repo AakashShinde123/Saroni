@@ -79,8 +79,8 @@ router.get('/dashboard/stats', requirePermission('dashboard:view'), async (req, 
     ]);
 
     // Calculate revenue
-    const monthlyRevenue = monthlyOrders.reduce((sum, o) => sum + (o.total || 0), 0);
-    const lastMonthRevenue = lastMonthOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const monthlyRevenue = monthlyOrders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
+    const lastMonthRevenue = lastMonthOrders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
     const revenueGrowth = lastMonthRevenue > 0 
       ? ((monthlyRevenue - lastMonthRevenue) / lastMonthRevenue * 100).toFixed(1)
       : 0;
@@ -709,7 +709,7 @@ router.get('/customers', requirePermission('customers:view'), async (req, res) =
 
     // Transform for frontend compatibility
     const customersWithName = customers.map(customer => {
-      const totalSpent = customer.orders.reduce((sum, o) => sum + (o.total || 0), 0);
+      const totalSpent = customer.orders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
       return {
         id: customer.id,
         name: `${customer.firstName || ''} ${customer.lastName || ''}`.trim() || customer.email || 'Unknown',
@@ -766,7 +766,7 @@ router.get('/customers/:id', requirePermission('customers:view'), async (req, re
       return res.status(404).json({ success: false, message: 'Customer not found' });
     }
 
-    const totalSpent = customer.orders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const totalSpent = customer.orders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
 
     // Transform for frontend compatibility
     const customerData = {
@@ -1136,7 +1136,7 @@ router.get('/analytics/sales', requirePermission('analytics:view'), async (req, 
       return acc;
     }, {});
 
-    const totalRevenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
+    const totalRevenue = orders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
     const totalOrders = orders.length;
     const avgOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
 
@@ -1347,7 +1347,14 @@ function pickCouponFields(body = {}) {
   for (const key of ['validFrom', 'validUntil']) {
     if (out[key]) { const d = new Date(out[key]); if (Number.isNaN(d.getTime())) return { error: `Invalid ${key}` }; out[key] = d; }
   }
-  if (out.type !== undefined && !['PERCENT', 'FLAT'].includes(out.type)) return { error: 'type must be PERCENT or FLAT' };
+  // Schema enum (CouponType) is PERCENTAGE | FIXED | FREE_SHIPPING — the order
+  // engine keys off 'PERCENTAGE'. Accept the schema values and map legacy
+  // aliases so older UI payloads still work.
+  if (out.type !== undefined) {
+    const t = { PERCENT: 'PERCENTAGE', FLAT: 'FIXED' }[out.type] || out.type;
+    if (!['PERCENTAGE', 'FIXED', 'FREE_SHIPPING'].includes(t)) return { error: 'type must be PERCENTAGE, FIXED or FREE_SHIPPING' };
+    out.type = t;
+  }
   return { data: out };
 }
 

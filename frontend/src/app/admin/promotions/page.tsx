@@ -82,7 +82,7 @@ function LivePreview({ c }: { c: Campaign }) {
 /* ── Coupons (master re-audit gap #2) ───────────────────────────── */
 function CouponsPanel() {
   const { data, isLoading, refetch } = useAdminCoupons();
-  const [form, setForm] = useState({ code: '', type: 'PERCENT', value: '', minOrderAmount: '', validFrom: '', validUntil: '', usageLimit: '' });
+  const [form, setForm] = useState({ code: '', type: 'PERCENTAGE', value: '', minOrderAmount: '', validFrom: '', validUntil: '', usageLimit: '' });
   const [msg, setMsg] = useState('');
   const create = async () => {
     const token = localStorage.getItem('adminToken');
@@ -93,7 +93,7 @@ function CouponsPanel() {
     });
     const d = await res.json();
     setMsg(d.success ? `Coupon ${d.coupon.code} created.` : d.message || 'Create failed');
-    if (d.success) { setForm({ code: '', type: 'PERCENT', value: '', minOrderAmount: '', validFrom: '', validUntil: '', usageLimit: '' }); refetch(); }
+    if (d.success) { setForm({ code: '', type: 'PERCENTAGE', value: '', minOrderAmount: '', validFrom: '', validUntil: '', usageLimit: '' }); refetch(); }
   };
   const remove = async (id: string) => {
     const token = localStorage.getItem('adminToken');
@@ -111,8 +111,9 @@ function CouponsPanel() {
           <label key={k} className="text-xs text-stone">{label}
             {k === 'type' ? (
               <select className="field" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-                <option value="PERCENT">PERCENT</option>
-                <option value="FLAT">FLAT</option>
+                <option value="PERCENTAGE">PERCENTAGE</option>
+                <option value="FIXED">FIXED</option>
+                <option value="FREE_SHIPPING">FREE_SHIPPING</option>
               </select>
             ) : (
               <input className="field" type={k.startsWith('valid') ? 'date' : k === 'code' ? 'text' : 'number'} value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} />
@@ -131,7 +132,7 @@ function CouponsPanel() {
               <tr key={c.id} className="border-b border-border/60">
                 <td className="py-2 font-semibold text-charcoal">{c.code}</td>
                 <td>{c.type}</td>
-                <td>{c.type === 'PERCENT' ? `${c.value}%` : `₹${c.value}`}</td>
+                <td>{c.type === 'PERCENTAGE' ? `${c.value}%` : c.type === 'FREE_SHIPPING' ? 'Free shipping' : `₹${c.value}`}</td>
                 <td>{c.usageCount}{c.usageLimit ? `/${c.usageLimit}` : ''}</td>
                 <td>{new Date(c.validUntil).toLocaleDateString()}</td>
                 <td>{c.isActive ? <span className="rounded-full bg-zinc-900/10 px-2 py-0.5 text-xs text-zinc-800">ACTIVE</span> : <span className="rounded-full bg-stone/10 px-2 py-0.5 text-xs text-stone">OFF</span>}</td>

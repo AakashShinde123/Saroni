@@ -56,6 +56,9 @@ router.post('/', authenticate, async (req, res, next) => {
       if (coupon?.isActive && coupon.validFrom <= new Date() && coupon.validUntil >= new Date()) {
         if (coupon.minOrderAmount && subtotal < parseFloat(coupon.minOrderAmount)) throw new AppError(`Min order ₹${coupon.minOrderAmount}`, 400);
         couponDiscount = coupon.type === 'PERCENTAGE' ? Math.min((subtotal * parseFloat(coupon.value)) / 100, coupon.maxDiscount ? parseFloat(coupon.maxDiscount) : Infinity) : parseFloat(coupon.value);
+        // Spec V2 §6 pricing integrity: a discount may never exceed the subtotal —
+        // otherwise a large fixed coupon yields a negative order total.
+        couponDiscount = Math.min(couponDiscount, subtotal);
       }
     }
 

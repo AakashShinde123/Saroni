@@ -67,11 +67,17 @@ async function createCheckoutSession(prisma, order, customer) {
     },
     body: JSON.stringify(payload),
   });
-  const data = await res.json().catch(() => ({}));
+  const raw = await res.json().catch(() => ({}));
   if (!res.ok) {
     logger.error(`GoKwik session failed: ${res.status}`);
     throw new Error(`GOKWIK_SESSION_FAILED: ${res.status}`);
   }
+
+  // Provider responses commonly wrap the checkout payload ({ session: {...} }
+  // or { data: {...} }). Unwrap known shapes so the frontend's
+  // session.checkout_url / session.redirect_url always resolves, whatever the
+  // contract's envelope looks like. A flat provider body passes through as-is.
+  const data = raw?.session || raw?.data || raw;
 
   await prisma.order.update({
     where: { id: order.id },
